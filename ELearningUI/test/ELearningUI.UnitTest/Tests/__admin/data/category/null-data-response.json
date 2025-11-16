@@ -1,0 +1,7 @@
+{
+    "isSuccess": true,
+    "message": "Response was successful but data is null.",
+    "statusCode": 200,
+    "timestamp": "2025-06-13T10:02:00Z",
+    "data": null
+}

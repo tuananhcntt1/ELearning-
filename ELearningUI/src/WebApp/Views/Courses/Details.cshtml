@@ -1,0 +1,317 @@
+﻿@model CourseDetailVm
+
+@{
+	ViewData["Title"] = $"{Model.Title} Course";
+}
+
+<!-- Start Preloader area -->
+<div class="loader-wrapper">
+	<div class="loader">
+		<div class="dot-wrap">
+			<span class="dot"></span>
+			<span class="dot"></span>
+			<span class="dot"></span>
+			<span class="dot"></span>
+		</div>
+	</div>
+</div>
+<!-- End Preloader area -->
+
+<!-- Start Page Title area -->
+<div class="page-title-area bg-25">
+	<div class="container">
+		<div class="page-title-content">
+			<h2>Course details</h2>
+		</div>
+	</div>
+</div>
+<!-- End Page Title area -->
+
+<!-- Start Single Course area -->
+<section class="single-course-area ptb-100">
+	<div class="container">
+		<h2 class="text-ellipsis mb-4">@Html.DisplayFor(i => i.Title)</h2>
+		<div class="row">
+			<div class="col-lg-8">
+				<div class="single-course-content pt-3">
+					<div class="row align-items-center">
+						<div class="col-lg-4">
+							<div class="course-rating">
+								<img src="~/img/single-course/instructor.png" alt="Instructor image">
+								<h4>@Html.DisplayFor(m => m.InstructorName)</h4>
+								<span>Instructor</span>
+							</div>
+						</div>
+					</div>
+					<div class="w-100 ratio ratio-16x9"
+						 style="background-image: url('@Model.ImageUrl');
+							background-size: contain;
+							background-position: center;
+							background-repeat: no-repeat;
+							background-color: #f8f9fa;">
+					</div>
+				</div>
+
+				<div class="tab single-course-tab">
+					<ul class="tabs">
+						<li>
+							<a href="javascript:;">Overview</a>
+						</li>
+						<li>
+							<a href="javascript:;">Curriculum</a>
+						</li>
+					</ul>
+
+					<div class="tab_content">
+						<div class="tabs_item">
+							@Html.Raw(Model.Description)
+						</div>
+
+						<div class="tabs_item">
+							<div class="curriculum-content">
+								@foreach (var section in Model.Sections!)
+								{
+									<div class="curriculum-list">
+										<h4 class="section-toggle">
+											@Html.DisplayFor(m => section.Name)
+											<i class="bx bx-chevron-down"></i>
+										</h4>
+
+										<ul class="lesson-list open">
+											@foreach (var lesson in section.Lessons)
+											{
+												<li>
+													<p class="meet-title">
+														<i class="bx bx-right-arrow"></i>
+														@Html.DisplayFor(m => lesson.Title)
+													</p>
+													<p class="meet-time">
+														<span class="min">@Html.DisplayFor(m => lesson.DurationInMinutes) min(s)</span>
+													</p>
+												</li>
+											}
+
+											@if (section.Quiz is not null)
+											{
+												var quiz = section.Quiz;
+
+												<li>
+													<p class="meet-title">
+														<i class="bx bx-right-arrow"></i>
+														@Html.DisplayFor(m => quiz.Title)
+													</p>
+													<p class="meet-time">
+														@if (quiz.IsPassed)
+														{
+															<i class="bx bxs-check-circle"></i>
+														}
+														<span class="min">@Html.DisplayFor(m => quiz.TimeLimit) min(s)</span>
+													</p>
+												</li>
+											}
+										</ul>
+									</div>
+								}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-lg-4">
+				<div class="account-wrap">
+					<ul class="pt-3">
+						<li>
+							Total Duration <span>@Html.DisplayFor(m => m.DurationInHours) hours</span>
+						</li>
+						<li>
+							Level <span>@Html.DisplayFor(m => m.Level)</span>
+						</li>
+						<li>
+							Category <span>@Html.DisplayFor(m => m.CategoryName)</span>
+						</li>
+						<li>
+							Tags
+							<div class="">
+								@foreach (var tag in Model.Tags!)
+								{
+									<span class="custom-tags">
+										<a asp-controller="Courses" asp-action="Index" asp-route-tagSlug="@tag.Slug"
+										   class="text-ellipsis" title="@tag.Name">
+											@tag.Name
+										</a>
+									</span>
+								}
+							</div>
+						</li>
+					</ul>
+					@if (User.Identity is null || !User.Identity.IsAuthenticated)
+					{
+						<a asp-controller="Auth" asp-action="Login" id="default-enrollBtn"
+						   asp-route-returnUrl="@Url.Action("Details", "Courses", new { slug = Model.Slug })"
+						   class="default-btn btn-enroll">
+							Login to Enroll
+						</a>
+					}
+					else @if (Model.IsEnrolled == false)
+					{
+						<form asp-controller="Courses"
+						asp-action="Enroll"
+						asp-route-id="@Model.Id"
+						asp-route-slug="@Model.Slug"
+						method="post"
+						class="w-100 d-flex justify-content-center align-items-center">
+							<button type="submit"
+							style="width: 100%;"
+							class="default-btn @(Model.IsEnrolled ? "btn-continue" : "btn-enroll")"
+							id="enrollBtn"
+							>
+								@(Model.IsEnrolled
+								? Model.LearningProgress == 100 ? "Completed" : "Continue" 
+								: "Enroll")
+							</button>
+						</form>
+					}
+					else
+					{
+						<a asp-action="Learn" asp-controller="Courses" asp-route-slug="@Model.Slug"id="after-enrolledBtn"
+								class="default-btn @(Model.IsEnrolled ? "btn-continue" : "btn-enroll")">
+							@(Model.IsEnrolled
+							? Model.LearningProgress == 100 ? "Completed" : "Continue"
+							: "Enroll")
+						</a>
+					}
+					<div class="social-content">
+						<p>
+							Share this course
+							<i class="bx bxs-share-alt"></i>
+						</p>
+
+						<ul>
+							<li>
+								<a href="https://www.facebook.com/" target="_blank">
+									<i class='bx bxl-facebook'></i>
+								</a>
+							</li>
+							<li>
+								<a href="https://www.twitter.com/" target="_blank">
+									<i class='bx bxl-twitter'></i>
+								</a>
+							</li>
+							<li>
+								<a href="https://www.instagram.com/" target="_blank">
+									<i class='bx bxl-instagram'></i>
+								</a>
+							</li>
+							<li>
+								<a href="https://www.behance.com/" target="_blank">
+									<i class='bx bxl-behance'></i>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Single Course area -->
+
+<style>
+	/* 	.course-carousel-container {
+			position: relative;
+		}
+
+		.course-carousel-container .owl-prev {
+			position: absolute;
+			top: 50%;
+			left: -20px;
+		} */
+
+	.course-carousel-container .owl-carousel .owl-nav button.owl-next, .owl-carousel .owl-nav button.owl-prev, .owl-carousel button.owl-dot {
+		padding: 15px !important;
+		font-size: 30px !important;
+	}
+
+	.default-btn {
+		display: inline-block;
+		text-decoration: none;
+		font-size: 16px;
+		position: relative;
+		transition: background-color 0.3s ease, color 0.3s ease;
+		cursor: pointer;
+	}
+
+		/* Disable interaction and hide text while showing spinner */
+		.default-btn.loading {
+			pointer-events: none;
+			color: transparent; 
+		}
+
+			/* Spinner animation */
+			.default-btn.loading::after {
+				content: '';
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				width: 20px;
+				height: 20px;
+				margin-top: -10px;
+				margin-left: -10px; 
+				border: 3px solid #fff;
+				border-top-color: transparent;
+				border-radius: 50%;
+				animation: spin 0.8s linear infinite;
+			}
+
+	.btn-enroll {
+		background-color: var(--main-color);
+		color: white;
+		border: 2px solid transparent;
+		transition: all 0.3s ease;
+	}
+
+		.btn-enroll:hover {
+			background-color: white;
+			color: var(--main-color);
+			border-color: var(--main-color);
+		}
+
+	/* Enrolled state - outlined/secondary */
+	.btn-continue {
+		background-color: white;
+		color: var(--main-color);
+		border-color: var(--main-color);
+	}
+
+		.btn-continue:hover {
+			background-color: var(--main-color);
+			color: white;
+			border-color: white;
+		}
+
+
+</style>
+<!-- End Popular Courses area -->
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+
+	<script>
+		$(document).ready(function () {
+				document.querySelectorAll('.section-toggle').forEach(element => {
+					element.addEventListener('click', function () {
+					const list = this.nextElementSibling;
+					list.classList.toggle('open');
+					element.children[0].classList.toggle("rotate");
+				})
+			});
+		})
+		document.getElementById("enrollBtn").addEventListener("click", function (e) {
+			const button = e.currentTarget;
+			button.classList.add("loading");
+		});
+	</script>
+}

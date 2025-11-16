@@ -1,0 +1,7 @@
+{
+  "isSuccess": false,
+  "message": "Invalid username or password.",
+  "statusCode": 401,
+  "timestamp": "2025-06-11T07:54:13.6960676Z",
+  "errors": null
+}

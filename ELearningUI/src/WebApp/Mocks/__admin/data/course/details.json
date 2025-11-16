@@ -1,0 +1,97 @@
+{
+    "data": {
+        "learningProgress": 0,
+        "sections": [
+            {
+                "id": "be2dcbd8-cbeb-44d2-b664-551327f9b195",
+                "name": "React Fundamentals",
+                "previousId": null,
+                "nextId": null,
+                "quiz": {
+                    "id": "3b96adbf-c35b-4ef0-b1aa-5a0893707ac5",
+                    "title": "React Fundamentals Quiz",
+                    "isPassed": false,
+                    "timeLimit": 15
+                },
+                "lessons": [
+                    {
+                        "id": "e6853db0-02ac-442c-8ad4-7d2a92dd2199",
+                        "title": "Introduction to React",
+                        "slug": "introduction-to-react",
+                        "durationInMinutes": 25,
+                        "isCompleted": false,
+                        "previousId": null,
+                        "nextId": null
+                    },
+                    {
+                        "id": "a0cd5dc3-ca29-4430-a4a8-d14059c40cd6",
+                        "title": "JSX and Components",
+                        "slug": "jsx-and-components",
+                        "durationInMinutes": 30,
+                        "isCompleted": true,
+                        "previousId": null,
+                        "nextId": null
+                    }
+                ]
+            },
+            {
+                "id": "8570384c-8c0b-44a8-b86d-584bb73e3c15",
+                "name": "Advanced React Patterns",
+                "previousId": null,
+                "nextId": null,
+                "quiz": null,
+                "lessons": []
+            },
+            {
+                "id": "1b3ce214-e8b7-4dd7-b22b-b78149786330",
+                "name": "State Management",
+                "previousId": null,
+                "nextId": null,
+                "quiz": null,
+                "lessons": []
+            }
+        ],
+        "id": "c1f06511-58db-42c4-ab0f-d84d62d7a7be",
+        "title": "Complete React Developer Course",
+        "description": "<h2>Master React from Zero to Hero</h2>\r\n      <p>This comprehensive course will take you from a complete beginner to an advanced React developer. You'll learn:</p>\r\n      <ul>\r\n        <li><strong>React Fundamentals:</strong> Components, JSX, Props, and State</li>\r\n        <li><strong>Advanced Concepts:</strong> Hooks, Context API, and Performance Optimization</li>\r\n        <li><strong>State Management:</strong> Redux, Zustand, and React Query</li>\r\n        <li><strong>Testing:</strong> Jest, React Testing Library, and E2E testing</li>\r\n        <li><strong>Real Projects:</strong> Build 5+ production-ready applications</li>\r\n      </ul>\r\n      <blockquote>\r\n        <p>\"This course transformed my career. The hands-on approach and real-world projects gave me the confidence to land my dream job.\" - Former Student</p>\r\n      </blockquote>\r\n      <h3>What You'll Build:</h3>\r\n      <p>ðŸ“± Social Media Dashboard<br/>\r\n      ðŸ›’ E-commerce Platform<br/>\r\n      ðŸ“Š Analytics Dashboard<br/>\r\n      ðŸŽµ Music Streaming App<br/>\r\n      ðŸ’¼ Portfolio Website</p>",
+        "shortDescription": "Master React with hands-on projects and real-world applications",
+        "slug": "complete-react-developer-course",
+        "imageUrl": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=450&fit=crop",
+        "instructorId": "78f0c9d9-1e02-469d-359c-08ddac7a09a8",
+        "instructorName": "Donald J Admin",
+        "categoryId": "9f1b5b08-9d7d-4c3c-bbf1-0fbcf20d1a11",
+        "categoryName": "Web Development",
+        "totalLesson": 2,
+        "durationInHours": 45,
+        "level": 1,
+        "totalEnrolled": 1,
+        "isEnrolled": true,
+        "tags": [
+            {
+                "id": "9d66b392-a279-4477-812f-36a546de341a",
+                "name": "API",
+                "slug": "api-291631"
+            },
+            {
+                "id": "1c517e76-e8a5-4d9a-ae27-c93cf3271a8b",
+                "name": "JavaScript",
+                "slug": "javascript-442313"
+            },
+            {
+                "id": "6552f8eb-042b-429d-b0db-f866f4ff07dc",
+                "name": "React",
+                "slug": "react-562432"
+            }
+        ],
+        "createdDate": "2025-06-16T02:04:49.59",
+        "createdBy": "78f0c9d9-1e02-469d-359c-08ddac7a09a8",
+        "lastModified": "2025-06-22T22:07:46.823166",
+        "lastModifiedBy": "78f0c9d9-1e02-469d-359c-08ddac7a09a8"
+    },
+    "isSuccess": true,
+    "message": "Course retrieved successfully",
+    "statusCode": 200,
+    "timestamp": "2025-06-22T17:50:11.523339Z",
+    "errors": null
+}
+

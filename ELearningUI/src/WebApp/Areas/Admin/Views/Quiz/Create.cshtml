@@ -1,0 +1,201 @@
+﻿@model WebApp.ViewModels.QuizQuestion.CreateQuizWithDetailsVm
+@{
+    ViewData["Title"] = "Create Quiz";
+}
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Create Quiz</h4>
+                        <h5>
+                            <span style="font-weight:500;display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; max-width: 1000px;">
+                                Section: @ViewBag.sectionTitle
+                            </span>
+                        </h5>
+                    </div>
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Index" asp-controller="Dashboard">Home</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Index" asp-controller="Course">Courses</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Edit" asp-controller="Course" asp-route-slug="@(Context.Request.Query["courseSlug"])">Section</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin"
+                                   asp-controller="Section"
+                                   asp-action="Edit"
+                                   asp-route-sectionId="@(Context.Request.Query["sectionId"])"
+                                   asp-route-courseSlug="@(Context.Request.Query["courseSlug"])">
+                                    Quiz
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                Create
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="pd-20 card-box mb-30">
+            @using (Html.BeginForm("Create", "Quiz", FormMethod.Post, new { area = "Admin", id = "quiz-create-form" }))
+            {
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Title</label>
+                    <div class="col-sm-12 col-md-10">
+                        @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Quiz Title", required = "required", minlength = "3" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Description</label>
+                    <div class="col-sm-12 col-md-10">
+                        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", placeholder = "Quiz Description", required = "required" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Time Limit (minutes)</label>
+                    <div class="col-sm-12 col-md-10">
+                        @Html.TextBoxFor(m => m.TimeLimit, new { @class = "form-control", type = "number", min = "1", required = "required", max = "300" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Passing Score</label>
+                    <div class="col-sm-12 col-md-10 d-flex align-items-center">
+                        @Html.TextBoxFor(m => m.PassingScore, new { @class = "form-control", type = "number", min = "0", id = "PassingScoreInput", required = "required", style = "max-width:120px;" })
+                        <span class="ml-2" id="TotalPointsDisplay">/0</span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Section</label>
+                    <div class="col-sm-12 col-md-10">
+                        @Html.TextBoxFor(m => m.SectionId, new { @class = "form-control", @readonly = "readonly", disabled = "disabled" })
+                        @Html.HiddenFor(m => m.SectionId)
+						@Html.HiddenFor(m => m.CourseSlug)
+                    </div>
+                </div>
+                <!-- For QuizQuestions, you may want to use JavaScript to dynamically add questions/answers -->
+                <div id="questions-container">
+                    <!-- Questions will be added here -->
+                </div>
+
+                <div class="row justify-content-md-start mt-4">
+                     <div class="col-auto">
+                        <button type="button" class="btn btn-outline-primary" onclick="addQuestion()">Add Question</button>
+                    </div>
+				
+                </div>
+                
+                <div class="row justify-content-md-center mt-4">
+                     <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">Create Quiz</button>
+                    </div>
+
+                     <div class="col-auto">
+					<a asp-area="Admin"
+                                   asp-controller="Section"
+                                   asp-action="Edit"
+                                   asp-route-sectionId="@(Context.Request.Query["sectionId"])"
+                                   asp-route-courseSlug="@(Context.Request.Query["courseSlug"])" class="btn btn-outline-secondary">
+						Back to List
+					</a>
+				</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let questionIndex = 0;
+
+        function addQuestion() {
+            const qIdx = questionIndex++;
+            let answersHtml = '';
+            for (let aIdx = 0; aIdx < 4; aIdx++) {
+                answersHtml += `
+                <div class="form-row align-items-center mb-2" id="question-${qIdx}-answer-${aIdx}">
+                    <div class="col">
+                        <input name="QuizQuestions[${qIdx}].QuizAnswers[${aIdx}].AnswerText" class="form-control" placeholder="Answer ${aIdx + 1}" required/>
+                    </div>
+                    <div class="col-auto">
+                        <div class="form-check">
+                            <input name="QuizQuestions[${qIdx}].CorrectAnswerIndex" type="radio" class="form-check-input"
+                                value="${aIdx}" id="q${qIdx}a${aIdx}" required ${aIdx === 0 ? "checked" : ""}>
+                            <label class="form-check-label" for="q${qIdx}a${aIdx}">Correct</label>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }
+
+            const questionHtml = `
+            <div class="card mb-3" id="question-${qIdx}">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Question</label>
+                        <input name="QuizQuestions[${qIdx}].Question" class="form-control question-input" required minlength="5"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Points</label>
+                        <input name="QuizQuestions[${qIdx}].Points" type="number" class="form-control points-input" value="1" min="1" required oninput="updateTotalPoints()" />
+                    </div>
+                    <div id="answers-container-${qIdx}">
+                        ${answersHtml}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeQuestion(${qIdx})">Remove Question</button>
+                </div>
+            </div>
+            `;
+            document.getElementById('questions-container').insertAdjacentHTML('beforeend', questionHtml);
+            updateTotalPoints();
+        }
+
+        function removeQuestion(qIdx) {
+            const qDiv = document.getElementById(`question-${qIdx}`);
+            if (qDiv) qDiv.remove();
+            updateTotalPoints();
+        }
+
+        function updateTotalPoints() {
+            let total = 0;
+            document.querySelectorAll('.points-input').forEach(function(input) {
+                const val = parseInt(input.value, 10);
+                if (!isNaN(val)) total += val;
+            });
+            document.getElementById('TotalPointsDisplay').textContent = '/' + total;
+
+            // Adjust max for PassingScore
+            const passingScoreInput = document.getElementById('PassingScoreInput');
+            passingScoreInput.max = total;
+            if (parseInt(passingScoreInput.value, 10) > total) {
+                passingScoreInput.value = total;
+            }
+        }
+
+        // Initial call in case there are pre-existing questions
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTotalPoints();
+            // Add client-side validation for at least one question
+            const form = document.getElementById('quiz-create-form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const questionCards = document.querySelectorAll('#questions-container .card');
+                    if (questionCards.length === 0) {
+                        alert('Please add at least one question.');
+                        e.preventDefault();
+                    }
+                });
+            }
+            });
+    </script>
+   
+}
+
+

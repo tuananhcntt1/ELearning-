@@ -1,0 +1,50 @@
+{
+    "isSuccess": true,
+    "message": "Request Success",
+    "statusCode": 200,
+    "timestamp": "2025-06-11T09:53:48.0030728Z",
+    "errors": null,
+    "data": {
+        "id": "e3bd10a0-3c0b-4f1c-b727-bd582eaf84fc",
+        "sectionId": "1011e8f4-7a5f-4df7-a29f-8adf67f654fd",
+        "title": "Introduction to C#",
+        "slug": "introduction-to-csharp",
+        "description":  "This is description",
+        "videoUrl": "https://www.youtube.com/embed/EazrhHMySQw?si=XUvdm3Bwtx6LC20a",
+        "content": "The basics of C#, including syntax, structure, and setup.",
+        "previousId": null,
+        "nextId": null,
+        "durationInMinutes": 10,
+        "lessonMaterials": [
+            {
+                "id": "3bf16a0b-b1e3-41a6-87ce-0e3a8482a916",
+                "lessonId": "e3bd10a0-3c0b-4f1c-b727-bd582eaf84fc",
+                "title": "C# IDE Configuration Files",
+                "fileUrl": "https://example.com/materials/flutter-ide-config.zip"
+            },
+            {
+                "id": "6e31572d-aa0f-4d4e-992c-80c17470e0d5",
+                "lessonId": "e3bd10a0-3c0b-4f1c-b727-bd582eaf84fc",
+                "title": "C# Development Environment Checklist",
+                "fileUrl": "https://example.com/materials/flutter-checklist.pdf"
+            },
+            {
+                "id": "4e336dc5-97f4-4856-b97c-94e34f489e1c",
+                "lessonId": "e3bd10a0-3c0b-4f1c-b727-bd582eaf84fc",
+                "title": "C# Installation Guide",
+                "fileUrl": "https://example.com/materials/flutter-setup-guide.pdf"
+            },
+            {
+                "id": "3d41c554-75fa-447a-9da2-98cb322e0c6d",
+                "lessonId": "e3bd10a0-3c0b-4f1c-b727-bd582eaf84fc",
+                "title": "C# Doctor Troubleshooting",
+                "fileUrl": "https://example.com/materials/flutter-troubleshooting.md"
+            }
+        ]
+    },
+    "userLessonProgress": {
+        "isCompleted": false,
+        "completedAt": null,
+        "watchTimeInSeconds":  0
+    }
+}

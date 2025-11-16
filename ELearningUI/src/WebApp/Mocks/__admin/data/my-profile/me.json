@@ -1,0 +1,22 @@
+{
+  "isSuccess": true,
+  "message": "My profile retrieved successfully",
+  "statusCode": 201,
+  "timestamp": "2025-06-12T10:00:32.051281Z",
+  "errors": null,
+  "data": {
+    "id": "ff35e7aa-f89b-4569-8728-08ddad669af3",
+    "userName": "admin",
+    "fullName": "Donald J Admin",
+    "email": "admin@elearning.com",
+    "dateOfBirth": "2001-05-18T00:00:00",
+    "address": "Admin house",
+    "createdDate": "2025-06-17T13:17:15.8248611",
+    "createdBy": "00000000-0000-0000-0000-000000000000",
+    "lastModified": "2025-06-17T13:17:15.8286333",
+    "lastModifiedBy": "00000000-0000-0000-0000-000000000000",
+    "roles": [
+      "Admin"
+    ]
+  }
+}

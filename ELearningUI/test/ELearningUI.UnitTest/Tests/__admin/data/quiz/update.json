@@ -1,0 +1,21 @@
+{
+    "data": {
+        "id": "123e4567-e89b-12d3-a456-426614174000",
+        "title": "Update",
+        "description": "string",
+        "timeLimit": 30,
+        "totalQuestion": 0,
+        "totalPoints": 0,
+        "passingScore": 70,
+        "sectionId": "123e4567-e89b-12d3-a456-426614174000",
+        "createdDate": "2025-06-19T03:57:00.284Z",
+        "createdBy": "123e4567-e89b-12d3-a456-426614174000",
+        "lastModified": "2025-06-19T03:57:00.284Z",
+        "lastModifiedBy": "123e4567-e89b-12d3-a456-426614174000",
+        "quizQuestions": []
+    },
+    "isSuccess": true,
+    "message": "string",
+    "statusCode": 200,
+    "timestamp": "2025-06-19T03:57:00.284Z"
+}	

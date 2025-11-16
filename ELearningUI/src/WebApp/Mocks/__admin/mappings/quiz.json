@@ -1,0 +1,95 @@
+﻿[
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Quiz/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/quiz/details.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        // Create a new quiz
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/quiz/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "put" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Quiz/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/quiz/update.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "delete" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Quiz/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/quiz/delete.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

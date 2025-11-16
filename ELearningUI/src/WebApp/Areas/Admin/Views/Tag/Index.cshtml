@@ -1,0 +1,75 @@
+﻿@model List<WebApp.ViewModels.Tag.TagVm>
+@{
+    ViewData["Title"] = "Tag List";
+}
+<div class="xs-pd-20-10 pd-ltr-20">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="title">
+                    <h4>Tag List</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Tags</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-box pb-10">
+        <div class="d-flex justify-content-between align-items-center pd-20">
+            <div class="text-blue h4 mb-0">Tag List</div>
+            <a asp-controller="Tag" asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i>
+                New Tag
+            </a>
+        </div>
+
+        <table class="data-table table nowrap">
+            <thead>
+                <tr>
+                    <th class="table-plus">Name</th>
+                    <th>Slug</th>
+                    <th>Created Date</th>
+                    <th>Created By</th>
+                    <th>Last Modified</th>
+                    <th>Last Modified By</th>
+                    <th class="datatable-nosort">Action</th>
+                </tr>
+            </thead>
+            <tbody id="category-table-body">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="table-plus">@item.Name</td>
+                        <td>@item.Slug</td>
+                        <td>@item.CreatedDate</td>
+                        <td>@item.CreateName</td>
+                        <td>@item.LastModified</td>
+                        <td>@item.ModifyName</td>
+                        <td>
+                            <div class="dropdown">
+                                <a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle"
+                                   href="#"
+                                   role="button"
+                                   data-toggle="dropdown">
+                                    <i class="dw dw-more"></i>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="dropdown-item"><i class="dw dw-eye"></i> View</a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="dropdown-item"><i class="dw dw-edit2"></i> Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="dropdown-item" onclick="return confirm_delete(event, this.href)"><i class="dw dw-delete-3"></i>Delete</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+</div>
+

@@ -1,0 +1,19 @@
+﻿@model List<SelectListItem>
+@{
+    var name = ViewData["Name"] as string ?? "OrderBy";
+    var isDesc = (bool)(ViewData["IsDesc"] ?? true);
+}
+
+<div class="d-flex align-items-center gap-2">
+    <select id="@name" name="@name" class="border-0 bg-transparent" onchange="handleFilterChange(this)">
+        @foreach (var item in Model)
+        {
+            <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+        }
+    </select>
+
+    <button type="button" class="btn btn-outline-secondary border-0" onclick="toggleOrder()">
+        <i id="sortIcon" class="bi @(isDesc ? "bi-sort-up" : "bi-sort-down")">
+        </i>
+    </button>
+</div>

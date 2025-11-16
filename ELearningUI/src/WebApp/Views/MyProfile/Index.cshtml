@@ -1,0 +1,117 @@
+﻿@model MyProfileVm
+
+@{
+    ViewData["Title"] = "My profile";
+}
+
+<!-- Start Preloader area -->
+<div class="loader-wrapper">
+    <div class="loader">
+        <div class="dot-wrap">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+</div>
+<!-- End Preloader area -->
+
+<section class="single-course-area container ptb-100 vstack gap-3">
+    <section class="row">
+        <div class="card shadow-sm border-0 p-4">
+            <div class="row g-5 align-items-center">
+                <div class="col-md-3 text-center">
+                    <img src="~/img/user-default-icon.png" class="rounded-circle img-fluid mb-3" alt="Profile Picture">
+                    <h3 class="m-0">@Model.Username</h3>
+                </div>
+
+                <div class="col-md-9 vstack gap-3">
+                    <h2>My Profile</h2>
+
+                    <div>
+                        <div class="row profile-grid-row">
+                            <div class="col-md-4 profile-label">
+                                <i class="bi bi-envelope me-2"></i>Email
+                            </div>
+                            <a href="mailto:@Model.Email" class="col-md-8 link-dark">@Model.Email</a>
+                        </div>
+
+                        <div class="row profile-grid-row">
+                            <div class="col-md-4 profile-label">
+                                <i class="bi bi-person me-2"></i>Full name
+                            </div>
+                            <div class="col-md-8">@(Model.FullName ?? "N/A")</div>
+                        </div>
+
+                        <div class="row profile-grid-row">
+                            <div class="col-md-4 profile-label">
+                                <i class="bi bi-cake me-2"></i>Date of Birth
+                            </div>
+                            <div class="col-md-8">@(Model.DateOfBirth?.ToString("d") ?? "N/A")</div>
+                        </div>
+
+                        <div class="row profile-grid-row">
+                            <div class="col-md-4 profile-label">
+                                <i class="bi bi-house me-2"></i>Address
+                            </div>
+                            <div class="col-md-8">@(Model.Address ?? "N/A")</div>
+                        </div>
+                    </div>
+
+                    <div class="hstack gap-3 align-self-end">
+                        <a asp-action="ChangePassword" class="default-btn default-btn-outline"><i class="bi bi-key-fill me-2"></i>Change password</a>
+                        <a asp-action="Update" class="default-btn default-btn-outline"><i class="bi bi-pencil-fill me-2"></i>Update profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="row tab single-course-tab">
+        <ul class="tabs">
+            <li>
+                <a href="javascript:;">Incomplete courses</a>
+            </li>
+            <li>
+                <a href="javascript:;">Completed courses</a>
+            </li>
+        </ul>
+
+        <div class="tab_content">
+            <div class="tabs_item courseListContent" id="courseListContent">
+                <div class="row mb-3">
+                    <div class="col-lg-6">
+                        <h3>You have @Model.IncompleteCourses.Count incomplete course(s)</h3>
+                    </div>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    @foreach (CourseProgressVm course in Model.IncompleteCourses)
+                    {
+                        <div class="col">
+                            <partial name="Partials/_CourseProgressCardPartial" model="course" />
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="tabs_item" id="courseListContent">
+                <div class="row mb-3">
+                    <div class="col-lg-6">
+                        <h3>You have @Model.CompletedCourses.Count completed course(s)</h3>
+                    </div>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    @foreach (CourseProgressVm course in Model.CompletedCourses)
+                    {
+                        <div class="col">
+                            <partial name="Partials/_CourseCompletedCardPartial" model="course" />
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+</section>

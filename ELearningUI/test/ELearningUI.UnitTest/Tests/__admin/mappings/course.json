@@ -1,0 +1,547 @@
+﻿[
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/course/list.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/slug/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/course/details.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+
+    // GET BY ID
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d59e",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/course/get-by-id.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d59f",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/404.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // ENROLL
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d590/enroll",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/course/enroll.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d591/enroll",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 401,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/401.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d593/enroll",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/404.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d594/enroll",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/400.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // CREATE
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/course",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Create\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/course/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Unauthorized\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 401,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/401.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"BadRequest\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/400.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Forbidden\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 403,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/403.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // UPDATE
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Update\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/course/update.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Unauthorized\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 401,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/401.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"BadRequest\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/400.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Forbidden\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 403,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/403.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Not found\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/404.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+
+    // DELETE
+    {
+        "Request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d590",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/course/delete.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d591",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 401,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/401.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d592",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 403,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/403.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/575aa951-b34a-4821-8860-27488c81d593",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/404.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+
+]

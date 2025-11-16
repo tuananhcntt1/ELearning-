@@ -1,0 +1,9 @@
+{
+    "isSuccess": false,
+    "statusCode": 404,
+    "message": "Section not found",
+    "errors": {
+        "Id": [ "Section with given ID does not exist" ]
+    },
+    "timestamp": "2025-06-19T03:57:00.284Z"
+}

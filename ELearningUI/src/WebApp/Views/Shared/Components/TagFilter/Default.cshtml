@@ -1,0 +1,27 @@
+﻿@model List<TagVm>
+
+@{
+    var name = ViewData["Name"] as string ?? "TagSlug";
+    var selectedValue = ViewData["SelectedValue"]?.ToString();
+}
+
+<div class="showing-top-bar-ordering">
+    <select id="@name" name="@name" class="form-select" onchange="handleFilterChange(this)">
+        <option value="">Select Tag</option>
+
+        @foreach (var item in Model)
+        {
+            var isSelected = item.Slug.ToString() == selectedValue ? " selected" : "";
+            @: <option value="@item.Slug"@Html.Raw(isSelected)>@item.Name</option>
+        }
+    </select>
+</div>
+
+<style>
+    .form-select span {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>

@@ -1,0 +1,117 @@
+﻿[
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/section/byId.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "BodyPatterns": [
+                {
+                    "Matcher": "EqualToJson",
+                    "Json": {
+                        "courseId": "ca1297ef-69f4-4b72-c5f0-08ddaf176e61",
+                        "name": "React Fundamentals",
+                        "previousId": null,
+                        "nextId": null
+                    }
+                }
+            ]
+        },
+        "Response": {
+            "StatusCode": 201,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/section/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "put" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/*",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "BodyPatterns": [
+                {
+                    "Matcher": "EqualToJson",
+                    "Json": {
+                        "id": "28f2c3f9-d212-4d7a-8dd1-73d1644b8935",
+                        "courseId": "ca1297ef-69f4-4b72-c5f0-08ddaf176e61",
+                        "name": "React Fundamentals",
+                        "previousId": null,
+                        "nextId": null
+                    }
+                }
+            ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/section/edit.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "delete" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/*",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/section/delete.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

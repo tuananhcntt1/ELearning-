@@ -1,0 +1,82 @@
+﻿@using WebApp.Services
+@model LessonVm
+@{
+	var embedUrl = CourseService.SanitizeYouTubeEmbedUrl(Model.VideoUrl);
+}
+<div class="course-lesson-study--container" id="course-lesson-study--container">
+	@if(!string.IsNullOrEmpty(embedUrl))
+	{
+		<iframe id="youtube-player" src="@($"{embedUrl}{(embedUrl.Contains("?") ? "&" : "?")}enablejsapi=1")" title="@Model.VideoUrl" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+	}
+	else
+	{
+		<p style="color: red;">This lesson has an invalid video URL.</p>
+	}
+	<input type="checkbox" name="" class="nav__content" id="nav-content" style="display: none" />
+	<div class="course-lesson-study-info">
+		<label class="course-lesson-info--header" for="nav-content" style="cursor: pointer">
+			<div class="course-lesson-info-header--title">
+				Lesson Detail
+			</div>
+			<label class="course-lesson-info-header--icon" for="nav-content">
+				<i class="bi bi-chevron-double-up"></i>
+			</label>
+		</label>
+		<div class="course-lesson-info--content">
+			<div class="course-lesson-content">
+				<span>Content:</span> @(Html.Raw(Model.Content))
+			</div>
+			<div class="course-lesson-material">
+				<div class="course-lesson-material-title">Lesson Material:</div>
+				<ul style="list-style: none;">
+					@foreach(var lessonMaterial in Model.LessonMaterials)
+					{
+						<li style="margin-left: 2%;">
+							@* <a href="@lessonMaterial.FileUrl" target="_blank" title="@lessonMaterial.Title">@lessonMaterial.Title</a> *@
+							@* <a href="@Url.Action("OnGetDownloadFile", "Courses", new { fileUrl = "https://res.cloudinary.com/dkeit4nfl/raw/upload/v1750130989/lesson-materials/281807e5-5ead-4f02-8c33-177697f2c621/VN02824506403-28-07-2024-ETRF_vsmhpg.pdf" })" title="@lessonMaterial.Title">@lessonMaterial.Title</a> *@
+							<a href="@Url.Action("OnGetDownloadFile", "Courses", new { fileUrl = lessonMaterial.FileUrl })" title="@lessonMaterial.Title">
+								<span style="margin-right: 6px;"><i class="bi bi-download"></i></span>
+								@lessonMaterial.Title
+							</a>
+						</li>
+					}
+				</ul>
+			</div>
+			<div class="course-lesson-btn-complete">
+				@if(!Model.UserLessonProgress.IsCompleted)
+				{
+					<button class="course-lesson-button-complete" id="course-lesson-button-complete" onclick="CompleteLesson('@Model.Id')">
+						Lesson Completed
+					</button>
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+<script defer>
+	setTimeout(() => {
+		if (typeof YT !== "undefined" && YT.Player) {
+			onYouTubeIframeAPIReady();
+		} else {
+			console.log("YouTube API failed to load.");
+		}
+	}, 2000);
+
+	var player;
+	function onYouTubeIframeAPIReady() {
+		player = new YT.Player('youtube-player', {
+			events: {
+				'onStateChange': onPlayerStateChange
+			}
+		});
+		// console.log({player});
+	}
+	function onPlayerStateChange(event) {
+		if (event.data === YT.PlayerState.ENDED && "@((Model.UserLessonProgress.IsCompleted).ToString().ToLower())" == "false") {
+			// console.log("Video has ended!");
+			// alert("Video finished!"); // Example action
+			CompleteLesson('@Model.Id');
+		}
+	}
+</script>

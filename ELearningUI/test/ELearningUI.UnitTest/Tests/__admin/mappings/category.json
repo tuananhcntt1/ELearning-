@@ -1,0 +1,241 @@
+[
+    {
+        "Scenario": "Category Scenario",
+        "SetStateTo": "Success",
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [
+                "GET"
+            ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/category/success-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Scenario": "Category Scenario",
+        "WhenStateIs": "Success",
+        "SetStateTo": "Empty",
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [
+                "GET"
+            ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/category/empty-array-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Scenario": "Category Scenario",
+        "WhenStateIs": "Empty",
+        "SetStateTo": "Null",
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [
+                "GET"
+            ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/category/null-data-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Scenario": "Category Scenario",
+        "WhenStateIs": "Null",
+        "SetStateTo": "Id",
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [ "GET" ]
+        },
+        "Response": {
+            "StatusCode": 500,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsJson": {
+                "isSuccess": false,
+                "message": "Internal server error occurred.",
+                "statusCode": 500,
+                "timestamp": "2025-06-13T10:03:00Z",
+                "data": null
+            }
+        }
+    },
+
+    // GetCategoryById
+    {
+        "Scenario": "Category Scenario",
+        "WhenStateIs": "Id",
+        "SetStateTo": "slug",
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories/00000000-0000-0000-0000-000000000001",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [ "GET" ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/category/get.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // GetCategoryBySlug
+    {
+        "Scenario": "Category Scenario",
+        "WhenStateIs": "slug",
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories/slug/development",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [ "GET" ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/category/get.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // CreateCategory
+    {
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [ "POST" ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/category/200-guid.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // UpdateCategory
+    {
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories/00000000-0000-0000-0000-00000000abcd",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [ "PUT" ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/200.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // DeleteCategory
+    {
+        "Request": {
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/categories/00000000-0000-0000-0000-00000000abcd",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Methods": [ "DELETE" ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/200.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

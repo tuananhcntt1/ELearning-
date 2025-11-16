@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Form Submission</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: #f4f6fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 24px rgba(44,62,80,0.08);
+            padding: 32px 28px;
+        }
+
+        h2 {
+            color: #2d3748;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .info-row {
+            margin-bottom: 18px;
+        }
+
+        .label {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .value {
+            color: #2d3748;
+            font-size: 16px;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .message-box {
+            background: #f7fafc;
+            border-left: 4px solid #3182ce;
+            padding: 16px 18px;
+            border-radius: 6px;
+            color: #2d3748;
+            font-size: 15px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(49,130,206,0.04);
+        }
+
+        .reply-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #3182ce 0%, #63b3ed 100%);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(49,130,206,0.10);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+            .reply-btn:hover {
+                background: linear-gradient(90deg, #2563eb 0%, #4299e1 100%);
+                box-shadow: 0 4px 16px rgba(49,130,206,0.18);
+            }
+
+        .footer {
+            color: #a0aec0;
+            font-size: 12px;
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 18px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>New Contact Form Submission</h2>
+        <div class="info-row">
+            <span class="label">Name</span>
+            <span class="value">{{Username}}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Email</span>
+            <span class="value">{{Email}}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Subject</span>
+            <span class="value">{{Subject}}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Message</span>
+            <div class="message-box">
+                {{Message}}
+            </div>
+        </div>
+        <a class="reply-btn" href="mailto:{{Email}}?subject=Re: {{Subject}}">Reply to {{Username}}</a>
+        <div class="footer">
+            &copy; {{Year}} ELearning Platform. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>

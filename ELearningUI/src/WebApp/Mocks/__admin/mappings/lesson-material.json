@@ -1,0 +1,48 @@
+﻿[
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "ExactMatcher",
+                        "Pattern": "/lesson-materials",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/lesson-material/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "delete" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/lesson-materials/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/delete-succeeds.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

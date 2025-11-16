@@ -1,0 +1,63 @@
+﻿@model WebApp.ViewModels.Category.CategoryAdminVm
+
+@{
+    ViewData["Title"] = "Category Detail";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+        <!-- PAGE HEADER -->
+        <div class="page-header mb-4">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title"><h4>Category Detail</h4></div>
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/Admin">Home</a></li>
+                            <li class="breadcrumb-item"><a href="/Admin/Category">Category</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY INFO TABLE -->
+        <div class="card-box p-4">
+            <h4 class="text-center mb-4 font-weight-bold">CATEGORY INFORMATION</h4>
+
+            <div class="table-responsive">
+                <table class="table table-striped text-center align-middle">
+                    <tbody>
+                        <tr>
+                            <th style="width: 200px;">Name</th>
+                            <td>@(string.IsNullOrEmpty(Model.Name) ? Html.Raw("<span class='text-muted'>No data</span>") : Model.Name)</td>
+                        </tr>
+                        <tr>
+                            <th>Created Date</th>
+                            <td>@(Model.CreatedDate != DateTime.MinValue ? Model.CreatedDate.ToString("dd/MM/yyyy HH:mm") : Html.Raw("<span class='text-muted'>No data</span>"))</td>
+                        </tr>
+                        <tr>
+                            <th>Created By</th>
+                            <td>@(string.IsNullOrEmpty(Model.CreatedByName) ? Html.Raw("<span class='text-muted'>No data</span>") : Model.CreatedByName)</td>
+                        </tr>
+                        <tr>
+                            <th>Last Modified</th>
+                            <td>@(Model.LastModified.HasValue? Model.LastModified?.ToString("dd/MM/yyyy HH:mm") : Html.Raw("<span class='text-muted'>No data</span>"))</td>
+                        </tr>
+                        <tr>
+                            <th>Modified By</th>
+                            <td>@(string.IsNullOrEmpty(Model.LastModifiedByName) ? Html.Raw("<span class='text-muted'>Unknown</span>") : Model.LastModifiedByName)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-3">
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">
+                    Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

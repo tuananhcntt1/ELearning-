@@ -1,0 +1,20 @@
+{
+    "data": {
+        "id": "11111111-1111-1111-1111-111111111111",
+        "fullName": "Donald J Admin",
+        "userName": "donald.admin",
+        "email": "donald.admin@example.com",
+        "dateOfBirth": "2015-05-18T10:30:45",
+        "address": "Admin house",
+        "createdDate": "2025-06-18T13:49:21.1056298",
+        "createdBy": "00000000-0000-0000-0000-000000000000",
+        "lastModified": "2025-06-18T13:49:21.1089117",
+        "lastModifiedBy": "00000000-0000-0000-0000-000000000000",
+        "roles": [ "Admin", "User" ]
+    },
+    "isSuccess": true,
+    "message": "User loaded successfully",
+    "statusCode": 200,
+    "timestamp": "2025-06-18T10:25:00Z",
+    "errors": null
+}

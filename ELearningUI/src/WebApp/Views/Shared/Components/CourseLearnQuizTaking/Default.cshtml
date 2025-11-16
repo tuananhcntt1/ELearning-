@@ -1,0 +1,321 @@
+﻿@model List<QuizQuestionVm>
+
+@{
+    ViewData["Title"] = "Take Quiz";
+}
+
+@if (Model != null)
+{
+    <div class="mb-3 d-flex justify-content-between">
+        <div class="quiz-timer text-end">
+            <span class="timer-label">Time Remaining:</span>
+            <span id="timer-display" class="timer-countdown">--:--</span>
+        </div>
+        <div class="quiz-progress">
+            <div class="progress" style="height: 1.5rem;">
+                <div id="quizProgressBar" class="progress-bar bg-success" role="progressbar"
+                     style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="@Model.Count">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="quiz-container-wrapper">
+        <div class="quiz-container">
+            <form id="quizForm" method="post" action="/Courses/SubmitQuiz">
+                @Html.AntiForgeryToken()
+                @for (int qIndex = 0; qIndex < Model.Count; qIndex++)
+                {
+                    var question = Model[qIndex];
+
+                    <input type="hidden" name="Answers[@qIndex].QuestionId" value="@question.Id" />
+
+                    <div class="d-flex justify-content-between">
+                        <div class="quiz-question-title">
+                            @($"{qIndex + 1}. {question.Question}")
+                        </div>
+                        <div>
+                            <small>Pts: @question.Points</small>
+
+                        </div>
+                    </div>
+
+                    @for (int aIndex = 0; aIndex < question.QuizAnswers.Count; aIndex++)
+                    {
+                        var answer = question.QuizAnswers[aIndex];
+                        string inputName = $"Answers[{qIndex}].SelectedAnswerId";
+                        string inputId = $"q{qIndex}_a{aIndex}";
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input d-none" type="radio"
+                                   id="@inputId"
+                                   name="@inputName"
+                                   value="@answer.Id" />
+                            <label class="form-check-label quiz-option" for="@inputId">
+                                @answer.AnswerText
+                            </label>
+                        </div>
+                    }
+                }
+
+                <input type="hidden" name="UserQuizId" value="@ViewBag.UserQuizId" />
+                <input type="hidden" name="TimeSpentInSeconds" value="60" /> @* TODO: Calculate time logic*@
+
+                <div class="text-end mt-4">
+                    <button type="button" class="quiz-submit-btn" onclick="HandleCourseLearnQuizTakingSubmit(event)">Submit Quiz</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+<script defer>
+
+    let totalTimeInSeconds = @ViewBag.TimeLimitMinute * 60;
+    let timeSpent = 0;
+
+    function formatTime(seconds) {
+        const min = Math.floor(seconds / 60).toString().padStart(2, '0');
+        const sec = (seconds % 60).toString().padStart(2, '0');
+        return `${min}:${sec}`;
+    }
+
+    function startQuizTimer() {
+        const display = document.getElementById("timer-display");
+        timerInterval = setInterval(() => {
+            if (totalTimeInSeconds <= 0) {
+                clearInterval(timerInterval);
+                HandleCourseLearnQuizTakingSubmit(); // auto-submit
+            } else {
+                totalTimeInSeconds--;
+                timeSpent++;
+                display.textContent = formatTime(totalTimeInSeconds);
+            }
+        }, 1000);
+    }
+
+    function ClearTimerInterval(){
+        if(timerInterval){
+		    clearInterval(timerInterval);
+        }
+    }
+
+    let pendingManualSubmit = false;
+
+    function HandleCourseLearnQuizTakingSubmit(e) {
+        // Only show confirmation for manual submits (not auto-submit)
+        if (typeof e !== "undefined") {
+            Swal.fire({
+                title: 'Submit Quiz?',
+                text: "Are you sure you want to submit your quiz?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#6D28D2',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, submit it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    submitQuiz();
+                }
+            });
+            return;
+        }
+        // For auto-submit (no event), just submit
+        submitQuiz();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('confirmQuizSubmitBtn').addEventListener('click', function () {
+            // Hide modal
+            var modalEl = document.getElementById('quizSubmitConfirmModal');
+            var modal = bootstrap.Modal.getInstance(modalEl);
+            modal.hide();
+            if (pendingManualSubmit) {
+                pendingManualSubmit = false;
+                submitQuiz();
+            }
+        });
+    });
+
+    function submitQuiz() {
+        clearInterval(timerInterval);
+        document.querySelector("input[name='TimeSpentInSeconds']").value = timeSpent;
+        removeLoader();
+        $.ajax({
+            type: "POST",
+            url: "/Courses/SubmitQuiz",
+            data: $("#quizForm").serialize(),
+            success: function (response) {
+                addLoader();
+                const queryParams = new URLSearchParams({
+                    UserQuizId: response.userQuizId
+                }).toString();
+
+                $(".course-body--study").load(`/Courses/HandleCourseLearnQuizTakingSubmit?${queryParams}`, () =>{
+                    if(response.isPassed){
+                        if(response.learningProgress == 100) {
+                            const progressContent = document.querySelector('.rating-bar-content .start');
+                            progressContent.innerHTML = `Completed`;
+                        }
+                        const progressBar = document.querySelector('.rating-bar-content .skills');
+                        const progressNumber = document.querySelector('.rating-bar-content .percent');
+                        progressBar.style.width = `${response.learningProgress}%`;
+                        progressBar.style.transition = `width .8s linear`;
+                        progressNumber.innerHTML = `${response.learningProgress}%`;
+
+                        // Update Status
+                        const currentLesson = document.querySelector('.course-learn--component.active > .course-component--icon');
+                        const currentLessonIcon = document.querySelector('.course-learn--component.active > .course-component--icon > i');
+                        currentLesson.style.removeProperty("color");
+                        currentLessonIcon.classList.remove("bi-circle");
+                        currentLessonIcon.classList.add("bi-check-circle-fill");
+
+                        toastr.success("Quiz passed successfully!");
+                    }
+                    totalTimeInSeconds = @ViewBag.TimeLimitMinute * 60;
+                    timeSpent = 0;
+                });
+            },
+            error: function (xhr) {
+                addLoader();
+                toastr.error(xhr.responseJSON.message || "An error occurred while starting the quiz.");
+                console.error(xhr.responseText);
+            }
+        });
+    }
+    function updateQuizProgress() {
+        // Count how many questions have an answer selected
+        let answered = 0;
+        const total = @Model.Count;
+        for (let i = 0; i < total; i++) {
+            if (document.querySelector(`input[name="Answers[${i}].SelectedAnswerId"]:checked`)) {
+                answered++;
+            }
+        }
+        const percent = Math.round((answered / total) * 100);
+        const bar = document.getElementById('quizProgressBar');
+        bar.style.width = percent + '%';
+        bar.setAttribute('aria-valuenow', answered);
+        bar.textContent = '';
+    }
+
+    function initCourseLearnQuizTaking() {
+        // Example: update progress when an answer is selected
+        document.querySelectorAll('input[type="radio"][name^="Answers"]').forEach(input => {
+            input.addEventListener('change', updateQuizProgress);
+        });
+
+        // Start the timer
+        startQuizTimer();
+
+        // Optionally, update progress on load
+        updateQuizProgress();
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+    .quiz-container-wrapper {
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem;
+    }
+    .quiz-container {
+        max-width: 900px;
+        margin: 3rem auto;
+        background: #fff;
+        border-radius: 1rem;
+        padding: 2rem 2.5rem;
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.05);
+    }
+
+    .quiz-question-block {
+        margin-bottom: 2.5rem;
+    }
+
+    .quiz-question-title {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .quiz-option {
+        background: #f8f9fa;
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        transition: background 0.15s;
+        cursor: pointer;
+    }
+
+    .form-check-input:checked + label {
+        background-color: #6D28D2;
+        color: white;
+    }
+
+    .form-check-label {
+        display: block;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .quiz-submit-btn {
+        background-color: #6D28D2;
+        color: white;
+        font-weight: 600;
+        padding: 0.75rem 1.75rem;
+        border-radius: 0.5rem;
+        border: none;
+        transition: 0.2s;
+    }
+
+    .quiz-submit-btn:hover {
+        background-color: #5b21b6;
+        transform: translateY(-1px);
+        box-shadow: 0 0.5rem 1rem rgba(109, 40, 210, 0.2);
+    }
+
+    .quiz-timer {
+        font-size: 1.25rem;
+        font-weight: 500;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        display: inline-block;
+        min-width: 240px;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.05);
+    }
+
+    .timer-label {
+        color: #495057;
+        margin-right: 0.5rem;
+    }
+
+    .timer-countdown {
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        color: #dc3545; 
+    }
+
+    .quiz-progress {
+        min-width: 240px;
+        display: flex;
+        align-items: center;
+    }
+
+    .quiz-progress .progress {
+        width: 100%;
+        height: 1rem; /* Bootstrap default, small and clean */
+        background-color: #e9ecef;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        box-shadow: none;
+        min-width: 0;
+    }
+
+    .quiz-progress .progress-bar {
+        min-width: 0 !important; /* Allow true 0% width */
+        font-size: 0.85rem;
+        padding: 0;
+        transition: width 0.4s;
+    }
+
+</style>

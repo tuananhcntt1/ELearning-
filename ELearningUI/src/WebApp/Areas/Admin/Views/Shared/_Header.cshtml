@@ -1,0 +1,31 @@
+﻿<!-- Start Header area -->
+<div class="header">
+	<div class="header-left">
+		<div class="menu-icon bi bi-list"></div>
+	</div>
+	<div class="header-right">
+		<div class="user-info-dropdown">
+			@if (User.Identity?.IsAuthenticated ?? false)
+			{
+				<div class="dropdown">
+					<a class="dropdown-toggle"
+				   href="#"
+				   role="button"
+				   data-toggle="dropdown">
+					<span class="user-icon">
+						<img src="~/admin/vendors/images/photo1.jpg" alt="" />
+					</span>
+					<span class="user-name">@User.Identity.Name</span>
+				</a>
+				<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+						<a class="dropdown-item" asp-controller="MyProfile" asp-action="Index" asp-area=""><i class="dw dw-user1"></i> Profile</a>
+					<form asp-area="" asp-controller="Auth" asp-action="Logout" style="display:inline; width:100%;">
+						<button type="submit" class="dropdown-item"><i class="dw dw-logout"></i> Log Out</button>
+					</form>
+				</div>
+			</div>
+			}
+		</div>
+	</div>
+</div>
+<!-- End Header area -->

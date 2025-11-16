@@ -1,0 +1,8 @@
+{
+  "message": "Invalid user quiz ID",
+  "isSuccess": false,
+  "statusCode": 400,
+  "errors": {
+    "general": ["UserQuiz with ID 00000000-0000-0000-0000-000000000001 was not found"]
+  }
+}

@@ -1,0 +1,26 @@
+{
+    "data": {
+        "id": "28f2c3f9-d212-4d7a-8dd1-73d1644b8935",
+        "courseId": "ca1297ef-69f4-4b72-c5f0-08ddaf176e61",
+        "name": "React Fundamentals",
+        "previousId": "caf209d6-efe5-43c4-9964-929bd12dc2e2",
+        "nextId": null,
+        "quiz": {
+            "id": "00000000-0000-0000-0000-000000000000",
+            "description": null,
+            "timeLimit": 0,
+            "totalQuestion": 0,
+            "passingScore": 0
+        },
+        "lessons": [],
+        "createdDate": "2025-06-20T16:17:12.9007475",
+        "createdBy": "78f0c9d9-1e02-469d-359c-08ddac7a09a8",
+        "lastModified": "2025-06-23T01:50:57.8140324+07:00",
+        "lastModifiedBy": "78f0c9d9-1e02-469d-359c-08ddac7a09a8"
+    },
+    "isSuccess": true,
+    "message": "Section updated successfully.",
+    "statusCode": 200,
+    "timestamp": "2025-06-22T18:50:57.856481Z",
+    "errors": null
+}

@@ -1,0 +1,130 @@
+﻿@model UpdateUserForAdminVm
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="title">
+                        <h4>Edit User</h4>
+                    </div>
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Index" asp-controller="Dashboard">Home</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Index" asp-controller="User">Users</a>
+                            </li>
+                            <li style="display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; max-width: 400px;" class="breadcrumb-item active" aria-current="page">
+                                @Model.OriginalTitle (@Model.Username)
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="pd-20 card-box mb-30">
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="OriginalTitle" />
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Username</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="Username" class="form-control" value="@Model.Username" readonly />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Email</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="Email" class="form-control" value="@Model.Email" readonly />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Full Name</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Date of Birth</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="DateOfBirth" class="form-control" type="date" />
+                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Address</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="Address" class="form-control" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Roles</label>
+                    <div class="col-sm-12 col-md-10">
+                        <select asp-for="Roles"
+                                multiple
+                                class="form-control selectpicker"
+                                data-actions-box="true"
+                                data-selected-text-format="count">
+                            @foreach (var role in Model.AvailableRoles)
+                            {
+                                <option value="@role.Key" selected="@Model.Roles.Contains(role.Key)">
+                                    @role.Value
+                                </option>
+                            }
+                        </select>
+
+                        <span asp-validation-for="Roles" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Created Date</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="CreatedDate" class="form-control" value="@Model.CreatedDate.ToString("yyyy-MM-dd HH:mm")" readonly />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Last Modified</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="LastModified" class="form-control" value="@Model.LastModified?.ToString("yyyy-MM-dd HH:mm")" readonly />
+                    </div>
+                </div>
+
+
+                <div class="justify-content-center" style="display: flex;">
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                    <div class="col-auto">
+                        <a asp-area="Admin" asp-controller="User" asp-action="Index" class="btn btn-outline-secondary">
+                            Back to List
+                        </a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

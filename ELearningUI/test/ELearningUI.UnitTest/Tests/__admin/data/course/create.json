@@ -1,0 +1,35 @@
+{
+    "data": {
+        "id": "123e4567-e89b-12d3-a456-426614174000",
+        "title": "Create",
+        "description": null,
+        "shortDescription": null,
+        "slug": "string",
+        "imageUrl": null,
+        "instructorId": "123e4567-e89b-12d3-a456-426614174000",
+        "instructorName": "string",
+        "categoryId": "575aa951-b34a-4821-8860-27488c81d594",
+        "categoryName": "string",
+        "totalLesson": 1,
+        "durationInHours": 1,
+        "level": 2,
+        "totalEnrolled": 1,
+        "isEnrolled": true,
+        "tags": [
+            {
+                "id": "123e4567-e89b-12d3-a456-426614174000",
+                "name": "string",
+                "slug": "string"
+            }
+        ],
+        "createdDate": "2025-06-24T01:26:33.860Z",
+        "createdBy": "123e4567-e89b-12d3-a456-426614174000",
+        "lastModified": null,
+        "lastModifiedBy": null
+    },
+    "isSuccess": true,
+    "message": "string",
+    "statusCode": 200,
+    "timestamp": "2025-06-24T01:26:33.860Z",
+    "errors": null
+}

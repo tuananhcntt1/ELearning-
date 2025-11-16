@@ -1,0 +1,15 @@
+{
+    "isSuccess": true,
+    "message": "Category list fetched successfully.",
+    "statusCode": 200,
+    "timestamp": "2025-06-13T10:00:00Z",
+    "data": {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "name": "Development",
+        "slug": "development",
+        "createdDate": "2025-01-01T00:00:00Z",
+        "createdBy": "22222222-2222-2222-2222-222222222222",
+        "lastModified": null,
+        "lastModifiedBy": null
+    }
+}

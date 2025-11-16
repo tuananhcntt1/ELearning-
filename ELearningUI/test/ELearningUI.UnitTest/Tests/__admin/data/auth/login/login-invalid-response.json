@@ -1,0 +1,7 @@
+{
+    "isSuccess": false,
+    "data": null,
+    "message": "Invalid username or password.",
+    "statusCode": 400,
+    "timestamp": "2025-06-10T12:00:00Z"
+}

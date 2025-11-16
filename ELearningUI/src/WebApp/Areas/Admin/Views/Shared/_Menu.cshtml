@@ -1,0 +1,73 @@
+﻿@{
+	var currentUrl = Url.ActionContext.HttpContext.Request.Path.Value;
+	// string urlFullPart = Context.Request.Path + Context.Request.QueryString;
+
+	// Normalize the URL: remove "/Index" if it's at the end
+	if (currentUrl!.EndsWith("/Index", StringComparison.OrdinalIgnoreCase))
+	{
+		currentUrl = currentUrl.Replace("/Index", "");
+	}
+}
+
+<div class="left-side-bar">
+	<div class="brand-logo d-flex justify-content-center">
+		<a asp-area="" asp-controller="Home" asp-action="Index">
+			@* 	<img src="~/admin/vendors/images/deskapp-logo.svg" alt="" class="dark-logo" />
+				<img src="~/admin/vendors/images/deskapp-logo-white.svg" alt="" class="light-logo" /> *@
+			<div class="logo">
+				<span>&nbsp;ELearning&nbsp;</span>
+			</div>
+		</a>
+		<div class="close-sidebar" data-toggle="left-sidebar-close">
+			<i class="ion-close-round"></i>
+		</div>
+	</div>
+	<div class="menu-block customscroll">
+		<div class="sidebar-menu">
+			<ul id="accordion-menu">
+				<li>
+					<a asp-area="" asp-controller="Home" asp-action="Index" class="dropdown-toggle no-arrow">
+						<span class="micon bi bi-house"></span><span class="mtext">Home</span>
+					</a>
+				</li>
+				<li>
+					<a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="dropdown-toggle no-arrow @(currentUrl == "/Admin" ? "active" : "")">
+						<span class="micon bi bi-pie-chart"></span><span class="mtext">Dashboard</span>
+					</a>
+				</li>
+				<li class="dropdown">
+					<a href="javascript:;" class="dropdown-toggle" data-url="/Admin/Course">
+						<span class="micon bi bi-book"></span><span class="mtext">Courses</span>
+					</a>
+					<ul class="submenu">
+						<li><a asp-area="Admin" asp-controller="Course" asp-action="Index" class="@(currentUrl == "/Admin/Course" ? "active" : "")">All Courses</a></li>
+					</ul>
+				</li>
+				<li class="dropdown">
+					<a href="javascript:;" class="dropdown-toggle" data-url="/Admin/Category">
+						<span class="micon bi bi-list-nested"></span><span class="mtext">Categories</span>
+					</a>
+					<ul class="submenu">
+						<li><a asp-area="Admin" asp-controller="Category" asp-action="Index" class="@(currentUrl == "/Admin/Category" ? "active" : "")">All Categories</a></li>
+						</ul>
+					</li>
+				<li class="dropdown">
+					<a href="javascript:;" class="dropdown-toggle" data-url="/Admin/Tag">
+						<span class="micon bi bi-tag"></span><span class="mtext">Tags</span>
+					</a>
+					<ul class="submenu">
+						<li><a asp-area="Admin" asp-controller="Tag" asp-action="Index" class="@(currentUrl == "/Admin/Tag" ? "active" : "")">All Tags</a></li>
+					</ul>
+				</li>
+				<li class="dropdown">
+					<a href="javascript:;" class="dropdown-toggle" data-url="/Admin/User">
+					<span class="micon bi bi-people"></span><span class="mtext">Users</span>
+					</a>
+					<ul class="submenu">
+						<li><a asp-area="Admin" asp-controller="User" asp-action="Index" class="@(currentUrl == "/Admin/User" ? "active" : "")">All Users</a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>

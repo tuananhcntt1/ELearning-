@@ -1,0 +1,32 @@
+[
+    {
+        "fullname": "Donald J Admin",
+        "dateOfBirth": "2015-05-18T10:30:45",
+        "address": "Admin house",
+        "createdDate": "2024-05-18T10:30:45"
+    },
+    {
+        "fullname": "John Weasley",
+        "dateOfBirth": "2010-05-18T10:30:45",
+        "address": "Instructor house",
+        "createdDate": "2024-05-18T10:30:45"
+    },
+    {
+        "fullname": "Harry Jane",
+        "dateOfBirth": "2010-05-18T10:30:45",
+        "address": "Instructor house",
+        "createdDate": "2024-05-18T10:30:45"
+    },
+    {
+        "fullname": "Emily Johnson",
+        "dateOfBirth": "2015-05-18T10:30:45",
+        "address": "Student house",
+        "createdDate": "2024-05-18T10:30:45"
+    },
+    {
+        "fullname": "David Rodriguez",
+        "dateOfBirth": "2015-05-18T10:30:45",
+        "address": "Student house",
+        "createdDate": "2024-05-18T10:30:45"
+    }
+]

@@ -1,0 +1,287 @@
+﻿@using WebApp.DTOs;
+@model PagedResult<CourseVm>;
+
+@{
+	ViewData["Title"] = "Courses";
+	var courses = Model.Items;
+	var pagingMetadata = Model.Metadata;
+	var query = Context.Request.Query;
+	var searchTerm = query["SearchTerm"].ToString();
+	var categorySlug = query["CategorySlug"].ToString();
+	var tagSlug = query["TagSlug"].ToString();
+	var orderBy = query["OrderBy"].ToString();
+	var isDescending = query["IsDescending"].ToString();
+	var level = query["Level"].ToString();
+	var currentPage = query["CurrentPage"].ToString();
+	var pageSize = query["PageSize"].ToString();
+	var startIndex = (pagingMetadata.CurrentPage - 1) * pagingMetadata.PageSize + 1;
+	var endIndex = startIndex + courses.Count - 1;
+
+	// Route data for pagination
+	var routeData = new Dictionary<string, string>
+			{
+				["SearchTerm"] = searchTerm ?? "",
+				["CategorySlug"] = categorySlug ?? "",
+				["TagSlug"] = tagSlug ?? "",
+				["Level"] = level ?? "",
+				["OrderBy"] = orderBy ?? "",
+				["IsDescending"] = isDescending ?? "",
+				["CurrentPage"] = pagingMetadata.CurrentPage.ToString(),
+				["PageSize"] = pagingMetadata.PageSize.ToString(),
+			};
+}
+
+
+<!-- Start Page Title area -->
+<div class="page-title-area bg-4 mb-4">
+	<div>
+		<div class="page-title-content">
+			<h2>Courses</h2>
+			<ul>
+				<li>
+					<a asp-controller="Home" asp-action="Index">
+						Home
+					</a>
+				</li>
+
+				<li class="active">courses</li>
+			</ul>
+		</div>
+	</div>
+</div>
+<!-- End Page Title area -->
+<div class="container py-4">
+	<div class="showing-result">
+		<div class="row align-items-center mb-4">
+			<div class="col-lg-4">
+				<h1>Courses</h1>
+			</div>
+			<div class="col-lg-8 col-md-4">
+				<form id="searchForm" class="search-form d-flex gap-2" style="position:relative" method="get">
+					<input class="form-control" name="SearchTerm" value="@searchTerm" placeholder="Search our courses" type="text" />
+
+					@if (!string.IsNullOrEmpty(categorySlug))
+					{
+						<input type="hidden" name="CategorySlug" value="@categorySlug" />
+					}
+					@if (!string.IsNullOrEmpty(tagSlug))
+					{
+						<input type="hidden" name="TagId" value="@tagSlug" />
+					}
+					@if (!string.IsNullOrEmpty(level))
+					{
+						<input type="hidden" name="Level" value="@level" />
+					}
+					@if (!string.IsNullOrEmpty(orderBy))
+					{
+						<input type="hidden" name="OrderBy" value="@orderBy" />
+					}
+					@if (!string.IsNullOrEmpty(isDescending))
+					{
+						<input type="hidden" name="IsDescending" value="@isDescending" />
+					}
+					<input type="hidden" name="CurrentPage" value="1" />
+					<input type="hidden" name="PageSize" value="9" />
+
+					<button id="searchSubmitButton" class="search-btn" type="submit">
+						<i class="bx bx-search"></i>
+					</button>
+				</form>
+
+			</div>
+		</div>
+		<div class="row align-items-center">
+			<div class="col-lg-4 col-md-4">
+				<div class="showing-result-count">
+					<p>Explore courses</p>
+				</div>
+			</div>
+
+			<div class="col-lg-2 col-md-4">
+				@await Component.InvokeAsync("CategoryFilter")
+			</div>
+
+			<div class="col-lg-2 col-md-4">
+				@await Component.InvokeAsync("TagFilter")
+			</div>
+
+			<div class="col-lg-2 col-md-4">
+				@await Component.InvokeAsync("LevelFilter")
+			</div>
+
+			<div class="col-lg-2 col-md-4">
+				<form method="get">
+					@await Component.InvokeAsync("CourseListSort")
+				</form>
+
+			</div>
+
+		</div>
+	</div>
+	<div id="courseListContainer" class="position-relative">
+		<!-- Spinner -->
+		<div id="loadingSpinner" class="d-none position-absolute top-50 start-50 translate-middle">
+			<div class="spinner-border text-primary" role="status">
+				<span class="visually-hidden">Loading...</span>
+			</div>
+		</div>
+
+		<div id="courseListContent">
+			@await Html.PartialAsync("Partials/Grids/_CourseListPartial", Model)
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script>
+		// === Utility Helpers ===
+		function showSpinner() {
+			document.getElementById('loadingSpinner')?.classList.remove('d-none');
+			document.getElementById('courseListContent')?.classList.add('d-none');
+		}
+
+		function hideSpinner() {
+			document.getElementById('loadingSpinner')?.classList.add('d-none');
+			document.getElementById('courseListContent')?.classList.remove('d-none');
+		}
+
+		function buildFetchUrlFromUrl(url) {
+			const fetchUrl = new URL('/Courses/GetCourseListPartial', window.location.origin);
+
+			const categorySlug = url.searchParams.get("CategorySlug");
+			if (categorySlug) fetchUrl.searchParams.set("CategorySlug", categorySlug);
+
+			const tagSlug = url.searchParams.get("TagSlug");
+			if (tagSlug) fetchUrl.searchParams.set("TagSlug", tagSlug);
+
+			// Copy other parameters
+			["SearchTerm", "Level", "OrderBy", "IsDescending", "CurrentPage", "PageSize"].forEach(param => {
+				const val = url.searchParams.get(param);
+				if (val) fetchUrl.searchParams.set(param, val);
+			});
+
+
+			// Copy other parameters
+			["SearchTerm", "Level", "OrderBy", "IsDescending", "CurrentPage", "PageSize"].forEach(param => {
+				const val = url.searchParams.get(param);
+				if (val) fetchUrl.searchParams.set(param, val);
+			});
+
+			return fetchUrl;
+		}
+
+		function fetchAndRender(url) {
+			fetch(url)
+				.then(res => res.text())
+				.then(html => {
+					document.getElementById('courseListContent').innerHTML = html;
+					hideSpinner();
+				})
+				.catch(err => {
+					console.error(err);
+					hideSpinner();
+				});
+		}
+
+		// === Core Handlers ===
+		function handleFilterChange(selectElement) {
+			const name = selectElement.name;
+			const value = selectElement.value;
+			const url = new URL(window.location.href);
+
+			const isDefault = value === '' || value === '-1';
+
+			if (isDefault) {
+				url.searchParams.delete(name);
+			} else {
+				url.searchParams.set(name, value);
+			}
+
+			// Reset to first page on new search
+			url.searchParams.set('CurrentPage', '1');
+
+			window.history.pushState({}, '', url);
+			showSpinner();
+
+			const fetchUrl = buildFetchUrlFromUrl(url);
+			fetchAndRender(fetchUrl);
+		}
+
+		function changePage(page) {
+			const url = new URL(window.location.href);
+			url.searchParams.set("CurrentPage", page);
+			window.history.pushState({}, '', url);
+
+			showSpinner();
+			const fetchUrl = buildFetchUrlFromUrl(url);
+			fetchAndRender(fetchUrl);
+		}
+
+		function toggleOrder() {
+			const url = new URL(window.location.href);
+			const current = url.searchParams.get("IsDescending") || "False";
+			const newOrder = current === "False" ? "True" : "False";
+			url.searchParams.set("IsDescending", newOrder);
+
+			// Toggle icon
+			const icon = document.getElementById('sortIcon');
+			if (icon) {
+				icon.classList.remove('bi-sort-up', 'bi-sort-down');
+				icon.classList.add(newOrder === 'True' ? 'bi-sort-up' : 'bi-sort-down');
+			}
+
+			window.history.pushState({}, '', url);
+
+			showSpinner();
+			const fetchUrl = buildFetchUrlFromUrl(url);
+			fetchAndRender(fetchUrl);
+		}
+
+		document.addEventListener('DOMContentLoaded', function () {
+			const searchForm = document.getElementById('searchForm');
+
+			if (searchForm) {
+				searchForm.addEventListener('submit', function (e) {
+					e.preventDefault();
+
+					const formData = new FormData(this);
+					const url = new URL(window.location.href);
+
+					const searchTerm = formData.get('SearchTerm')?.trim();
+
+					if (searchTerm) {
+						url.searchParams.set('SearchTerm', searchTerm);
+					} else {
+						url.searchParams.delete('SearchTerm');
+					}
+
+					// Reset to first page on new search
+					url.searchParams.set('CurrentPage', '1');
+
+					window.history.pushState({}, '', url);
+
+					showSpinner();
+					const fetchUrl = buildFetchUrlFromUrl(url);
+					fetchAndRender(fetchUrl);
+				});
+			}
+		});
+
+	</script>
+
+}
+
+<style>
+	#searchForm, #searchSubmitButton {
+		position: relative;
+		z-index: 20;
+	}
+
+	#loadingSpinner {
+		z-index: 10;
+	}
+
+	.search-btn {
+		display: block !important;
+	}
+</style>

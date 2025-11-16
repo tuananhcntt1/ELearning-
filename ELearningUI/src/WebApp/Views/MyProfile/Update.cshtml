@@ -1,0 +1,111 @@
+﻿@model MyProfileInputVm
+
+@{
+    ViewData["Title"] = "Update my profile";
+}
+
+<!-- Start Preloader area -->
+<div class="loader-wrapper">
+    <div class="loader">
+        <div class="dot-wrap">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+</div>
+<!-- End Preloader area -->
+
+<section class="single-course-area container ptb-100 vstack gap-3">
+    <div class="card shadow-sm border-0 p-4">
+        <div class="row g-5 align-items-center">
+            <div class="col-md-3 text-center">
+                <img src="~/img/user-default-icon.png" class="rounded-circle img-fluid mb-3" alt="Profile Picture">
+                <h3 class="m-0">@Model.Username</h3>
+            </div>
+
+            <form asp-action="Update" class="col-md-9 vstack gap-3">
+                <h2>Update My Profile</h2>
+
+                <input type="hidden" asp-for="@Model.Username" />
+
+                <div>
+                    <div class="row profile-grid-row profile-grid-input-row">
+                        <label asp-for="Email" class="profile-label col-md-4">
+                            <i class="bi bi-envelope me-2"></i>Email
+                        </label>
+                        <a href="mailto:@Model.Email" class="col-md-8 link-dark">@Model.Email</a>
+                        <input type="hidden" asp-for="@Model.Email" />
+                    </div>
+
+                    <div class="profile-grid-row">
+                        <div class="row profile-grid-input-row">
+                            <label asp-for="FullName" class="profile-label col-md-4">
+                                <i class="bi bi-person me-2"></i>Full name
+                            </label>
+                            <div class="col-md-8">
+                                <input asp-for="FullName" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4"></div>
+                            <span asp-validation-for="FullName" class="text-danger small col-md-8"></span>
+                        </div>
+                    </div>
+
+                    <div class="profile-grid-row">
+                        <div class="row profile-grid-input-row">
+                            <label asp-for="DateOfBirth" class="profile-label col-md-4">
+                                <i class="bi bi-cake me-2"></i>Date of Birth
+                            </label>
+                            <div class="col-md-8">
+                                <input type="date" asp-for="DateOfBirth" 
+                                       max="@DateTime.Now.AddYears(-5).ToString("yyyy-MM-dd")" 
+                                       min="@DateTime.Now.AddYears(-120).ToString("yyyy-MM-dd")" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4"></div>
+                            <span asp-validation-for="DateOfBirth" class="text-danger small col-md-8"></span>
+                        </div>
+                    </div>
+
+                    <div class="profile-grid-row">
+                        <div class="row profile-grid-input-row">
+                            <label asp-for="Address" class="profile-label col-md-4">
+                                <i class="bi bi-house me-2"></i>Address
+                            </label>
+                            <div class="col-md-8">
+                                <input asp-for="Address" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4"></div>
+                            <span asp-validation-for="Address" class="text-danger small col-md-8"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="default-btn default-btn-outline"><i class="bi bi-arrow-left me-2"></i>Back</a>
+
+                    <div class="hstack gap-3">
+                        <button type="reset" class="default-btn default-btn-outline">
+                            <i class="bi bi-arrow-clockwise me-2"></i>Reset
+                        </button>
+                        <button type="submit" class="default-btn default-btn-outline">
+                            <i class="bi bi-check2 me-2"></i>Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

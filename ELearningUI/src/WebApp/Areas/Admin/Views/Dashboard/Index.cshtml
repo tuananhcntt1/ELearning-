@@ -1,0 +1,457 @@
+﻿@model WebApp.ViewModels.Dashboard.DashboardVm
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+    tr td:nth-child(1) {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 30%;
+        max-width: 100px; /* Adjust this width as needed */
+    }
+
+    .card {
+        padding: 1rem 1.25rem;
+        background-color: #fff;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        border-radius: 0.5rem;
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card .title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+            .card .title span.dot {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.5rem;
+                border-radius: 9999px;
+                width: 2rem;
+                height: 2rem;
+                background-color: #10B981;
+            }
+
+        .card .title-text {
+            margin-left: 0.5rem;
+            margin-bottom: 0;
+            color: #374151;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .card .card-body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card .data {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin: 0;
+        }
+
+        .card .label {
+            font-size: 1rem;
+            color: #6B7280;
+            margin: 0.2rem 0 0 0;
+        }
+
+        .card .icon {
+            font-size: 4rem;
+            opacity: 0.6;
+            color: #888;
+            margin-left: 1rem;
+            flex-shrink: 0;
+        }
+</style>
+
+<div class="page-header mb-4">
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="title">
+                <h4>Dashboard</h4>
+            </div>
+            <nav aria-label="breadcrumb" role="navigation">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- CARD SECTION -->
+    <div class="col-lg-12 mb-4">
+        <div class="row h-100">
+            <div class="row h-100">
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card">
+                        <div class="title">
+                            <span class="dot" style="background-color:#9298F1;"></span>
+                            <p class="title-text">Total Users</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="data">
+                                <p class="value">@Model.TotalUsers</p>
+                                <p class="label">Users</p>
+                            </div>
+                            <i class="fas fa-users icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card">
+                        <div class="title">
+                            <span class="dot" style="background-color:#6366F1;"></span>
+                            <p class="title-text">Total Courses</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="data">
+                                <p class="value">@Model.TotalCourses</p>
+                                <p class="label">Courses</p>
+                            </div>
+                            <i class="fas fa-book-open icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card">
+                        <div class="title">
+                            <span class="dot" style="background-color:#3B82F6;"></span>
+                            <p class="title-text">Total Enrollments</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="data">
+                                <p class="value">@Model.TotalEnrollements</p>
+                                <p class="label">Enrollments</p>
+                            </div>
+                            <i class="fas fa-user-graduate icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card">
+                        <div class="title">
+                            <span class="dot" style="background-color:#EF4444;"></span>
+                            <p class="title-text">Total Lessons</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="data">
+                                <p class="value">@Model.TotalLessons</p>
+                                <p class="label">Lessons</p>
+                            </div>
+                            <i class="fas fa-chalkboard-teacher icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Donut chart -->
+    <div class="col-lg-5 col-md-12 mb-4">
+        <div class="card-box shadow-sm rounded h-100 d-flex flex-column">
+            <div class="flex-shrink-0 px-3 py-3 border-bottom d-flex align-items-center" style="min-height: 60px;">
+                <h5 class="mb-0 font-weight-bold">Courses by Level</h5>
+            </div>
+            <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+                <div id="chart6" style="height: 100%; width: 100%; max-height: 430px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="col-lg-7 col-md-12 mb-4">
+        <div class="card-box shadow-sm rounded h-100 d-flex flex-column">
+            <div class="flex-shrink-0 px-3 py-3 border-bottom d-flex align-items-center" style="min-height: 60px;">
+                <h5 class="mb-0 font-weight-bold">5 Latest Courses</h5>
+            </div>
+            <div class="flex-grow-1 d-flex align-items-center justify-content-center px-3 pt-2">
+                <div class="table-responsive w-100">
+                    <table class="table table-hover table-striped table-bordered mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th style="width: 40%;">Title</th>
+                                <th style="width: 25%;">Category</th>
+                                <th style="width: 15%;">Duration (hours)</th>
+                                <th style="width: 20%;">Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var course in Model.Top5NewestCoursesList)
+                            {
+                                <tr>
+                                    <td title="@course.Title">@course.Title</td>
+                                    <td>@course.CategoryName</td>
+                                    <td>@course.DurationInHours</td>
+                                    <td>@course.Level</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- LINE CHART + BAR CHART -->
+<div class="row">
+    <div class="col-lg-12 mb-4">
+        <div class="card-box shadow-sm rounded h-100 pd-20">
+            <div class="px-3 py-3 border-bottom">
+                <h5 class="mb-3 font-weight-bold">User Growth Over Time</h5>
+            </div>
+            <div id="chartLine" style="height: 430px;"></div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 mb-4">
+        <div class="card-box shadow-sm rounded h-100 pd-20">
+            <div class="px-3 py-3 border-bottom">
+                <h5 class="mb-3 font-weight-bold">Top 5 Newest Courses - Enrollment Overview</h5>
+            </div>
+            <div id="chart3" style="height: 430px;"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/highcharts-3d.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <script>
+        const monthlyData = @Html.Raw(Json.Serialize(Model.MonthlyUserCounts));
+
+        function formatMonth(item) {
+            var month = item.month < 10 ? "0" + item.month : item.month;
+            return item.year + "-" + month;
+        }
+
+        function getUserCount(item) {
+            return item.userCount;
+        }
+
+        var months = monthlyData.map(formatMonth);
+        var userCounts = monthlyData.map(getUserCount);
+
+        var lineChartOptions = {
+            chart: {
+                type: 'line',
+                height: 430,
+                toolbar: {
+                    show: false
+                }
+            },
+            series: [{
+                name: 'User Count',
+                data: userCounts
+            }],
+            xaxis: {
+                categories: months,
+                title: {
+                    text: 'Month'
+                }
+            },
+            yaxis: {
+                title: {
+                    text: 'Users'
+                },
+                min: 0
+            },
+            stroke: {
+                curve: 'smooth',
+                width: 3
+            },
+            markers: {
+                size: 5,
+                colors: ['#6366F1'],
+                strokeColors: '#fff',
+                strokeWidth: 2
+            },
+            title: {
+                text: 'New Users Per Month',
+                align: 'left',
+                style: {
+                    fontSize: '16px',
+                    color: '#666'
+                }
+            },
+            colors: ['#6366F1'],
+            grid: {
+                padding: {
+                    left: 10,
+                    right: 10
+                }
+            }
+        };
+
+        var lineChart = new ApexCharts(document.querySelector("#chartLine"), lineChartOptions);
+        lineChart.render();
+    </script>
+
+    <script>
+        // Pie chart: Courses by level
+        const courseLevelData = @Html.Raw(Json.Serialize(Model.CourseLevelPie));
+
+        var courseLevelLabels = ["Beginner", "Intermediate", "Advanced"];
+
+        function formatPieItem(item) {
+            var label = courseLevelLabels[item.level] || "Unknown";
+            return [label, item.courseCount];
+        }
+
+        var formattedPieData = courseLevelData.map(formatPieItem);
+
+        Highcharts.chart('chart6', {
+            chart: {
+                type: 'pie',
+                options3d: {
+                    enabled: true,
+                    alpha: 45
+                }
+            },
+            title: {
+                text: 'Course Distribution by Level'
+            },
+            subtitle: {
+                text: '3D Donut Pie Chart'
+            },
+            plotOptions: {
+                pie: {
+                    innerSize: 100,
+                    depth: 45
+                }
+            },
+            series: [{
+                name: 'Courses',
+                data: formattedPieData
+            }]
+        });
+    </script>
+
+    <script>
+        // Get chart data from the server-side model (C# object serialized as JSON)
+        const chartData = @Html.Raw(Json.Serialize(Model.Top5NewestCoursesChart));
+
+        // Extract values from chart data
+        const courseTitles = chartData.map(course => course.courseTitle);
+        const enrolledData = chartData.map(course => course.totalEnrolled);
+        const completedData = chartData.map(course => course.courseCompleted);
+        const inProgressData = chartData.map(course => course.courseInProgress);
+
+        // Define configuration options for the ApexCharts bar chart
+        const options3 = {
+            // Define 3 series of data: Enrolled, Completed, In Progress
+            series: [
+                {
+                    name: "Enrolled",        // Legend name for this series
+                    data: enrolledData       // Y-axis values for Enrolled
+                },
+                {
+                    name: "Completed",
+                    data: completedData
+                },
+                {
+                    name: "In Progress",
+                    data: inProgressData
+                }
+            ],
+            chart: {
+                type: 'bar',               // Use bar chart
+                height: 430,               // Set chart height to 430 pixels
+                toolbar: {
+                    show: true            // Hide chart toolbar (zoom, download, etc.)
+                }
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,      // Use vertical bars
+                    columnWidth: '50%',     // Set width of each column
+                    dataLabels: {
+                        position: 'top'     // Position data labels on top of each bar
+                    }
+                }
+            },
+            dataLabels: {
+                enabled: true,             // Disable value labels on top of bars
+                offsetY: -20,               // Vertical offset for data labels (if enabled)
+                style: {
+                    fontSize: '12px',
+                    colors: ['#000']        // Label color (black)
+                }
+            },
+            stroke: {
+                show: true,                 // Show bar borders
+                width: 1,                   // Border width
+                colors: ['#fff']            // Border color (white between bars)
+            },
+            grid: {
+                show: false,                // Hide background grid lines
+                padding: {
+                    left: 0,
+                    right: 0               // Remove padding on left/right of the chart
+                }
+            },
+            xaxis: {
+                categories: courseTitles,   // Set x-axis labels as course titles
+                labels: {
+                    rotate: -45,            // Rotate labels for readability
+                    style: {
+                        fontSize: '12px'    // Font size for x-axis labels
+                    }
+                },
+                title: {
+                    text: 'Courses'         // Title under the x-axis
+                }
+            },
+            yaxis: {
+                title: {
+                    text: 'Number of Students'  // Title on the y-axis
+                }
+            },
+            legend: {
+                position: 'top'             // Place the legend at the top of the chart
+            },
+            colors: ['#3B82F6', '#10B981', '#F59E0B'] // Set color for each data series
+        };
+
+        // Get the chart container element and render the chart
+        const chartElement = document.getElementById("chart3");
+        const chart = new ApexCharts(chartElement, options3);
+        chart.render();
+
+    </script>
+}

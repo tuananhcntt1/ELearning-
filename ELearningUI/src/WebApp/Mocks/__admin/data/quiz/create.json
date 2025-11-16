@@ -1,0 +1,87 @@
+{
+    "data": {
+        "id": "194983a2-6d63-472f-acaf-08ddae4a7a28",
+        "title": "JavaScript Fundamentals Quiz",
+        "description": "Test your knowledge of JavaScript basics",
+        "timeLimit": 45,
+        "totalQuestion": 2,
+        "totalPoints": 0,
+        "passingScore": 0,
+        "sectionId": "e78cca61-5510-48a5-8f44-3ebc76c58081",
+        "createdDate": "2025-06-18T16:28:25.6914413+07:00",
+        "createdBy": "673c8d57-0d2d-4850-790c-08ddad4ab92a",
+        "lastModified": "2025-06-18T16:28:25.6925208+07:00",
+        "lastModifiedBy": "673c8d57-0d2d-4850-790c-08ddad4ab92a",
+        "quizQuestions": [
+            {
+                "id": "a68a69c7-cd77-487a-772c-08ddae4a7a2f",
+                "quizId": "194983a2-6d63-472f-acaf-08ddae4a7a28",
+                "question": "What is the correct way to declare a variable in JavaScript?",
+                "points": 10,
+                "quizAnswers": [
+                    {
+                        "id": "75a4e795-3250-4b81-f649-08ddae4a7a33",
+                        "questionId": "a68a69c7-cd77-487a-772c-08ddae4a7a2f",
+                        "answerText": "var myVar;",
+                        "isCorrect": true
+                    },
+                    {
+                        "id": "874b31ba-b0fc-4af5-f64a-08ddae4a7a33",
+                        "questionId": "a68a69c7-cd77-487a-772c-08ddae4a7a2f",
+                        "answerText": "variable myVar;",
+                        "isCorrect": false
+                    },
+                    {
+                        "id": "b7fd587d-b286-40e7-f64b-08ddae4a7a33",
+                        "questionId": "a68a69c7-cd77-487a-772c-08ddae4a7a2f",
+                        "answerText": "v myVar;",
+                        "isCorrect": false
+                    },
+                    {
+                        "id": "cb7aee2b-5bb8-4044-f64c-08ddae4a7a33",
+                        "questionId": "a68a69c7-cd77-487a-772c-08ddae4a7a2f",
+                        "answerText": "declare myVar;",
+                        "isCorrect": false
+                    }
+                ]
+            },
+            {
+                "id": "56cf68ae-c998-4830-772d-08ddae4a7a2f",
+                "quizId": "194983a2-6d63-472f-acaf-08ddae4a7a28",
+                "question": "Which of the following is NOT a JavaScript data type?",
+                "points": 10,
+                "quizAnswers": [
+                    {
+                        "id": "415d450e-091e-47c9-f64d-08ddae4a7a33",
+                        "questionId": "56cf68ae-c998-4830-772d-08ddae4a7a2f",
+                        "answerText": "string",
+                        "isCorrect": false
+                    },
+                    {
+                        "id": "ac780975-3388-454d-f64e-08ddae4a7a33",
+                        "questionId": "56cf68ae-c998-4830-772d-08ddae4a7a2f",
+                        "answerText": "boolean",
+                        "isCorrect": false
+                    },
+                    {
+                        "id": "d168015c-8997-42d7-f64f-08ddae4a7a33",
+                        "questionId": "56cf68ae-c998-4830-772d-08ddae4a7a2f",
+                        "answerText": "float",
+                        "isCorrect": true
+                    },
+                    {
+                        "id": "a6be8d5c-37ed-40b8-f650-08ddae4a7a33",
+                        "questionId": "56cf68ae-c998-4830-772d-08ddae4a7a2f",
+                        "answerText": "number",
+                        "isCorrect": false
+                    }
+                ]
+            }
+        ]
+    },
+    "isSuccess": true,
+    "message": "Quiz created successfully with details",
+    "statusCode": 200,
+    "timestamp": "2025-06-18T09:28:25.9868602Z",
+    "errors": null
+}

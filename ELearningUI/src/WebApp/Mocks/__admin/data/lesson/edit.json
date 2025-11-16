@@ -1,0 +1,31 @@
+{
+    "data": {
+        "id": "2f29d74d-a676-4f4f-a920-268ea85a256e",
+        "sectionId": "cc4e7233-2a07-4e59-b7a8-1ec969198d8d",
+        "title": "This is new edited quiz",
+        "description": "Description",
+        "slug": "this-is-new-edited-quiz-cd7d135d",
+        "videoUrl": "://www.youtube.com/embed/dQw4w9WgXcQ?si=Xd0jJuDh6zGMnJB2",
+        "content": "content",
+        "previousId": null,
+        "nextId": null,
+        "durationInMinutes": 11,
+        "createdDate": "2025-06-20T14:26:47.6396352",
+        "createdBy": "31b51a24-e1f3-453b-875c-08ddae3440da",
+        "lastModified": "2025-06-20T14:30:44.2183403+07:00",
+        "lastModifiedBy": "31b51a24-e1f3-453b-875c-08ddae3440da",
+        "isDeleted": false,
+        "deletedAt": null,
+        "userLessonProgress": {
+            "isCompleted": false,
+            "completedAt": null,
+            "watchTimeInSeconds": 0
+        },
+        "lessonMaterials": []
+    },
+    "isSuccess": true,
+    "message": "Lesson updated successfully.",
+    "statusCode": 200,
+    "timestamp": "2025-06-20T07:30:44.3665618Z",
+    "errors": null
+}

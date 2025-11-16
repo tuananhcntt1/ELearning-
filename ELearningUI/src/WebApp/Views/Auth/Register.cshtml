@@ -1,0 +1,51 @@
+﻿@model WebApp.ViewModels.Auth.RegisterInputVm
+
+@{
+    ViewData["Title"] = "Register Account";
+}
+
+<div class="container login-page">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-lg-7">
+            <img src="~/img/login-page-img.png" alt="Authentication image" class="w-100 h-100" />
+        </div>
+
+        <div class="box vstack gap-2 align-self-center col-md-5 col-lg-5">
+            <h2 class="text-primary-custom text-center">Sign up</h2>
+
+            <form asp-action="Register" class="vstack gap-3">
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                <div class="input-group">
+                    <input asp-for="Username" class="form-control form-control-lg w-100" placeholder="Username" />
+                    <span asp-validation-for="Username" class="text-danger small"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" asp-for="Email" class="form-control form-control-lg w-100" placeholder="Email" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" asp-for="Password" class="form-control form-control-lg w-100" placeholder="Password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" asp-for="ConfirmPassword" class="form-control form-control-lg w-100" placeholder="Confirm password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <button class="default-btn btn-filled" type="submit">Register</button>
+
+                <p class="m-0">Already have account? <a asp-controller="Auth" asp-action="Login" class="font-weight-bold text-primary-custom">Back to Login</a></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

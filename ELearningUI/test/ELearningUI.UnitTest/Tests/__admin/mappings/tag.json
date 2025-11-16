@@ -1,0 +1,117 @@
+[
+    {
+        "request": {
+            "Methods": [ "GET" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/tags",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/tag/get-list.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "GET" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/tags/f36b43b2-64d3-45e1-b4f5-d89e58a04295",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/tag/get.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/tags",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/tag/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/tags/f36b43b2-64d3-45e1-b4f5-d89e58a04295",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 204,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/200.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/tags/f36b43b2-64d3-45e1-b4f5-d89e58a04295",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 204,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/errors/200.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

@@ -1,0 +1,20 @@
+{
+  "data": {
+    "createdByName": "Test Administrator",
+    "lastModifiedByName": "Test Administrator",
+    "isDeleted": false,
+    "deletedAt": null,
+    "id": "83d093fc-66ec-4b34-9db2-0f29cbae37a5",
+    "name": "Data Science",
+    "slug": "data-science-383726",
+    "createdDate": "2024-01-15T10:30:00",
+    "createdBy": "8ab61f63-2938-4055-bad1-3fd925d9f866",
+    "lastModified": "2024-01-15T10:30:00",
+    "lastModifiedBy": "8ab61f63-2938-4055-bad1-3fd925d9f866"
+  },
+  "isSuccess": true,
+  "message": "Request Success",
+  "statusCode": 200,
+  "timestamp": "2025-06-27T09:30:47.2722581Z",
+  "errors": null
+}

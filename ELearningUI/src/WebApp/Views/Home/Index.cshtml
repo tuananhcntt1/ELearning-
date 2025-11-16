@@ -1,0 +1,542 @@
+﻿@model List<CategoryVm>
+@{
+	ViewData["Title"] = "Home";
+}
+
+<!-- Start Banner area -->
+<section class="banner-area f5f6fa-bg-color">
+	<div class="container-fluid social">
+		<div class="row align-items-center">
+			<div class="col-lg-6">
+				<div class="banner-content">
+					<h1 class="wow animate__animated animate__fadeInLeft" data-wow-delay="0.3s">
+						Study a Recognized Qualification with Trusted Online Learning Experts
+					</h1>
+					<p class="wow animate__animated animate__fadeInLeft" data-wow-delay="0.6s">
+						Advance your career or start a new one with flexible, accredited online courses designed by industry professionals. Learn anytime, anywhere, and earn credentials that employers value.
+					</p>
+
+					<a asp-controller="Courses" asp-action="Index" class="default-btn wow animate__animated animate__fadeInLeft" data-wow-delay="0.9s">
+						View Courses
+					</a>
+				</div>
+			</div>
+
+			<div class="col-lg-6">
+				<div class="banner-img wow animate__animated animate__fadeInRight" data-wow-delay="0.3s">
+					<img src="~/img/banner-img/banner-img-1.png" alt="Image">
+				</div>
+			</div>
+		</div>
+
+		<!-- Start Social Wrap -->
+		<ul class="social-wrap">
+			<li class="follow-us">
+				Follow Us:
+			</li>
+			<li>
+				<a href="https://www.twitter.com/" target="_blank">
+					<i class="bx bxl-twitter"></i>
+				</a>
+			</li>
+			<li>
+				<a href="https://www.instagram.com/" target="_blank">
+					<i class="bx bxl-instagram"></i>
+				</a>
+			</li>
+			<li>
+				<a href="https://www.facebook.com/" target="_blank">
+					<i class="bx bxl-facebook"></i>
+				</a>
+			</li>
+			<li>
+				<a href="https://www.linkedin.com/" target="_blank">
+					<i class="bx bxl-linkedin"></i>
+				</a>
+			</li>
+		</ul>
+		<!-- End Social Wrap -->
+	</div>
+</section>
+<!-- End Banner area -->
+<!-- Start Partner area -->
+<div class="partner-area f5f6fa-bg-color ptb-100">
+	<div class="container">
+		<div class="partner-wrap owl-theme owl-carousel">
+			<div class="partner-item">
+				<a href="about.html">
+					<img src="~/img/partner-logo/partner-logo-1.png" alt="Image">
+				</a>
+			</div>
+
+			<div class="partner-item">
+				<a href="about.html">
+					<img src="~/img/partner-logo/partner-logo-2.png" alt="Image">
+				</a>
+			</div>
+
+			<div class="partner-item">
+				<a href="about.html">
+					<img src="~/img/partner-logo/partner-logo-3.png" alt="Image">
+				</a>
+			</div>
+
+			<div class="partner-item">
+				<a href="about.html">
+					<img src="~/img/partner-logo/partner-logo-4.png" alt="Image">
+				</a>
+			</div>
+
+			<div class="partner-item">
+				<a href="about.html">
+					<img src="~/img/partner-logo/partner-logo-5.png" alt="Image">
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End Partner area -->
+<!-- Start Achieve area -->
+<section class="achieve-area f5f6fa-bg-color pt-100 pb-70">
+	<div class="container">
+		<div class="section-title">
+			<span>Leader In Education</span>
+			<h2>Achieve your goals</h2>
+		</div>
+
+		<div class="row">
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-achieve">
+					<div class="achieve-shape shape-1">
+						<img src="~/img/achieve-shape/achieve-shape-1.png" alt="Image">
+						<i class="flaticon-skills"></i>
+					</div>
+
+					<h3>Learn the Latest Skills</h3>
+					<p>Stay ahead with cutting-edge courses in technology, business, design, and more—taught by industry experts.</p>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-achieve">
+					<div class="achieve-shape shape-2">
+						<img src="~/img/achieve-shape/achieve-shape-2.png" alt="Image">
+						<i class="flaticon-career"></i>
+					</div>
+
+					<h3>Prepare for a Successful Career</h3>
+					<p>Gain practical knowledge and job-ready skills to launch or advance your career in your chosen field.</p>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-achieve">
+					<div class="achieve-shape shape-3">
+						<img src="~/img/achieve-shape/achieve-shape-3.png" alt="Image">
+						<i class="flaticon-certificate"></i>
+					</div>
+
+					<h3>Earn Recognized Certificates</h3>
+					<p>Receive accredited certificates and degrees that add value to your resume and professional profile.</p>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-achieve">
+					<div class="achieve-shape shape-4">
+						<img src="~/img/achieve-shape/achieve-shape-4.png" alt="Image">
+						<i class="flaticon-group"></i>
+					</div>
+
+					<h3>Empower Your Team Strength</h3>
+					<p>Offer your organization tailored learning paths to develop skills, improve productivity, and drive growth.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- End Achieve area -->
+<!-- Start Education area -->
+<section class="education-area ebeef5-bg-color">
+	<div class="container-fluid p-0">
+		<div class="row">
+			<div class="col-lg-6">
+				<div class="education-img">
+					<img src="~/img/education-img.png" alt="Image">
+				</div>
+			</div>
+
+			<div class="col-lg-6">
+				<div class="education-content ptb-100">
+					<span class="top-title">Education For All</span>
+					<h2>Why Create an Online Course with <span>ELearning</span>?</h2>
+					<p>At ELearning, we make it simple for educators, professionals, and organizations to share knowledge and build impactful learning experiences. Whether you're launching your first course or scaling a full online academy, we've got the tools to help you succeed.</p>
+					<p>Join a thriving community of course creators and turn your expertise into opportunity—without the hassle or hidden costs.</p>
+
+					<ul>
+						<li>
+							<i class="bx bx-check"></i>
+							Unlimited courses, students, and content
+						</li>
+						<li>
+							<i class="bx bx-check"></i>
+							0% platform fees — keep what you earn
+						</li>
+						<li>
+							<i class="bx bx-check"></i>
+							No coding or technical setup required
+						</li>
+						<li>
+							<i class="bx bx-check"></i>
+							Dedicated support from real experts
+						</li>
+						<li>
+							<i class="bx bx-check"></i>
+							Free course migration and onboarding help
+						</li>
+					</ul>
+
+					<a  asp-controller="Courses" asp-action="Index" class="default-btn">
+						View Courses
+					</a>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+<!-- End Education area -->
+<!-- Start Category Area -->
+@if (Model != null && Model.Count > 0)
+{
+	<section class="courses-area pt-100 pb-70">
+		<div class="container">
+			<div class="section-title">
+				<span>Popular Courses</span>
+				<h2>All the skills you need in one place</h2>
+			</div>
+
+
+			<ul class="nav nav-tabs custom-tabs mb-4" id="categoryTab" role="tablist">
+				@for (int i = 0; i < Model.Count; i++)
+				{
+					var category = Model[i];
+					<li class="nav-item" role="presentation">
+						<button onclick="HandleNextCategoryPage({ categoryId: '@category.Id'})" class="nav-link @(i == 0 ? "active" : "")"
+								data-bs-toggle="tab"
+								type="button"
+								role="tab"
+								data-category-id="@category.Id">
+							<span style="display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; max-width: 200px;">@category.Name</span>
+						</button>
+					</li>
+				}
+				@if (ViewBag.ShowMore == true)
+				{
+					<li class="nav-item" role="presentation">
+						<a asp-controller="Courses" asp-action="Index" class="show-more-link">
+							Show More
+						</a>
+					</li>
+				}
+			</ul>
+			<div class="category-course-list">
+				@await Component.InvokeAsync("CourseListByCategory", new { categoryId = Model[0].Id })
+			</div>
+		</div>
+	</section>
+}
+
+
+<!-- End Category Area -->
+<!-- Start Counter area -->
+<section class="counter-area ebeef5-bg-color pt-100 pb-70">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-counter">
+					<div class="counter-shape shape-1">
+						<img src="~/img/counter-shape/counter-shape-1.png" alt="Image">
+
+						<h2>
+							<span class="odometer" data-count="100">00</span>
+							<span class="target">%</span>
+						</h2>
+					</div>
+
+					<p>Success rate</p>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-counter">
+					<div class="counter-shape shape-2">
+						<img src="~/img/counter-shape/counter-shape-2.png" alt="Image">
+
+						<h2>
+							<span class="odometer" data-count="5253">00</span>
+						</h2>
+					</div>
+
+					<p>Students enrolled</p>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-counter">
+					<div class="counter-shape shape-3">
+						<img src="~/img/counter-shape/counter-shape-3.png" alt="Image">
+
+						<h2>
+							<span class="odometer" data-count="325">00</span>
+						</h2>
+					</div>
+
+					<p>Certified teachers</p>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-counter">
+					<div class="counter-shape shape-4">
+						<img src="~/img/counter-shape/counter-shape-4.png" alt="Image">
+
+						<h2>
+							<span class="odometer" data-count="565">00</span>
+						</h2>
+					</div>
+
+					<p>Complete courses</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Counter area -->
+<!-- Start Teachers area -->
+<section class="teachers-area ebeef5-bg-color pt-100">
+	<div class="container">
+		<div class="section-title">
+			<span>Our Teachers</span>
+			<h2>Our international teachers</h2>
+		</div>
+
+		<div class="row">
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-teachers">
+					<img src="~/img/teachers-img/teachers-img-1.jpg" alt="Image">
+
+					<div class="teachers-content">
+						<ul>
+							<li>
+								<a href="https://www.instagram.com/" target="_blank"><i class="bx bxl-instagram"></i></a>
+							</li>
+							<li>
+								<a href="https://www.facebook.com/" target="_blank"><i class="bx bxl-facebook"></i></a>
+							</li>
+							<li>
+								<a href="https://www.linkedin.com/" target="_blank"><i class="bx bxl-linkedin-square"></i></a>
+							</li>
+						</ul>
+
+						<h3>Earl Mcgowan</h3>
+						<span>IT & Software</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-teachers">
+					<img src="~/img/teachers-img/teachers-img-2.jpg" alt="Image">
+
+					<div class="teachers-content">
+						<ul>
+							<li>
+								<a href="https://www.instagram.com/" target="_blank"><i class="bx bxl-instagram"></i></a>
+							</li>
+							<li>
+								<a href="https://www.facebook.com/" target="_blank"><i class="bx bxl-facebook"></i></a>
+							</li>
+							<li>
+								<a href="https://www.linkedin.com/" target="_blank"><i class="bx bxl-linkedin-square"></i></a>
+							</li>
+						</ul>
+
+						<h3>Chris Miller</h3>
+						<span>Mathematic</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-teachers">
+					<img src="~/img/teachers-img/teachers-img-3.jpg" alt="Image">
+
+					<div class="teachers-content">
+						<ul>
+							<li>
+								<a href="https://www.instagram.com/" target="_blank"><i class="bx bxl-instagram"></i></a>
+							</li>
+							<li>
+								<a href="https://www.facebook.com/" target="_blank"><i class="bx bxl-facebook"></i></a>
+							</li>
+							<li>
+								<a href="https://www.linkedin.com/" target="_blank"><i class="bx bxl-linkedin-square"></i></a>
+							</li>
+						</ul>
+
+						<h3>Mark Dent</h3>
+						<span>Programmer</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-lg-3 col-sm-6">
+				<div class="single-teachers">
+					<img src="~/img/teachers-img/teachers-img-4.jpg" alt="Image">
+
+					<div class="teachers-content">
+						<ul>
+							<li>
+								<a href="https://www.instagram.com/" target="_blank"><i class="bx bxl-instagram"></i></a>
+							</li>
+							<li>
+								<a href="https://www.facebook.com/" target="_blank"><i class="bx bxl-facebook"></i></a>
+							</li>
+							<li>
+								<a href="https://www.linkedin.com/" target="_blank"><i class="bx bxl-linkedin-square"></i></a>
+							</li>
+						</ul>
+
+						<h3>Lena Bodie</h3>
+						<span>English</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- End Teachers area -->
+<!-- Start Feedback area -->
+<section class="feedback-area f5f6fa-bg-color ptb-100">
+	<div class="container">
+		<div class="section-title">
+			<span>Feedback</span>
+			<h2>What Students Say</h2>
+		</div>
+
+		<div class="feedback-slider owl-theme owl-carousel">
+			<div class="feedback-item">
+				<i class="flaticon-quotation"></i>
+				<p>ELearning gave me the flexibility to learn while working full-time. The courses are incredibly well-structured, and the instructors are knowledgeable and supportive. I landed a new job within three months of completing my certificate!</p>
+				<div class="feedback-title">
+					<img src="~/img/feedback-img/feedback-img-1.jpg" alt="Image">
+					<h3>Jessica Molony</h3>
+					<span>UX Designer</span>
+				</div>
+			</div>
+
+			<div class="feedback-item">
+				<i class="flaticon-quotation"></i>
+				<p>I was new to digital marketing and unsure where to start. ELearning's beginner-friendly courses made everything clear. I now run successful ad campaigns and feel confident in my skills—thank you for the great experience!</p>
+				<div class="feedback-title">
+					<img src="~/img/feedback-img/feedback-img-2.jpg" alt="Image">
+					<h3>Juhon Dew</h3>
+					<span>Digital Marketer</span>
+				</div>
+			</div>
+
+			<div class="feedback-item">
+				<i class="flaticon-quotation"></i>
+				<p>What I love most about ELearning is how practical and up-to-date the content is. I was able to apply what I learned right away in my job and even helped my team improve our workflow. Highly recommend it!</p>
+				<div class="feedback-title">
+					<img src="~/img/feedback-img/feedback-img-3.jpg" alt="Image">
+					<h3>Kilva Smith</h3>
+					<span>Graphic Designer</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- End Feedback area -->
+
+
+<style>
+	.custom-tabs {
+		border-bottom: 1px solid #e5e7eb; /* soft gray line */
+	}
+
+	.custom-tabs .nav-link {
+		border: none;
+		background: transparent;
+		color: #2c3e50;
+		font-weight: 600;
+		padding: 0.75rem 1.25rem;
+		margin-bottom: -1px;
+		transition: all 0.3s ease;
+	}
+
+	.custom-tabs .nav-link:hover {
+		color: var(--main-color);
+	}
+
+	.custom-tabs .nav-link.active {
+		color: var(--main-color);
+		font-weight: 700;
+		border-bottom: 3px solid var(--main-color); /* underline effect */
+		background-color: transparent;
+	}
+
+	.show-more-link {
+		transition: all 0.3s ease;
+		margin-bottom: -1px;
+		padding: 0.75rem 1.25rem;
+		font-weight: 700;
+		color: var(--main-color);
+	}
+
+	.show-more-link:hover {
+		opacity: 0.8;
+	}
+</style>
+
+@section Scripts {
+
+	<script>
+		function HandleNextCategoryPage({ categoryId }) {
+			$(".category-course-list").load(`/Home/NextCategoryPage?categoryId=${categoryId}`, function () {
+				// Re-initialize Owl Carousel AFTER content is loaded
+				$(".course-detail-slider").owlCarousel({
+					items: 3,
+					loop: false,
+					margin: 30,
+					nav: false,
+					dots: false,
+					autoplay: true,
+					autoplayTimeout: 5000,
+					autoplayHoverPause: true,
+					responsive:{
+						0:{
+							items:1,
+						},
+						576:{
+							items:2,
+						},
+						768:{
+							items:2,
+						},
+						992:{
+							items:3,
+						},
+						1200:{
+							items:3,
+						}
+					}
+				});
+			});
+		}
+	</script>
+
+}

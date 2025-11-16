@@ -1,0 +1,77 @@
+﻿@using WebApp.DTOs.Enums
+@model CreateSectionVm
+@{
+    ViewData["title"] = "Create Section";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    @* Page Header *@
+    <div class="min-height-200px">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4 style="padding: 0">Create Section</h4>
+                        <h5>
+                            <span style="font-weight:500;display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; max-width: 1000px;">
+                                Course: @ViewBag.courseTitle
+                            </span>
+                        </h5>
+                    </div>
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Index" asp-controller="Dashboard">Home</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Index" asp-controller="Course">Courses</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Edit" asp-controller="Course" asp-route-slug="@(Context.Request.Query["courseSlug"])">Section</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                Create
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 col-sm-12 text-right">
+                </div>
+            </div>
+        </div>
+
+        @* Edit Course Form *@
+        <div class="pd-20 card-box mb-30">
+            <form asp-action="Create" asp-route-courseId="@(Model.CourseId)" asp-route-courseSlug="@(Context.Request.Query["courseSlug"])" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="PreviousId" />
+                <input type="hidden" asp-for="NextId" />
+
+                <div class="form-group row">
+                    <label class="col-sm-12 col-md-2 col-form-label">Name</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="Name" class="form-control" placeholder="Add Name">
+                        <span asp-validation-for="Name" class="text-danger" />
+                    </div>
+                </div>
+
+                <div class="row justify-content-center mt-4">
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                    <div class="col-auto">
+                        <a asp-area="Admin" asp-action="Edit" asp-controller="Course" asp-route-slug="@(Context.Request.Query["courseSlug"])" class="btn btn-outline-secondary">
+                            Back to List
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

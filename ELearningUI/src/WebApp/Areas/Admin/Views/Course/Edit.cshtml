@@ -1,0 +1,176 @@
+﻿@using WebApp.DTOs.Enums
+@model UpdateCourseVm
+@{
+	ViewData["title"] = "Edit Course";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+	@* Page Header *@
+	<div class="min-height-200px">
+		<div class="page-header">
+			<div class="row">
+				<div class="col-md-6 col-sm-12">
+					<div class="title">
+						<h4 style="padding:0">
+								Edit Course
+						</h4>
+					</div>
+					<nav aria-label="breadcrumb" role="navigation">
+						<ol class="breadcrumb">
+							<li class="breadcrumb-item">
+								<a asp-area="Admin" asp-action="Index" asp-controller="Dashboard">Home</a>
+							</li>
+							<li class="breadcrumb-item">
+								<a asp-area="Admin" asp-action="Index" asp-controller="Course">Courses</a>
+							</li>
+							<li class="breadcrumb-item active" aria-current="page" style="display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; max-width: 400px;">
+								@Model.OriginalTitle
+							</li>
+						</ol>
+					</nav>
+				</div>
+				<div class="col-md-6 col-sm-12 text-right">
+				</div>
+			</div>
+		</div>
+
+		@* Edit Course Form *@
+		<div class="pd-20 card-box mb-30">
+			<form asp-action="Edit" method="post" enctype="multipart/form-data">
+				<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+				<input type="hidden" asp-for="Id"/>
+				<input type="hidden" asp-for="JsonCourseDetailVm" />
+				<input type="hidden" asp-for="OriginalTitle" />
+				
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Title</label>
+					<div class="col-sm-12 col-md-10">
+						<input asp-for="Title" class="form-control" placeholder="Add Title">
+						<span asp-validation-for="Title" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Description</label>
+					<div class="col-sm-12 col-md-10">
+						<textarea asp-for="Description" class="form-control" placeholder="Add Description"></textarea>
+						<span asp-validation-for="Description" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Short Description</label>
+					<div class="col-sm-12 col-md-10">
+						<textarea asp-for="ShortDescription" class="form-control" placeholder="Add Short Description"></textarea>
+						<span asp-validation-for="ShortDescription" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Image Url</label>
+					<div class="col-sm-12 col-md-10">
+						<input asp-for="ImageUrl" class="form-control" placeholder="Add Image Url">
+						<span asp-validation-for="ImageUrl" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Category</label>
+					<div class="col-sm-12 col-md-10">
+						<select asp-for="CategoryId" class="selectpicker form-control" asp-items="ViewBag.Categories">
+							<option value="">==Choose a category</option>
+						</select>
+						<span asp-validation-for="CategoryId" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Level</label>
+					<div class="col-sm-12 col-md-10">
+					<select asp-for="Level" class="selectpicker form-control" asp-items="ViewBag.Level"></select>
+					<span asp-validation-for="Level" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Tags</label>
+					<div class="col-sm-12 col-md-10">
+						<select asp-for="TagIds" asp-items="ViewBag.TagIds" class="selectpicker form-control" multiple data-actions-box="true" data-selected-text-format="count"></select>
+						<span asp-validation-for="TagIds" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Duration In Hours</label>
+					<div class="col-sm-12 col-md-10">
+						<input asp-for="DurationInHours" class="form-control" placeholder="Add Duration In Hours">
+						<span asp-validation-for="DurationInHours" class="text-danger" />
+					</div>
+				</div>
+				<div class="row justify-content-center mt-4">
+					<div class="col-auto">
+						<button type="submit" class="btn btn-primary">Submit</button>
+					</div>
+					<div class="col-auto">
+						<a asp-area="Admin" asp-action="Index" asp-controller="Course" class="btn btn-outline-secondary">
+							Back to List
+						</a>
+					</div>
+				</div>
+			</form>
+		</div>
+
+		@* Section table *@
+		<partial name="~/Areas/Admin/Views/Shared/Partials/CourseSection/_CourseSectionPartial.cshtml" model="@Model"/>
+	</div>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+
+	@*// Add CKEditor into the course edit page *@
+	<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+	<script>
+		CKEDITOR.replace('Description');
+		CKEDITOR.instances.Description.on('instanceReady', function () {
+			const removeNotificationInterval = setInterval(function () {
+			const $notification = $(".cke_notifications_area");
+				if ($notification.length > 0) {
+					$notification.remove();
+					clearInterval(removeNotificationInterval);
+				}
+			}, 100);
+		});
+	</script>
+
+	
+
+
+	@*// Trigger valid event with selectpicker *@
+	<script>
+		$(document).ready(function () {
+			$('.selectpicker').on('changed.bs.select', function () {
+				// Force the validation to run on change
+				$(this).valid();
+			});
+		});
+	</script>
+
+	<script>
+		$('.data-table-course-section-admin').DataTable({
+			scrollCollapse: true,
+			autoWidth: false,
+			responsive: true,
+			columnDefs: [{
+				targets: "datatable-nosort",
+				orderable: false,
+			}],
+			"lengthMenu": [[15, 25, 50, -1], [15, 25, 50, "All"]],
+			"order": [[0, "desc"]], // "order": [],
+			"language": {
+				"info": "_START_-_END_ of _TOTAL_ entries",
+				searchPlaceholder: "Search",
+				paginate: {
+					next: '<i class="ion-chevron-right"></i>',
+					previous: '<i class="ion-chevron-left"></i>'
+				}
+			},
+		});
+	</script>
+}

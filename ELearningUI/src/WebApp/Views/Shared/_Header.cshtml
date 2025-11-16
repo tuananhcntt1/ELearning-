@@ -1,0 +1,204 @@
+﻿@using System.Security.Claims
+@{
+	var flag = User.Identity != null && User.Identity.IsAuthenticated;
+}
+<!-- Start Preloader Area -->
+<div class="loader-wrapper">
+	<div class="loader">
+		<div class="dot-wrap">
+			<span class="dot"></span>
+			<span class="dot"></span>
+			<span class="dot"></span>
+			<span class="dot"></span>
+		</div>
+	</div>
+</div>
+<!-- End Preloader area -->
+<!-- Start Navbar area -->
+<div class="navbar-area">
+	<!-- Menu for mobile device -->
+	<div class="mobile-nav">
+		<a asp-controller="Home" asp-action="Index" class="logo">
+			<img src="~/img/hutech-logo-logo.jpg" class="main-logo" alt="Logo" style="width: auto; height: 40px;">
+		</a>
+	</div>
+
+	<!-- Menu for desktop device -->
+	<div class="main-nav">
+		<div class="container-fluid">
+			<nav class="navbar navbar-expand-md">
+				<a class="navbar-brand" asp-controller="Home" asp-action="Index">
+					<img src="~/img/hutech-logo.jpg" class="main-logo" alt="Logo" style="width: auto; height: 45px;">
+				</a>
+
+				<div class="collapse navbar-collapse mean-menu">
+					<ul class="navbar-nav m-auto">
+						<li class="nav-item">
+							<a asp-controller="Home" asp-action="Index" class="nav-link">Home</a>
+						</li>
+						<li class="nav-item">
+							<a asp-controller="Courses" asp-action="Index" class="nav-link">Courses</a>
+						</li>
+						<li class="nav-item">
+							<a asp-controller="Contacts" asp-action="Index" class="nav-link">Contact</a>
+						</li>
+						@if (User.IsInRole("Admin"))
+						{
+							<li class="nav-item">
+								<a asp-controller="Room" asp-action="Index" class="nav-link">Meeting</a>
+							</li>
+						}
+					</ul>
+
+					<!-- Start Other Options -->
+					<div class="others-option ms-auto">
+						<div class="user-options" style="display:flex; justify-content:center">
+
+							@if (User.Identity != null && User.Identity.IsAuthenticated)
+							{
+								var email = User.FindFirst("email")?.Value ?? "Unknown";
+								var role = User.FindFirst(ClaimTypes.Role)?.Value ?? "User";
+								<div class="register">
+									<label class="main">
+										<span class="user-name">@User.Identity.Name</span>
+										<input class="inp" checked="" type="checkbox" />
+										<div class="bar">
+											<span class="top bar-list"></span>
+											<span class="middle bar-list"></span>
+											<span class="bottom bar-list"></span>
+										</div>
+										<div asp-controller="Auth" asp-action="Index" class="menu-container">
+											<a asp-controller="MyProfile" asp-action="Index"
+											   class="menu-list d-flex align-items-center" style="color: var(--main-color);">
+												<i class="bi bi-person-bounding-box"></i>
+												<span style="padding-left:4%">Profile</span>
+											</a>
+
+											 @if (User.IsInRole("Admin"))
+											{ 
+											<a asp-area="Admin" asp-action="Index" asp-controller="Dashboard"
+											   class="menu-list d-flex align-items-center" style="color: var(--main-color);">
+												<i class="icon-copy bi bi-list-check"></i>
+												<span style="padding-left:4%"> Dashboard</span>
+											</a>
+											 }
+
+											<div class="menu-list d-flex align-items-center">
+												<form asp-controller="Auth" asp-action="Logout" style="display:inline; width:100%;">
+													<button type="submit" class="menu-list d-flex align-items-center" style="all: unset; width: 100%;">
+														<i class="bi bi-box-arrow-right"></i>
+														<span style="padding-left:4%">Log Out</span>
+													</button>
+												</form>
+											</div>
+										</div>
+									</label>
+								</div>
+							}
+							else
+							{
+								<div class="register">
+									<a href="/Auth/Login" class="default-btn" id="login-btn">
+										Login / Register
+									</a>
+								</div>
+							}
+
+
+						</div>
+					</div>
+					<!-- End Other Option -->
+				</div>
+			</nav>
+		</div>
+	</div>
+
+	<!-- Start Others Option for responsive -->
+	<div class="others-option-for-responsive">
+		<div class="container">
+			<div class="dot-menu">
+				<div class="inner">
+					<div class="circle circle-one"></div>
+					<div class="circle circle-two"></div>
+					<div class="circle circle-three"></div>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="option-inner">
+					<div class="others-option justify-content-center d-flex align-items-center">
+						<div class="user-options" style="display:flex; justify-content:center">
+							<div class="option-item">
+								<i class="search-btn bx bx-search"></i>
+								<i class="close-btn bx bx-x"></i>
+								<div class="search-overlay search-popup">
+									<div class='search-box'>
+										<form class="search-form">
+											<input class="search-input" name="search" placeholder="Search" type="text">
+											<button class="search-button" type="submit"><i class="bx bx-search"></i></button>
+										</form>
+									</div>
+								</div>
+							</div>
+
+
+							@if (User.Identity != null && User.Identity.IsAuthenticated)
+							{
+									var email = User.FindFirst("email")?.Value ?? "Unknown";
+								var role = User.FindFirst(ClaimTypes.Role)?.Value ?? "User";
+								<div class="register">
+									<label class="main">
+										<span class="user-name">@User.Identity.Name</span>
+										<input class="inp" checked="" type="checkbox" />
+										<div class="bar">
+											<span class="top bar-list"></span>
+											<span class="middle bar-list"></span>
+											<span class="bottom bar-list"></span>
+										</div>
+										<div asp-controller="Auth" asp-action="Index" class="menu-container">
+											<a asp-controller="MyProfile" asp-action="Index"
+											   class="menu-list d-flex align-items-center" style="color: var(--main-color);">
+												<i class="bi bi-person-bounding-box"></i>
+												<span style="padding-left:4%">Profile</span>
+											</a>
+
+											 @if (User.IsInRole("Admin"))
+											{ 
+											<a asp-area="Admin" asp-action="Index" asp-controller="Dashboard"
+											   class="menu-list d-flex align-items-center" style="color: var(--main-color);">
+												<i class="icon-copy bi bi-list-check"></i>
+												<span style="padding-left:4%"> Dashboard</span>
+											</a>
+											 }
+
+											<div class="menu-list d-flex align-items-center">
+												<form asp-controller="Auth" asp-action="Logout" style="display:inline; width:100%;">
+													<button type="submit" class="menu-list d-flex align-items-center" style="all: unset; width: 100%;">
+														<i class="bi bi-box-arrow-right"></i>
+														<span style="padding-left:4%">Log Out</span>
+													</button>
+												</form>
+											</div>
+										</div>
+									</label>
+								</div>
+
+							}
+							else
+							{
+								<div class="register">
+									<a href="/Auth/Login" class="default-btn" id="login-btn">
+										Login / Register
+									</a>
+								</div>
+							}
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End Others Option For Responsive -->
+</div>
+<!-- End Navbar Area -->

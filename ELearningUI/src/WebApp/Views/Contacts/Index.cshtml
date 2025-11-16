@@ -1,0 +1,83 @@
+﻿@model ContactVm
+@using System.Security.Claims
+@{
+	ViewData["Title"] = "Contact";
+	var flag = User.Identity != null && User.Identity.IsAuthenticated;
+}
+
+<!-- Start Contact Area -->
+<section class="main-contact-area pt-5 pb-100">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<div class="contact-wrap contact-pages mb-0">
+					<div class="contact-form">
+						<div class="section-title">
+							<h2>Drop us a message for any query</h2>
+							<p>For more information about our courses, get in touch <br /> with eduon contacts</p>
+						</div>
+
+						@if (flag)
+						{
+							<form id="contact-form" asp-action="Submit" method="post">
+								@Html.AntiForgeryToken()
+								<div class="row">
+									<div class="col-12">
+										<div class="form-group">
+											<label asp-for="Subject"></label>
+											<input asp-for="Subject" class="form-control bg-white" />
+											<span asp-validation-for="Subject" class="text-danger"></span>
+										</div>
+									</div>
+
+									<div class="col-12">
+										<div class="form-group">
+											<label asp-for="Message"></label>
+											<textarea asp-for="Message" class="form-control bg-white" cols="30" rows="10"></textarea>
+											<span asp-validation-for="Message" class="text-danger"></span>
+										</div>
+									</div>
+
+									<div class="col-lg-12 col-md-12">
+										<button type="submit" class="default-btn btn-two">
+											Send Message
+										</button>
+									</div>
+								</div>
+							</form>
+						}
+						else
+						{
+							<div class="alert alert-warning mt-4">
+								<i class="fas fa-exclamation-circle"></i> Please <a asp-controller="Auth" asp-action="Login">log in</a> to contact us.
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Start Map Area -->
+<div class="map-area">
+	<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15674.282305317845!2d106.805854!3d10.844138!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317527374c43baad%3A0xb8b244d75d12213e!2sFPT%20Software%20Tp.H%E1%BB%93%20Ch%C3%AD%20Minh!5e0!3m2!1sen!2sus!4v1750735029357!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<!-- End Map Area -->
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+	@if (flag)
+	{
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				const form = document.getElementById("contact-form");
+				form.addEventListener("submit", function (e) {
+					const confirmed = confirm("Are you sure you want to send this message?");
+					if (!confirmed) {
+						e.preventDefault();
+					}
+				});
+			});
+		</script>
+	}
+}

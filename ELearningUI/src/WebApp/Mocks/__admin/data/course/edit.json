@@ -1,0 +1,29 @@
+{
+    "data": {
+        "id": "24ef6085-1414-4eaf-4296-08ddb1a9c795",
+        "title": "Introduction to Web Development",
+        "description": "This course provides a hands-on introduction to HTML, CSS, and JavaScript, helping beginners create their own web pages and understand web fundamentals.",
+        "shortDescription": "A beginner-friendly course to build your first website.",
+        "slug": "introduction-to-web-development-49d0ba58",
+        "imageUrl": null,
+        "instructorId": "78f0c9d9-1e02-469d-359c-08ddac7a09a8",
+        "instructorName": "Donald J Admin",
+        "categoryId": "ea3cd0e8-0301-4cc4-93de-1c597fc8a9cc",
+        "categoryName": "Web Development",
+        "totalLesson": 0,
+        "durationInHours": 1,
+        "level": 1,
+        "totalEnrolled": 0,
+        "isEnrolled": false,
+        "tags": [],
+        "createdDate": "2025-06-22T23:28:11.4055256",
+        "createdBy": "78f0c9d9-1e02-469d-359c-08ddac7a09a8",
+        "lastModified": "2025-06-23T00:34:42.522106+07:00",
+        "lastModifiedBy": "78f0c9d9-1e02-469d-359c-08ddac7a09a8"
+    },
+    "isSuccess": true,
+    "message": "Course updated successfully.",
+    "statusCode": 200,
+    "timestamp": "2025-06-22T17:34:42.8869907Z",
+    "errors": null
+}

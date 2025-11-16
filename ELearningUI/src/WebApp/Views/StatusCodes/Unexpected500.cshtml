@@ -1,0 +1,30 @@
+﻿@model ErrorVm
+@{
+    Layout = null;
+    ViewData["Title"] = "Server Error!";
+}
+<link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+
+<div class="notfound-wrapper">
+    <div class="notfound-box">
+        <div class="notfound-code">500</div>
+        <div class="notfound-title">Something Broke!</div>
+        <div class="notfound-desc">
+            An unexpected error occurred while processing your request.<br />
+            Please try again later or contact support.
+        </div>
+
+        @if (Model.ShowRequestId)
+        {
+            <p>
+                <strong>Request ID:</strong>
+                <code>@Model.RequestId</code>
+            </p>
+        }
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+            <a href="~/" class="btn btn-custom-primary">Go to Home</a>
+            <a href="~/" class="btn btn-custom-outline">Return</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,119 @@
+[
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/login",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"username\": \"testuser\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/auth/login/login-success-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+    ,
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/login",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"username\": \"wronguser\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/auth/login/login-invalid-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/login",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"username\": \"missingpassworduser\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/auth/login/login-missing-password-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/login",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"username\": \"servererror\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 500,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/auth/login/login-server-error-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

@@ -1,0 +1,19 @@
+﻿<!-- Tab content -->
+@model List<CourseVm>
+@if (Model != null && Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 course-carousel-container">
+        <div class="course-detail-slider owl-theme owl-carousel">
+            @foreach (CourseVm course in Model)
+            {
+                @Html.Partial("~/Views/Shared/Partials/Cards/_CourseItemCardPartial.cshtml", course)
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center text-muted py-4">
+        <h5>No courses available for this category.</h5>
+    </div>
+}

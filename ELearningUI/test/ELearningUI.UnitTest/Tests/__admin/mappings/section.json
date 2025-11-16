@@ -1,0 +1,184 @@
+[
+    {
+        "request": {
+            "Methods": [ "GET" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/00000000-0000-0000-0000-000000000001",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/section/get.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "GET" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/00000000-0000-0000-0000-000000000099",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 404,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/section/404.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "GET" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/00000000-0000-0000-0000-000000000002",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/section/200-not-success.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "GET" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/00000000-0000-0000-0000-000000000003",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/section/200-not-success.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "GET" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/00000000-0000-0000-0000-000000000004",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "text/html"
+            },
+            "body": "<html><body>Server error</body></html>"
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/section/200.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/00000000-0000-0000-0000-000000000010",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/section/200.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Section/00000000-0000-0000-0000-000000000011",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "response": {
+            "status": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/section/200.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

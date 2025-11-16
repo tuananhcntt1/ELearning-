@@ -1,0 +1,28 @@
+{
+    "isSuccess": true,
+    "message": "Lesson updated successfully.",
+    "data": {
+        "id": "99999999-9999-9999-9999-999999999999",
+        "sectionId": "22222222-2222-2222-2222-222222222222",
+        "title": "Updated Lesson",
+        "description": "Updated description",
+        "slug": "updated-lesson",
+        "videoUrl": "https://example.com/videos/updated-lesson.mp4",
+        "content": "<p>Updated content.</p>",
+        "previousId": null,
+        "nextId": null,
+        "durationInMinutes": 12,
+        "createdDate": "2024-06-25T08:00:00Z",
+        "createdBy": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        "lastModified": "2024-06-25T10:30:00Z",
+        "lastModifiedBy": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+        "isDeleted": false,
+        "deletedAt": null,
+        "userLessonProgress": {
+            "isCompleted": true,
+            "completedAt": "2024-06-25T11:00:00Z",
+            "watchTimeInSeconds": 720
+        },
+        "lessonMaterials": []
+    }
+}

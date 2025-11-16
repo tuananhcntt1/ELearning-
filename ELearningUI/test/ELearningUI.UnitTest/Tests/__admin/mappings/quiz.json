@@ -1,0 +1,645 @@
+[
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Quiz/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/details.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Quiz/00000000-0000-0000-0000-000000000001$",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/not-found.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // POST:
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/create-400.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Unauthorized Quiz\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 401,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/create-401.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Quiz No section found\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/create-404.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+
+    // DELETE
+    {
+        "Request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz/194983a2-6d63-472f-acaf-08ddae4a7a28",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/delete.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz/22222222-2222-2222-2222-222222222222",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 401,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/delete-401.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz/11111111-1111-1111-1111-111111111111",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/delete-404.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "DELETE" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz/33333333-3333-3333-3333-333333333333",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 403,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/delete-403.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    // UPDATE
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Update\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/update.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Bad Request\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/update-400.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Unauthorized\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 401,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/update-401.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Forbidden\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 403,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/update-403.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "PUT" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/quiz",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"title\": \"Not Found\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/quiz/update-404.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // User Quiz, will separate later
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/UserQuiz/00000000-0000-0000-0000-000000000001$",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 404,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/user-quiz/not-found.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "UserQuiz/$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Params": [
+                {
+                    "Name": "quizId",
+                    "Pattern": "bf4347b7-e502-4162-95d4-97d203cbdd26"
+                },
+                {
+                    "Name": "latestAttempt",
+                    "Pattern": "true"
+                }
+            ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/user-quiz/latest-attempts.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "UserQuiz/$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Params": [
+                {
+                    "Name": "quizId",
+                    "Pattern": "ffffffff-ffff-ffff-ffff-ffffffffffff"
+                },
+                {
+                    "Name": "latestAttempt",
+                    "Pattern": "true"
+                }
+            ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/user-quiz/no-attempts.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/UserQuiz/start$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matchers": [
+                    {
+                        "Name": "JsonMatcher",
+                        "Pattern": "{\"quizId\":\"00000000-0000-0000-0000-000000000001\"}",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/user-quiz/invalid-quiz-id.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/UserQuiz/start$",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/user-quiz/start-success.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/UserQuiz/submit$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matchers": [
+                    {
+                        "Name": "JsonPathMatcher",
+                        "Pattern": "$.userQuizId",
+                        "IgnoreCase": true,
+                        "Equals": "a7b23456-c789-4def-0123-456789abcdef"
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/user-quiz/submit.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/UserQuiz/submit$",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matchers": [
+                    {
+                        "Name": "JsonPathMatcher",
+                        "Pattern": "$.userQuizId",
+                        "IgnoreCase": true,
+                        "Equals": "00000000-0000-0000-0000-000000000001"
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/user-quiz/invalid-user-quiz-id.json"
+        }
+    }
+]

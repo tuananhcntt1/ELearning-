@@ -1,0 +1,17 @@
+{
+    "data": {
+        "id": "890a9394-0828-443c-80ec-08ddafa7a841",
+        "lessonId": "4ad8e456-0ed1-4227-8a40-bd67f4a9016b",
+        "title": "Login-image.png",
+        "fileUrl": "https://res.cloudinary.com/dkeit4nfl/raw/upload/v1750388876/lesson-materials/4ad8e456-0ed1-4227-8a40-bd67f4a9016b/Login-image_roo9ym.png",
+        "createdDate": "2025-06-20T10:07:57.4727032+07:00",
+        "createdBy": "31b51a24-e1f3-453b-875c-08ddae3440da",
+        "lastModified": "2025-06-20T10:07:57.4727084+07:00",
+        "lastModifiedBy": "31b51a24-e1f3-453b-875c-08ddae3440da"
+    },
+    "isSuccess": true,
+    "message": "Lesson material created successfully.",
+    "statusCode": 200,
+    "timestamp": "2025-06-20T03:07:57.5134769Z",
+    "errors": null
+}

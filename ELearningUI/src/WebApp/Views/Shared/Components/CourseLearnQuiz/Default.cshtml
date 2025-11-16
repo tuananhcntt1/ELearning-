@@ -1,0 +1,120 @@
+﻿@model QuizVm
+
+@{
+    ViewData["Title"] = "Start Quiz";
+    var percentageToPass = Model.TotalPoints == 0 ? 0 : (int)((double)Model.PassingScore / (double)Model.TotalPoints * 100);
+}
+@if (Model != null)
+{
+    <div class="quiz-card">
+        <div class="quiz-header">@Model.Title</div>
+        <div class="quiz-description">
+            @(string.IsNullOrWhiteSpace(Model.Description) ? "No description available." : Model.Description)
+        </div>
+
+        <div class="quiz-details">
+            <div><span>Time Limit:</span> @Model.TimeLimit minutes</div>
+            <div><span>Total Questions:</span> @Model.TotalQuestion</div>
+            <div><span>Passing Score:</span> @Model.PassingScore/@Model.TotalPoints (@percentageToPass%)</div>
+        </div>
+        <input type="hidden" name="id" value="@Model.Id" />
+		@if (ViewBag.UserQuizId != null)
+		{
+            <button type="submit" onclick="HandleContinueTakingQuiz('@Model.Id', '@ViewBag.UserQuizId')" class="btn btn-start-quiz w-100 mt-3">Continue Quiz</button>
+		}
+        else{
+            <button type="submit" onclick="HandleCourseLearnQuizTakingStart('@Model.Id')" class="btn btn-start-quiz w-100 mt-3">Start Quiz</button>
+        }
+    </div>
+}
+
+<script defer>
+    let quizTimeLimit = '@(Model.TimeLimit)'
+    function HandleCourseLearnQuizTakingStart(quizId) {
+            removeLoader();
+            $.ajax({
+                type: "POST",
+                url: "/Courses/StartQuiz", // match your controller route
+                data: { quizId: quizId , __RequestVerificationToken: $('#RequestVerificationToken').val() },
+                success: function (response) {
+                    // create query params
+					const queryParams = new URLSearchParams({
+						quizId: response.quizId,
+						userQuizId: response.userQuizId,
+                        timeLimitMinute: quizTimeLimit
+                    }).toString();
+                    $(".course-body--study").load(`/Courses/HandleCourseLearnQuizTaking?${queryParams}`, () => {
+                        addLoader();
+                        initCourseLearnQuizTaking();
+                    });
+                },
+                error: function (xhr) {
+                    addLoader();
+                    toastr.error(xhr.responseJSON.message || "An error occurred while starting the quiz.");
+                    console.error(xhr.responseText);
+                }
+            });
+        }
+
+		function HandleContinueTakingQuiz(quizId, userQuizId) {
+			removeLoader();
+			const queryParams = new URLSearchParams({
+				quizId: quizId,
+				userQuizId: userQuizId,
+				timeLimitMinute: quizTimeLimit
+			}).toString();
+			$(".course-body--study").load(`/Courses/HandleCourseLearnQuizTaking?${queryParams}`, () => {
+				addLoader();
+                initCourseLearnQuizTaking();
+			});
+		}
+</script>
+
+<style>
+    .quiz-card {
+        max-width: 600px;
+        margin: 3rem auto;
+        border-radius: 1rem;
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.05);
+        padding: 2rem;
+        background-color: #fff;
+    }
+
+    .quiz-header {
+        color: #6D28D2;
+        font-weight: 700;
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .quiz-description {
+        color: #666;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .quiz-details {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+        .quiz-details span {
+            font-weight: 600;
+            color: #333;
+        }
+
+    .btn-start-quiz {
+        background-color: #6D28D2;
+        color: white;
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        border-radius: 0.5rem;
+        border: none;
+    }
+
+    .btn-start-quiz:hover {
+        background-color: #5b21b6;
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(109, 40, 210, 0.2);
+    }
+</style>

@@ -1,0 +1,7 @@
+{
+    "isSuccess": false,
+    "message": "Username 'admin' is already taken.",
+    "statusCode": 400,
+    "timestamp": "2025-06-13T01:39:18.4113832Z",
+    "errors": {}
+}

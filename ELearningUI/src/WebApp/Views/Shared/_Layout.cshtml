@@ -1,0 +1,66 @@
+﻿@inject IConfiguration Configuration
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - ELearning</title>
+	<environment exclude="Development">
+		<link rel="stylesheet" href="~/css/stylevendor.min.css" asp-append-version="true" />
+		<link rel="stylesheet" href="~/css/stylebase.min.css" asp-append-version="true" />
+	</environment>
+	<environment include="Development">
+		<link rel="stylesheet" href="~/css/stylevendor.min.css" asp-append-version="true" />
+		<link rel="stylesheet" href="~/css/stylebase.min.css" asp-append-version="true" />
+	</environment>
+	<link rel="icon" type="image/png" href="~/img/favicon.png">
+</head>
+
+<body>
+	<input type="checkbox" id="slider" style="display:none;" checked />
+	<partial name="_Header" />
+	<div class="">
+		<main role="main" class="">
+			@RenderBody()
+		</main>
+	</div>
+	<partial name="_Footer" />
+
+	<environment exclude="Development">
+		<script src="~/js/sitevendor.min.js" asp-append-version="true"></script>
+		<script src="~/js/sitebase.min.js" asp-append-version="true"></script>
+	</environment>
+	<environment include="Development">
+		<script src="~/js/sitevendor.min.js" asp-append-version="true"></script>
+		<script src="~/js/sitebase.min.js" asp-append-version="true"></script>
+	</environment>
+	<script>
+		window.APP_CONFIG = {
+			grokApiKey: '@Configuration["Grok:ApiKey"]'
+		};
+		window.USER_CONTEXT = {
+			isAuthenticated: @(User.Identity?.IsAuthenticated ?? false ? "true" : "false"),
+			isAdmin: @(User.IsInRole("Admin") ? "true" : "false"),
+			userName: "@(User.Identity?.Name ?? "Guest")"
+		};
+	</script>
+	<script src="~/js/chatbot-widget.js" asp-append-version="true"></script>
+	<script>
+		setTimeout(() => {
+		@if (TempData["Success"] != null)
+		{
+			<text>
+					toastr.success('@TempData["Success"]');
+			</text>
+		}
+		@if (TempData["Error"] != null)
+		{
+			<text>
+					toastr.error('@TempData["Error"]');
+			</text>
+		}
+		}, 1200)
+	</script>
+	@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

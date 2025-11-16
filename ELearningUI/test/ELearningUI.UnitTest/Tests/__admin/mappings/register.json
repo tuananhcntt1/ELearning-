@@ -1,0 +1,145 @@
+[
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/register",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"email\": \"user@example.com\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 201,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/auth/register/register-success-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/register",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"email\": \"existing@example.com\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/auth/register/register-email-exists-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/register",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"email\": \"invalid-email\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/auth/register/register-invalid-email-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/register",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"password\": \"123\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 400,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Tests/__admin/data/auth/register/register-weak-password-response.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "POST" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/auth/register",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{ \"email\": \"plainerror@example.com\" }"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 500,
+            "Headers": {
+                "Content-Type": "text/plain"
+            },
+            "Body": "Internal Server Error"
+        }
+    }
+]

@@ -1,0 +1,542 @@
+﻿@using WebApp.DTOs.Enums
+@model CreateCourseVm
+@{
+	ViewData["title"] = "Create Course";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+	@* Page Header *@
+	<div class="min-height-200px">
+		<div class="page-header">
+			<div class="row">
+				<div class="col-md-6 col-sm-12">
+					<div class="title">
+						<h4>Create Course</h4>
+					</div>
+					<nav aria-label="breadcrumb" role="navigation">
+						<ol class="breadcrumb">
+							<li class="breadcrumb-item">
+								<a asp-area="Admin" asp-action="Index" asp-controller="Dashboard">Home</a>
+							</li>
+							<li class="breadcrumb-item">
+								<a asp-area="Admin" asp-action="Index" asp-controller="Course">Courses</a>
+							</li>
+							<li class="breadcrumb-item active" aria-current="page">
+								Create
+							</li>
+						</ol>
+					</nav>
+				</div>
+				<div class="col-md-6 col-sm-12 text-right">
+				</div>
+			</div>
+		</div>
+
+		@* Create Course Form *@
+		<div class="pd-20 card-box mb-30">
+			<form asp-action="Create" method="post" enctype="multipart/form-data">
+				<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Title</label>
+					<div class="col-sm-12 col-md-10">
+						<input asp-for="Title" class="form-control" placeholder="Add Title">
+						<span asp-validation-for="Title" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Description</label>
+					<div class="col-sm-12 col-md-10">
+						<textarea asp-for="Description" class="form-control" placeholder="Add Description"></textarea>
+						<span asp-validation-for="Description" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Short Description</label>
+					<div class="col-sm-12 col-md-10">
+						<textarea asp-for="ShortDescription" class="form-control" placeholder="Add Short Description"></textarea>
+						<span asp-validation-for="ShortDescription" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Image Url</label>
+					<div class="col-sm-12 col-md-10">
+						<input asp-for="ImageUrl" class="form-control" placeholder="Add Image Url">
+						<span asp-validation-for="ImageUrl" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Category</label>
+					<div class="col-sm-12 col-md-10">
+						<select asp-for="CategoryId" class="selectpicker form-control" asp-items="ViewBag.Categories">
+							<option value="">==Choose a category</option>
+						</select>
+						<span asp-validation-for="CategoryId" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Level</label>
+					<div class="col-sm-12 col-md-10">
+						<select asp-for="Level" class="selectpicker form-control" asp-items="ViewBag.Level"></select>
+						<span asp-validation-for="Level" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Tags</label>
+					<div class="col-sm-12 col-md-10">
+						<select asp-for="TagIds" asp-items="ViewBag.TagIds" class="selectpicker form-control" multiple data-actions-box="true" data-selected-text-format="count"></select>
+						<span asp-validation-for="TagIds" class="text-danger" />
+					</div>
+				</div>
+				<div class="form-group row">
+					<label class="col-sm-12 col-md-2 col-form-label">Duration In Hours</label>
+					<div class="col-sm-12 col-md-10">
+						<input asp-for="DurationInHours" class="form-control" placeholder="Add Duration In Hours" value="">
+						<span asp-validation-for="DurationInHours" class="text-danger" />
+					</div>
+				</div>
+				<!-- Hidden container to hold all added sections/lessons -->
+				<div style="font-weight: 500; font-size: 15px; cursor: default">
+					Section Data
+				</div>
+				<div id="sections-placeholder">
+					@for (int i = 0; i < Model.Sections.Count; i++)
+					{
+						var section = Model.Sections[i];
+						<div class="card mb-2 p-3" data-section-index="@i">
+							<div class="d-flex justify-content-between align-items-center mb-2">
+								<strong class="section-title-preview">@(section.Name)</strong>
+								<div>
+									<button type="button" class="btn btn-sm btn-outline-primary edit-section" data-index="@i">Edit</button>
+									<button type="button" class="btn btn-sm btn-outline-danger remove-section" data-index="@i">Remove</button>
+								</div>
+							</div>
+
+							<div class="section-group">
+								<input type="hidden" name="Sections[@i].Name" value="@(section.Name)" />
+								@for (int j = 0; j < section.Lessons.Count; j++)
+								{
+									var lesson = section.Lessons[j];
+									<input type="hidden" name="Sections[@i].Lessons.Index" value="@j" />
+									<input type="hidden" name="Sections[@i].Lessons[@j].Title" value="@lesson.Title" />
+									<input type="hidden" name="Sections[@i].Lessons[@j].Description" value="@lesson.Description" />
+									<input type="hidden" name="Sections[@i].Lessons[@j].VideoUrl" value="@lesson.VideoUrl" />
+									<input type="hidden" name="Sections[@i].Lessons[@j].Content" value="@lesson.Content" />
+									<input type="hidden" name="Sections[@i].Lessons[@j].DurationInMinutes" value="@lesson.DurationInMinutes" />
+								}
+							</div>
+						</div>
+					}
+				</div>
+
+				<div style="display: flex; align-items: center; justify-content: space-between">
+					<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#sectionModal" id="btn-add-section-lesson">
+						Add Sections & Lessons
+					</button>
+
+					<div class="row justify-content-center mt-4">
+						<div class="col-auto">
+							<button type="submit" class="btn btn-primary">Submit</button>
+						</div>
+						<div class="col-auto">
+							<a asp-area="Admin" asp-action="Index" asp-controller="Course" class="btn btn-outline-secondary">
+								Back to List
+							</a>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="sectionModal" tabindex="-1" role="dialog" aria-labelledby="sectionModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="sectionModalLabel">Add Sections and Lessons</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+
+			<div class="modal-body">
+				<div id="single-section" class="section-group border p-3">
+					<div class="form-group">
+						<label>Section Name</label>
+						<input class="form-control" id="section-name" placeholder="Enter section title" style="transition: none" />
+						<div class="invalid-feedback">Section name is required.</div>
+					</div>
+
+					<div class="lessons-container">
+					</div>
+
+					<!-- Add Lesson Button -->
+					<div class="form-group text-right">
+						<button type="button" class="btn btn-outline-secondary" id="add-lesson">+ Add Lesson</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal" id="cancelModalBtn">Cancel</button>
+				<button type="button" class="btn btn-success" id="confirmSections">Done</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+
+	@*// Add CKEditor*@
+	<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+	<script>
+		CKEDITOR.replace('Description');
+
+
+		CKEDITOR.instances.Description.on('instanceReady', function () {
+			const removeNotificationInterval = setInterval(function () {
+			const $notification = $(".cke_notifications_area");
+				if ($notification.length > 0) {
+					$notification.remove();
+					clearInterval(removeNotificationInterval);
+				}
+			}, 100);
+		});
+	</script>
+
+	@*// Trigger valid event with selectpicker *@
+	<script>
+        $(document).ready(function () {
+            $('.selectpicker').on('changed.bs.select', function () {
+                // Force the validation to run on change
+				$(this).valid();
+            });
+        });
+    </script>
+
+	@*// Check editing section to handle click the done button in modal*@
+	<script>
+		let editingSectionIndex = 0;
+	</script>
+
+	@*// Add Lesson Modal*@
+	<script>
+		document.getElementById("add-lesson")?.addEventListener("click", function () {
+			const lessonTemplate = `
+				<div class="lesson-group border p-2 mb-2">
+					<div class="form-group">
+						<label>Lesson Title</label>
+						<input class="form-control lesson-title" placeholder="Enter lesson title" style="transition: none"/>
+						<div class="invalid-feedback">Lesson Title is required.</div>
+					</div>
+
+					<label>Description</label>
+					<textarea class="form-control lesson-description"></textarea>
+
+					<label>Video URL</label>
+					<input class="form-control lesson-video" />
+
+					<label>Content</label>
+					<textarea class="form-control lesson-content"></textarea>
+
+					<div class="form-group">
+						<label>Duration (minutes)</label>
+						<input type="number" class="form-control lesson-duration" value="0" style="transition: none"/>
+						<div class="invalid-feedback">Duration must be greater than 0.</div>
+					</div>
+
+					<button type="button" class="btn btn-danger btn-sm mt-2 remove-lesson">Remove</button>
+				</div>`;
+
+			const container = document.querySelector(".lessons-container");
+			container.insertAdjacentHTML("beforeend", lessonTemplate);
+		});
+
+		document.addEventListener("click", function (e) {
+			if (e.target && e.target.classList.contains("remove-lesson")) {
+				e.target.closest(".lesson-group").remove();
+			}
+		});
+	</script>
+
+	@*// Clear modal data when click Cancel modal*@
+	<script>
+		$('#sectionModal').on('hidden.bs.modal', function () {
+			// Clear input fields
+			document.getElementById('section-name').value = '';
+			document.querySelector('.lessons-container').innerHTML = '';
+
+			// Remove any validation error styles
+			this.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+
+			// Optionally: Add back one empty lesson if you want a clean start each time
+			// document.getElementById("add-lesson").click();
+
+			// Optionally reset scroll, focus, etc.
+			editingSectionIndex = null;
+		});
+	</script>
+
+	@*// Confirm section*@
+	<script>
+		document.getElementById("confirmSections")?.addEventListener("click", function () {
+			let isValid = true;
+
+			// Clear previous error highlights
+			document.querySelectorAll('#sectionModal .is-invalid').forEach(el => el.classList.remove('is-invalid'));
+
+			// Validate Section Name
+			const sectionNameInput = document.getElementById("section-name");
+			if (!sectionNameInput.value.trim()) {
+				sectionNameInput.classList.add("is-invalid");
+				isValid = false;
+			}
+
+			// Validate Lesson Titles if any
+			const lessons = document.querySelectorAll(".lessons-container .lesson-group");
+			lessons.forEach(lesson => {
+				const titleInput = lesson.querySelector(".lesson-title");
+				if (!titleInput.value.trim()) {
+					titleInput.classList.add("is-invalid");
+					isValid = false;
+				}
+
+				const durationInput = lesson.querySelector(".lesson-duration");
+				if (durationInput.value <= 0) {
+					durationInput.classList.add("is-invalid");
+					isValid = false;
+				}
+			});
+
+			if (!isValid) {
+				// Scroll to the first invalid field
+				const firstInvalid = document.querySelector("#sectionModal .is-invalid");
+				if (firstInvalid) {
+					firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+					firstInvalid.focus();
+				}
+				return; // Stop if there's any invalid input
+			}
+
+			// If valid: transfer the section/lessons to main form here (next step)
+			// Get the container
+			const placeholder = document.getElementById("sections-placeholder");
+
+			// Track current section index
+			var sectionCount = null;
+			if (editingSectionIndex !== null) {
+				sectionCount = editingSectionIndex;
+			} else {
+				sectionCount = placeholder.querySelectorAll(".section-group").length;
+			}
+			let sectionGroup = document.createElement("div");
+			sectionGroup.classList.add("section-group");
+
+			// Add section name
+			let sectionName = document.getElementById("section-name").value.trim();
+			sectionGroup.innerHTML += `
+				<input type="hidden" name="Sections[${sectionCount}].Name" value="${sectionName}" />
+			`;
+
+			// Add lessons
+			const lessonsAdd = document.querySelectorAll(".lessons-container .lesson-group");
+			lessonsAdd.forEach((lessonEl, j) => {
+				const title = lessonEl.querySelector(".lesson-title").value.trim();
+				const description = lessonEl.querySelector(".lesson-description").value.trim();
+				const video = lessonEl.querySelector(".lesson-video").value.trim();
+				const content = lessonEl.querySelector(".lesson-content").value.trim();
+				const duration = lessonEl.querySelector(".lesson-duration").value;
+
+				sectionGroup.innerHTML += `
+					<input type="hidden" name="Sections[${sectionCount}].Lessons.Index" value="${j}" />
+					<input type="hidden" name="Sections[${sectionCount}].Lessons[${j}].Title" value="${title}" />
+					<input type="hidden" name="Sections[${sectionCount}].Lessons[${j}].Description" value="${description}" />
+					<input type="hidden" name="Sections[${sectionCount}].Lessons[${j}].VideoUrl" value="${video}" />
+					<input type="hidden" name="Sections[${sectionCount}].Lessons[${j}].Content" value="${content}" />
+					<input type="hidden" name="Sections[${sectionCount}].Lessons[${j}].DurationInMinutes" value="${duration}" />
+				`;
+			});
+
+			// Append this section to the form
+			// console.log("Adding section:", sectionGroup.innerHTML);
+			// placeholder.appendChild(sectionGroup);
+
+			// const sectionDisplay = document.createElement("div");
+			// sectionDisplay.innerHTML = `<strong>✓ Section added:</strong> ${sectionName}<hr/>`;
+			// placeholder.appendChild(sectionDisplay);
+
+			// section preview
+			let sectionPreview = document.createElement("div");
+			sectionPreview.classList.add("card", "mb-2", "p-3");
+			sectionPreview.setAttribute("data-section-index", sectionCount);
+
+			// Add a preview header with section title and controls
+			sectionPreview.innerHTML = `
+				<div class="d-flex justify-content-between align-items-center mb-2">
+					<strong>${sectionName}</strong>
+					<div>
+						<button type="button" class="btn btn-sm btn-outline-primary edit-section" data-index="${sectionCount}">Edit</button>
+						<button type="button" class="btn btn-sm btn-outline-danger remove-section" data-index="${sectionCount}">Remove</button>
+					</div>
+				</div>
+			`;
+
+			// Append the real hidden inputs into this preview block
+			sectionPreview.appendChild(sectionGroup);
+
+			// Add to form
+			const existingPreview = placeholder.querySelector(`[data-section-index="${sectionCount}"]`);
+			if (existingPreview) {
+				placeholder.insertBefore(sectionPreview, existingPreview);
+				existingPreview.remove(); // remove old one after insert
+			} else {
+				placeholder.appendChild(sectionPreview); // normal add
+			}
+
+			// Close modal
+			document.getElementById("cancelModalBtn").click();
+			editingSectionIndex = null;
+			if(editingSectionIndex !== null) console.log(`editingSectionIndex existed: ${editingSectionIndex}`)
+		});
+	</script>
+
+	@*// Remove section *@
+	<script>
+		document.addEventListener("click", function (e) {
+			if (e.target.classList.contains("remove-section")) {
+				const card = e.target.closest("[data-section-index]");
+				card?.remove();
+				reindexSections();
+			}
+		});
+	</script>
+
+	@*// Edit section *@
+	<script>
+		document.addEventListener("click", function (e) {
+			if (e.target.classList.contains("edit-section")) {
+				const sectionCard = e.target.closest("[data-section-index]");
+				const sectionIndex = e.target.getAttribute("data-index");
+				editingSectionIndex = sectionIndex;
+				// Get existing input values from that card
+				const inputs = sectionCard.querySelectorAll("input");
+				const lessons = [];
+
+				let sectionName = "";
+
+				inputs.forEach(input => {
+					if (input.name === `Sections[${sectionIndex}].Name`) {
+						sectionName = input.value;
+					}
+
+					if (input.name.includes(`Sections[${sectionIndex}].Lessons[`)) {
+						const match = input.name.match(/Lessons\[(\d+)\]\.(\w+)/);
+						if (match) {
+							const lessonIndex = parseInt(match[1]);
+							const prop = match[2];
+
+							if (!lessons[lessonIndex]) lessons[lessonIndex] = {};
+							lessons[lessonIndex][prop] = input.value;
+						}
+					}
+				});
+
+				// Load values into the modal
+				document.getElementById("section-name").value = sectionName;
+
+				const container = document.querySelector(".lessons-container");
+				container.innerHTML = ""; // Clear previous
+
+				lessons.forEach(lesson => {
+					const lessonHtml = `
+						<div class="lesson-group border p-2 mb-2">
+							<div class="form-group">
+								<label>Lesson Title</label>
+								<input class="form-control lesson-title" placeholder="Enter lesson title" value="${lesson.Title || ''}"  style="transition: none"/>
+								<div class="invalid-feedback">Lesson Title is required.</div>
+							</div>
+
+							<label>Description</label>
+							<textarea class="form-control lesson-description">${lesson.Description || ''}</textarea>
+
+							<label>Video URL</label>
+							<input class="form-control lesson-video" value="${lesson.VideoUrl || ''}" />
+
+							<label>Content</label>
+							<textarea class="form-control lesson-content">${lesson.Content || ''}</textarea>
+
+							<div class="form-group">
+								<label>Duration (minutes)</label>
+								<input type="number" class="form-control lesson-duration" value="${lesson.DurationInMinutes || ''}" style="transition: none"/>
+								<div class="invalid-feedback">Duration must be greater than 0.</div>
+							</div>
+
+							<button type="button" class="btn btn-danger btn-sm mt-2 remove-lesson">Remove</button>
+						</div>
+					`;
+					container.insertAdjacentHTML("beforeend", lessonHtml);
+				});
+
+				// Remove old card so user overwrites it on re-submit
+				// sectionCard.remove();
+
+				// Show modal again
+				document.getElementById("cancelModalBtn").click(); // trigger modal cleanup
+				setTimeout(() => $('#btn-add-section-lesson').click(), 300); // delay so it reopens cleanly
+			}
+		});
+	</script>
+
+	@*// ReIndex Section when remove section *@
+	<script>
+		function reindexSections() {
+			const sectionCards = document.querySelectorAll("#sections-placeholder [data-section-index]");
+			sectionCards.forEach((card, newIndex) => {
+				card.setAttribute("data-section-index", newIndex);
+
+				// Update button data-index values
+				card.querySelectorAll("[data-index]").forEach(btn => {
+					btn.setAttribute("data-index", newIndex);
+				});
+
+				// Update all hidden input names
+				const inputs = card.querySelectorAll("input");
+				inputs.forEach(input => {
+					input.name = input.name.replace(/Sections\[\d+\]/, `Sections[${newIndex}]`);
+				});
+			});
+		}
+	</script>
+
+	@*// Add Enter eventlistener when modal is open *@
+	<script>
+	document.addEventListener("keydown", function (e) {
+		// Make sure Enter was pressed
+		if (e.key === "Enter") {
+			// Check if the modal is currently shown
+			const modal = document.getElementById("sectionModal");
+			const isOpen = modal.classList.contains("show");
+
+			// Optional: Check if focus is not on a textarea to avoid accidental submits
+			const isInTextarea = document.activeElement.tagName === "TEXTAREA";
+
+			if (isOpen && !isInTextarea) {
+				e.preventDefault(); // prevent accidental form submits
+				document.getElementById("confirmSections").click();
+			}
+		}
+	});
+
+	@*// Remove is-invalid when user start input *@
+	document.addEventListener("input", function (e) {
+		if (e.target.classList.contains("is-invalid")) {
+			e.target.classList.remove("is-invalid");
+		}
+	});
+	</script>
+}

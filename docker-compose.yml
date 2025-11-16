@@ -1,0 +1,29 @@
+services:
+  # ELearning API
+  elearning-api:
+    build:
+      context: ./ELearningAPI
+      dockerfile: Dockerfile
+    container_name: elearning-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Staging
+      - ASPNETCORE_URLS=http://+:8080
+    ports:
+      - "5000:8080"
+    restart: unless-stopped
+
+  # ELearning UI
+  elearning-ui:
+    build:
+      context: ./ELearningUI
+      dockerfile: Dockerfile
+    container_name: elearning-ui
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Staging
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_HTTP_PORTS=8080
+      - Api__Url=http://10.0.3.4:5000/api
+    ports:
+      - "80:8080"
+    restart: unless-stopped
+    

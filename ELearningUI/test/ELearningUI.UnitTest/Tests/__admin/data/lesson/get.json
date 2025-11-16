@@ -1,0 +1,38 @@
+{
+    "isSuccess": true,
+    "message": "Lesson fetched successfully.",
+    "data": {
+        "id": "11111111-1111-1111-1111-111111111111",
+        "sectionId": "22222222-2222-2222-2222-222222222222",
+        "title": "Intro to C#",
+        "description": "A beginner-friendly introduction to C#.",
+        "slug": "intro-to-c-sharp",
+        "videoUrl": "https://example.com/videos/intro-csharp.mp4",
+        "content": "<p>Welcome to the first lesson!</p>",
+        "previousId": null,
+        "nextId": "33333333-3333-3333-3333-333333333333",
+        "durationInMinutes": 15,
+        "createdDate": "2024-06-01T08:00:00Z",
+        "createdBy": "44444444-4444-4444-4444-444444444444",
+        "lastModified": "2024-06-10T10:00:00Z",
+        "lastModifiedBy": "55555555-5555-5555-5555-555555555555",
+        "isDeleted": false,
+        "deletedAt": null,
+        "userLessonProgress": {
+            "isCompleted": true,
+            "completedAt": "2024-06-20T14:00:00Z",
+            "watchTimeInSeconds": 900
+        },
+        "lessonMaterials": [
+            {
+                "id": "66666666-6666-6666-6666-666666666666",
+                "lessonId": "11111111-1111-1111-1111-111111111111",
+                "name": "Slide Deck",
+                "url": "https://example.com/materials/slides.pdf",
+                "type": "Document",
+                "createdDate": "2024-06-01T08:00:00Z",
+                "createdBy": "44444444-4444-4444-4444-444444444444"
+            }
+        ]
+    }
+}

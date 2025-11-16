@@ -1,0 +1,75 @@
+﻿{
+    "isSuccess": true,
+    "message": "Course retrieved successfully",
+    "statusCode": 200,
+    "timestamp": "2025-06-13T03:51:19.7705139Z",
+    "errors": null,
+    "data": {
+        "sections": [
+            {
+                "id": "74117fe6-ef97-4beb-a636-01a082546e34",
+                "name": "Building UI Components",
+                "quiz": null,
+                "lessons": []
+            },
+            {
+                "id": "ac293a2c-b39b-4731-995f-17a34c873127",
+                "name": "Flutter Basics",
+                "quiz": {
+                    "id": "7ce19afb-a354-4b48-a23b-7db34e0c64ee",
+                    "title": "Flutter Setup and First App Quiz",
+                    "isPassed": true,
+                    "timeLimit": 60
+                },
+                "lessons": [
+                    {
+                        "id": "70b4ee37-20a5-46c7-b533-6c353742aeeb",
+                        "title": "Flutter Installation and Setup",
+                        "slug": "flutter-installation-setup",
+                        "durationInMinutes": 15,
+                        "isCompleted": false
+                    },
+                    {
+                        "id": "d421c242-eefe-402b-b8e1-c08a0692326f",
+                        "title": "Your First Flutter App",
+                        "slug": "first-flutter-app",
+                        "durationInMinutes": 40,
+                        "isCompleted": false
+                    }
+                ]
+            }
+        ],
+        "createdDate": "2025-06-11T08:33:19.8533333",
+        "createdBy": "32c81354-245f-4199-d089-08dda8c291c2",
+        "lastModified": "2025-06-11T08:33:19.8533333",
+        "lastModifiedBy": "32c81354-245f-4199-d089-08dda8c291c2",
+        "id": "575aa951-b34a-4821-8860-27488c81d59e",
+        "title": "Flutter Mobile App Development",
+        "description": "<h2>Build Beautiful Cross-Platform Apps</h2>\r\n      <p>Master Flutter and Dart to create stunning mobile applications for both iOS and Android:</p>\r\n      <ul>\r\n        <li><strong>Flutter Fundamentals:</strong> Widgets, Layouts, and Navigation</li>\r\n        <li><strong>State Management:</strong> Provider, Bloc, and Riverpod</li>\r\n        <li><strong>Backend Integration:</strong> REST APIs, and Firebase</li>\r\n        <li><strong>Native Features:</strong> Camera, GPS, Push Notifications</li>\r\n        <li><strong>App Store Deployment:</strong> Publishing to Google Play and App Store</li>\r\n      </ul>\r\n      <h3>🚀 Apps You'll Create:</h3>\r\n      <p>📱 Social Media App with real-time chat<br/>\r\n      🏪 E-commerce app with payment integration<br/>\r\n      🌤️ Weather app with location services<br/>\r\n      📝 Task management app with offline support</p>\r\n      <div style=\"background-color: #f0f8ff; padding: 15px; border-left: 4px solid #007acc; margin: 20px 0;\">\r\n        <strong>💡 Pro Tip:</strong> By the end of this course, you'll have 4 published apps in your portfolio!\r\n      </div>",
+        "shortDescription": "Create cross-platform mobile apps with Flutter and Dart",
+        "slug": "flutter-mobile-app-development",
+        "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=450&fit=crop",
+        "instructorId": "32c81354-245f-4199-d089-08dda8c291c2",
+        "instructorName": "Donald J Admin",
+        "categoryId": "55e1f7fb-9d52-4e53-9fe2-334160ecd409",
+        "categoryName": "Mobile Development",
+        "totalLesson": 2,
+        "durationInHours": 40,
+        "level": 1,
+        "totalEnrolled": 0,
+        "isEnrolled": true,
+        "learningProgress": 50,
+        "tags": [
+            {
+                "id": "5a2184c5-b03e-4937-b47a-33f17a617372",
+                "name": "Flutter",
+                "slug": "flutter-282626"
+            },
+            {
+                "id": "f459a75a-58a6-442e-9b31-913bd358edd2",
+                "name": "API",
+                "slug": "api-291631"
+            }
+        ]
+    }
+}

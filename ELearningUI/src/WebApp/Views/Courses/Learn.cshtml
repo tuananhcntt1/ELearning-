@@ -1,0 +1,274 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+@model CourseDetailVm
+
+@{
+	Layout = "_LayoutCourseLearn";
+	ViewData["Title"] = "Course Learn";
+}
+
+@functions {
+	public string GetAntiXsrfRequestToken()
+	{
+		return Xsrf.GetAndStoreTokens(Context).RequestToken!;
+	}
+}
+
+<!-- Start Preloader area -->
+<div class="loader-wrapper">
+	<div class="loader">
+		<div class="dot-wrap">
+			<span class="dot"></span>
+			<span class="dot"></span>
+			<span class="dot"></span>
+			<span class="dot"></span>
+		</div>
+	</div>
+</div>
+<!-- End Preloader area -->
+<input type="hidden" id="RequestVerificationToken" value="@GetAntiXsrfRequestToken()">
+
+<div class="course-learn-container">
+	<div class="coure-learn-header">
+		<div class="coure-learn-header--title">
+			@Model.Title
+		</div>
+		<div class="coure-learn-header--settings">
+			<label class="coure-learn--settings-btn" for="nav-input">
+				<i class="bi bi-layout-sidebar-inset-reverse"></i>
+			</label>
+			<div class="coure-learn--settings-logout">
+				<a asp-controller="Courses" asp-action="Details" asp-route-slug="@Model.Slug">
+					Exit Course X
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="course-learn-body row">
+		<input type="checkbox" name="" class="nav__input" id="nav-input" style="display: none;" />
+		<div class="col-lg-10 col-md-8 col-sm-12 course-body--study">
+		</div>
+		<div class="col-lg-2 col-md-4 col-sm-12 course-body--menu">
+			<div class="course-menu--progress">
+				<div class="single-course-area">
+					<div class="review-content">
+						<div class="rating-bar-content">
+							<div class="single-bar">
+								<p class="start">@(Model.LearningProgress == 100 ? "Completed" : "In progress")</p>
+								<div class="rating-bar">
+									<div class="skills html" style="padding-top: 0px; width: @Model.LearningProgress%;"></div>
+								</div>
+								<p class="percent">@Model.LearningProgress%</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="">
+				<div class="curriculum-content" style="margin: 0 14px;">
+					@* <h3 style="margin-bottom: 0px">Education introduction</h3> *@
+					@foreach (var sectionData in Model.Sections!)
+					{
+						<div class="curriculum-list" style="margin-top: 10px">
+							<h4 class="section-toggle mb-0 section-toggle-learn" title="@sectionData.Name"><i class="bx bx-chevron-down"></i> @sectionData.Name</h4>
+
+							<ul class="lesson-list open">
+								@foreach (var lesson in sectionData.Lessons)
+								{
+									<li class="course-learn--component" onclick="HandleCourseLearnLesson({ lessonId: '@lesson.Id'})">
+										<div class="course-component--icon" style="color: @(lesson.IsCompleted ? "#6FC17A" : "unset");">
+											@if (lesson.IsCompleted)
+											{
+												<i class="bi bi-check-circle-fill"></i>
+											}
+											else
+											{
+												<i class="bi bi-circle"></i>
+											}
+										</div>
+										<div class="course-component--title" title="@lesson.Title">
+											@lesson.Title
+										</div>
+										<div class="course-component--time">
+											@lesson.DurationInMinutes @(lesson.DurationInMinutes == 01 ? "min" : "mins")
+										</div>
+										<div style="flex: 0; margin-top: 6px">
+											<i class="bi bi-book"></i>
+										</div>
+									</li>
+								}
+								@if (sectionData.Quiz is not null)
+								{
+									var quiz = sectionData.Quiz;
+									<li class="course-learn--component" onclick="HandleCourseLearnQuiz({ quizId: '@quiz.Id'})">
+										<div class="course-component--icon" style="color: @(quiz.IsPassed ? "#6FC17A" : "unset");">
+											@if (quiz.IsPassed)
+											{
+												<i class="bi bi-check-circle-fill"></i>
+											}
+											else
+											{
+												<i class="bi bi-circle"></i>
+											}
+										</div>
+										<div class="course-component--title" title="@quiz.Title">
+											@quiz.Title
+										</div>
+										<div class="course-component--time">
+											@quiz.TimeLimit @(quiz.TimeLimit == 01 ? "min" : "mins")
+										</div>
+										<div style="flex: 0; margin-top: 6px">
+											<i class="bi bi-clipboard-check"></i>
+										</div>
+									</li>
+								}
+							</ul>
+						</div>
+					}
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+
+	<script>
+		let timerInterval = null;
+
+		$(document).ready(function () {
+				// Handle open/close section
+				document.querySelectorAll('.section-toggle').forEach(element => {
+					element.addEventListener('click', function () {
+					const list = this.nextElementSibling;
+					list.classList.toggle('open');
+					element.children[0].classList.toggle("rotate");
+				})
+
+				// Handle click lesson or quiz
+				const elements = document.querySelectorAll('.course-learn--component');
+				elements.forEach(element => {
+					element.addEventListener('click', function () {
+						// Find the currently active element and remove "active"
+						const activeElement = document.querySelector('.course-learn--component.active');
+						if (activeElement) activeElement.classList.remove("active");
+						// Add "active" to the clicked element
+						this.classList.add("active");
+					});
+				});
+
+
+				// Trigger click on the first element
+				if (elements.length > 0) {
+					elements[0].click();
+				}
+
+			});
+		})
+	</script>
+
+	<script>
+		// Load Lesson
+		function HandleCourseLearnLesson({ lessonId }) {
+			removeLoader();
+			$(".course-body--study").load(`/Courses/HandleCourseLearnLesson?lessonId=${lessonId}`, () => {
+				addLoader();
+			});
+		}
+		// Load Quiz
+		function HandleCourseLearnQuiz({ quizId }) {
+			removeLoader();
+			$(".course-body--study").load(`/Courses/HandleCourseLearnQuiz?quizId=${quizId}`, () => {
+				addLoader();
+			});
+		}
+
+		// Remove loader
+		function removeLoader() {
+			const body = document.querySelector("body");
+			const loaderWrapper = document.querySelector(".loader-wrapper");
+
+			// Remove background color
+			loaderWrapper.style.backgroundColor = "transparent";
+
+			// Remove "loaded" class to show the loader again
+			body.classList.remove("loaded");
+
+			// clear timeInterval if have
+			if (timerInterval) {
+				clearInterval(timerInterval);
+				timerInterval = null;
+			}
+		}
+
+		// Add loader
+		function addLoader() {
+			document.querySelector("body").classList.add("loaded");
+		}
+
+		// Click complete lesson
+		function CompleteLesson(lessonId) {
+			removeLoader();
+			$.ajax({
+					type: "POST",
+					// url: "@Url.//Action("StoreShipping", "Shipping", new { area = "Admin" })",
+					url: "@Url.Action("CompleteLesson", "Courses")",
+					data: { lessonId: lessonId, __RequestVerificationToken: $('#RequestVerificationToken').val() },
+					success: function (result) {
+						// window.location.href = window.location.href;
+						if (result.success) {
+							addLoader();
+							// Update Progress
+							if(result.learningProgress == 100) {
+								const progressContent = document.querySelector('.rating-bar-content .start');
+								progressContent.innerHTML = `Completed`;
+							}
+							const progressBar = document.querySelector('.rating-bar-content .skills');
+							const progressNumber = document.querySelector('.rating-bar-content .percent');
+							progressBar.style.width = `${result.learningProgress}%`;
+							progressBar.style.transition = `width .8s linear`;
+							progressNumber.innerHTML = `${result.learningProgress}%`;
+
+							// Update Status
+							const currentLesson = document.querySelector('.course-learn--component.active > .course-component--icon');
+							const currentLessonIcon = document.querySelector('.course-learn--component.active > .course-component--icon > i');
+							currentLesson.style.removeProperty("color");
+							currentLessonIcon.classList.remove("bi-circle");
+							currentLessonIcon.classList.add("bi-check-circle-fill");
+
+							// Hidden submit button
+							const submitBtn = document.querySelector('.course-lesson-button-complete');
+							submitBtn.style.display = "none";
+
+							// Show toast
+							toastr.success(result.message);
+						}
+					},
+					error: function (result) {
+						// window.location.href = window.location.href;
+						addLoader();
+						if(result.responseJSON.message == "Lesson already marked as completed for this user.") return;
+						toastr.error(result.responseJSON.message);
+					}
+				})
+		}
+
+		function HandleCourseLearnQuizTakingFinalResult(userQuizId){
+			removeLoader();
+			$(".course-body--study").load(`/Courses/HandleCourseLearnQuizTakingFinalResult?userQuizId=${userQuizId}`, () => {
+				addLoader();
+			});
+		}
+
+		function HandleCourseLearnQuizAnswerResult(userQuizId){
+			removeLoader();
+			$(".course-body--study").load(`/Courses/HandleCourseLearnQuizAnswerResult?userQuizId=${userQuizId}`, () => {
+				addLoader();
+			});
+		}
+	</script>
+
+}

@@ -1,0 +1,82 @@
+﻿@model PagedResult<CourseVm>
+
+@{
+	var courses = Model.Items;
+	var pagingMetadata = Model.Metadata;
+	var startIndex = (pagingMetadata.CurrentPage - 1) * pagingMetadata.PageSize + 1;
+	var endIndex = startIndex + courses.Count - 1;
+	var query = Context.Request.Query;
+	var searchTerm = query["SearchTerm"].ToString();
+	var categorySlug = query["CategorySlug"].ToString();
+	var tagSlug = query["TagSlug"].ToString();
+	var orderBy = query["OrderBy"].ToString();
+	var isDescending = query["IsDescending"].ToString();
+
+	var routeData = new Dictionary<string, string>
+			{
+				["SearchTerm"] = searchTerm ?? "",
+				["CategorySlug"] = categorySlug ?? "",
+				["TagSlug"] = tagSlug ?? "",
+				["OrderBy"] = orderBy ?? "",
+				["IsDescending"] = isDescending ?? "",
+				["PageSize"] = pagingMetadata.PageSize.ToString(),
+			};
+}
+
+@if (courses == null || !courses.Any())
+{
+	<div class="text-center mt-5">
+		<h5>
+			No courses found 😞
+		</h5> 
+		<p>Try adjusting your filters or search terms.</p>
+	</div>
+}
+else
+{
+	<!-- Showing count -->
+	<div class="row mb-3">
+		<div class="col-lg-6">
+			<p>Showing @startIndex–@endIndex of @pagingMetadata.TotalCount results</p>
+		</div>
+	</div>
+
+	<!-- Course list -->
+	<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+		@foreach (var course in courses)
+		{
+			<div class="col">
+				<partial name="Partials/Cards/_CourseItemCardPartial" model="course" />
+			</div>
+		}
+	</div>
+
+	<!-- Pagination -->
+	<div class="pagination-area mt-4">
+		@if (pagingMetadata.HasPrevious)
+		{
+			<a href="#" onclick="changePage(@(pagingMetadata.CurrentPage - 1)); return false;" class="prev page-numbers">
+				<i class="bx bx-chevron-left"></i>
+			</a>
+		}
+
+		@for (int i = 1; i <= pagingMetadata.TotalPages; i++)
+		{
+			if (i == pagingMetadata.CurrentPage)
+			{
+				<span class="page-numbers current">@i</span>
+			}
+			else
+			{
+				<a href="#" onclick="changePage(@i); return false;" class="page-numbers">@i</a>
+			}
+		}
+
+		@if (pagingMetadata.HasNext)
+		{
+			<a href="#" onclick="changePage(@(pagingMetadata.CurrentPage + 1)); return false;" class="next page-numbers">
+				<i class="bx bx-chevron-right"></i>
+			</a>
+		}
+	</div>
+}

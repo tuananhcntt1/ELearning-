@@ -1,0 +1,42 @@
+[
+    {
+        "email": "admin@elearning.com",
+        "userName": "admin@elearning.com",
+        "normalizedEmail": "ADMIN@ELEARNING.COM",
+        "normalizedUserName": "ADMIN@ELEARNING.COM",
+        "roles": [ "Admin" ],
+        "emailConfirmed": true
+    },
+    {
+        "email": "john.instructor@elearning.com",
+        "userName": "john.instructor@elearning.com",
+        "normalizedEmail": "JOHN.INSTRUCTOR@ELEARNING.COM",
+        "normalizedUserName": "JOHN.INSTRUCTOR@ELEARNING.COM",
+        "roles": [ "Instructor" ],
+        "emailConfirmed": true
+    },
+    {
+        "email": "jane.instructor@elearning.com",
+        "userName": "jane.instructor@elearning.com",
+        "normalizedEmail": "JANE.INSTRUCTOR@ELEARNING.COM",
+        "normalizedUserName": "JANE.INSTRUCTOR@ELEARNING.COM",
+        "roles": [ "Instructor" ],
+        "emailConfirmed": true
+    },
+    {
+        "email": "emily.johnson@student.com",
+        "userName": "emily.johnson@student.com",
+        "normalizedEmail": "EMILY.JOHNSON@STUDENT.COM",
+        "normalizedUserName": "EMILY.JOHNSON@STUDENT.COM",
+        "roles": [ "User" ],
+        "emailConfirmed": true
+    },
+    {
+        "email": "david.rodriguez@student.com",
+        "userName": "david.rodriguez@student.com",
+        "normalizedEmail": "DAVID.RODRIGUEZ@STUDENT.COM",
+        "normalizedUserName": "DAVID.RODRIGUEZ@STUDENT.COM",
+        "roles": [ "User" ],
+        "emailConfirmed": true
+    }
+]

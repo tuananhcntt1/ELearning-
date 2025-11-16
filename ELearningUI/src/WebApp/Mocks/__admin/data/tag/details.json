@@ -1,0 +1,16 @@
+{
+    "data": {
+        "id": "75f56789-5960-4e71-233b-08ddafaab412",
+        "name": "Mansion2",
+        "slug": "mansion2-77280268",
+        "createdDate": "2025-06-20T10:29:45.7189748",
+        "createdBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba",
+        "lastModified": "2025-06-23T01:17:02.252585",
+        "lastModifiedBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba"
+    },
+    "isSuccess": true,
+    "message": "Retrieve tag successfully",
+    "statusCode": 200,
+    "timestamp": "2025-06-24T02:07:01.564165Z",
+    "errors": null
+}

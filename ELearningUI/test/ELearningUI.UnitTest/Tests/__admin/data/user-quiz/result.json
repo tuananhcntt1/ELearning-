@@ -1,0 +1,41 @@
+{
+  "data": {
+    "userQuizId": "a7b23456-c789-4def-0123-456789abcdef",
+    "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+    "userId": "11665566-c6ee-44e1-1ac5-08dda8b3570b",
+    "score": 75,
+    "totalQuestions": 8,
+    "correctAnswers": 6,
+    "isPassed": true,
+    "timeSpentInSeconds": 180,
+    "startedAt": "2025-06-11T07:53:13.97",
+    "completedAt": "2025-06-11T08:03:13.97",
+    "quizQuestionResults": [
+      {
+        "questionId": "dc15bf5f-0d56-42d7-8526-057fd0a5b643",
+        "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+        "question": "What is the purpose of the __init__ method?",
+        "points": 10,
+        "isCorrect": true,
+        "earnedPoints": 10,
+        "quizAnswers": [
+          {
+            "id": "e1a9a0f1-1f3e-4e56-b4e0-a51f73c0efaa",
+            "answerText": "It initializes a class instance",
+            "isCorrect": true,
+            "isSelected": true
+          },
+          {
+            "id": "f2b8b1e2-2f4f-5f67-c5f1-b62f84d1fbb",
+            "answerText": "It defines a module",
+            "isCorrect": false,
+            "isSelected": false
+          }
+        ]
+      }
+    ]
+  },
+  "isSuccess": true,
+  "message": "User quiz result retrieved successfully",
+  "statusCode": 200
+}

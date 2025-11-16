@@ -1,0 +1,69 @@
+﻿@model CourseVm
+
+<div class="single-course d-flex flex-column" style="min-height: 514px; background-color: white;">
+	<div style="height: 256px;">
+		<a asp-controller="Courses" asp-action="Details" asp-route-slug="@Model.Slug" title="@Model.Title" style="height: 100%; width: 100%">
+			<img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? Url.Content("~/img/education-img-2.jpg") : Model.ImageUrl)"
+				 alt="@Model.Title"
+				 style="width: 100%; height: 100%; object-fit: cover;" />
+		</a>
+
+	</div>
+
+	<div class="course-content d-flex flex-column flex-grow-1" style="padding: 1rem;">
+		<ul class="d-flex justify-content-between">
+			<li>
+				<a asp-controller="Courses" asp-action="Index" asp-route-CategorySlug="@Model.CategorySlug" class="tag" title="View all in @Model.CategoryName">
+					@Model.CategoryName
+				</a>
+			</li>
+			<li>@Model.CreatedDate.ToString("MMMM d, yyyy")</li>
+		</ul>
+
+		<a asp-controller="Courses" asp-action="Details" asp-route-slug="@Model.Slug" title="@Model.Title">
+			<h3 class="course-title text-ellipsis">@Model.Title</h3>
+		</a>
+
+
+		@if (Model.Tags != null && Model.Tags.Any())
+		{
+			<div class="tags mb-2">
+				@foreach (var tag in Model.Tags)
+				{
+					<a asp-controller="Courses" asp-action="Index" asp-route-TagSlug="@tag.Slug" class="badge text-ellipsis" style="background-color: var(--main-color); text-decoration: none;">
+						@tag.Name
+					</a>
+				}
+			</div>
+		}
+
+		<p class="text-ellipsis flex-grow-1">
+			@(string.IsNullOrEmpty(Model.ShortDescription) ? Model.Description : Model.ShortDescription)
+		</p>
+
+
+		<div>
+			<ul class="lessons d-flex justify-content-between mb-2">
+				<li>
+					<i class="bi bi-journal-text me-1"></i>
+					@Model.TotalLesson Lesson@(Model.TotalLesson == 1 ? "" : "s")
+				</li>
+				<li>
+					<i class="bi bi-clock me-1"></i>
+					@Model.DurationInHours hour@(Model.DurationInHours == 1 ? "" : "s")
+				</li>
+			</ul>
+
+			<ul class="d-flex justify-content-between">
+				<li class="text-ellipsis">
+					<i class="bi bi-person-circle me-1"></i>
+					@Model.InstructorName
+				</li>
+				<li>
+					<i class="bi bi-bar-chart-fill me-1"></i>
+					@Model.Level
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>

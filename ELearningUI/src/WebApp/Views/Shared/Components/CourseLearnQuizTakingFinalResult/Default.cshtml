@@ -1,0 +1,82 @@
+﻿@model UserQuizResultVm
+
+@{
+    var totalPoints = Model.QuizQuestionResults.Sum(q => q.Points);
+    var percentageToPass = totalPoints == 0 ? 0 : (int)((double)Model.Score / (double)totalPoints * 100);
+}
+
+<div class="quiz-card">
+    <div class="quiz-header">Quiz Result</div>
+    <div class="quiz-description">
+        Completed at: @Model.CompletedAt.AddHours(7).ToString("HH:mm dd/MM/yyyy")
+    </div>
+
+    <div class="quiz-details">
+        <div><span>Time Spent:</span> @(TimeSpan.FromSeconds(Model.TimeSpentInSeconds).ToString(@"hh\:mm\:ss"))</div>
+        <div><span>Total Correct:</span> @Model.CorrectAnswers/@Model.TotalQuestions</div>
+        <div><span>Score:</span> @Model.Score/@totalPoints (@percentageToPass%)</div>
+        <div><span>Status:</span> @(Model.IsPassed ? "Passed" : "Failed")</div>
+    </div>
+
+    <input type="hidden" name="id" value="@Model.UserQuizId" />
+    <input type="hidden" name="quizId" value="@Model.QuizId" />
+    @if (Model.IsPassed){
+        <button onclick="HandleCourseLearnQuizAnswerResult('@Model.UserQuizId')" type="button" class="btn btn-start-quiz w-100 mt-3">
+            Review Answer
+        </button>
+    } else {
+        <button onclick="HandleCourseLearnQuiz({ quizId: '@Model.QuizId'})" type="button" class="btn btn-start-quiz w-100 mt-3">
+            Retry Quiz
+        </button>
+    }
+</div>
+
+<style>
+    .quiz-card {
+        max-width: 600px;
+        margin: 3rem auto;
+        border-radius: 1rem;
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.05);
+        padding: 2rem;
+        background-color: #fff;
+    }
+
+    .quiz-header {
+        color: #6D28D2;
+        font-weight: 700;
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .quiz-description {
+        color: #666;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .quiz-details {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+        .quiz-details span {
+            font-weight: 600;
+            color: #333;
+        }
+
+    .btn-start-quiz {
+        background-color: #6D28D2;
+        color: white;
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        border-radius: 0.5rem;
+        border: none;
+        transition: 0.2s ease-in-out;
+    }
+
+        .btn-start-quiz:hover {
+            background-color: #5b21b6;
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(109, 40, 210, 0.2);
+        }
+</style>

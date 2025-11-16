@@ -1,0 +1,10 @@
+{
+    "isSuccess": false,
+    "message": "Validation failed",
+    "statusCode": 400,
+    "errors": {
+        "Title": [ "The Title field is required." ],
+        "PassingScore": [ "PassingScore must be greater than 0." ]
+    },
+    "timestamp": "2025-06-18T09:28:25.9868602Z"
+}

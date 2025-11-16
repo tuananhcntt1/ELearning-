@@ -1,0 +1,195 @@
+{
+  "data": {
+    "totalUsers": 200,
+    "totalCourses": 100,
+    "totalEnrollements": 812,
+    "totalQuizzes": 134,
+    "totalLessons": 472,
+    "newEnrollementsLast24h": 27,
+    "top5NewestCoursesList": [
+      {
+        "id": "209f94d0-fdec-44f7-868b-0075854aab5f",
+        "title": "Angular Enterprise Development",
+        "categoryId": "37ecf9ff-4879-45a1-afe8-8118f2db4a92",
+        "categoryName": "Web Development",
+        "durationInHours": 65,
+        "level": 2
+      },
+      {
+        "id": "cd754bad-ec9d-444d-8206-446afc5c58bd",
+        "title": "iOS App Development with Swift",
+        "categoryId": "7f2613c2-b33f-40a4-8018-53c8d60e7450",
+        "categoryName": "Mobile Development",
+        "durationInHours": 50,
+        "level": 1
+      },
+      {
+        "id": "82a87383-1d43-4d22-a410-6e88b369f82a",
+        "title": "Big Data Analytics with Apache Spark",
+        "categoryId": "83d093fc-66ec-4b34-9db2-0f29cbae37a5",
+        "categoryName": "Data Science",
+        "durationInHours": 50,
+        "level": 2
+      },
+      {
+        "id": "f30ac0c2-1513-4803-b99a-7d56dd810a8e",
+        "title": "Complete React Developer Course",
+        "categoryId": "37ecf9ff-4879-45a1-afe8-8118f2db4a92",
+        "categoryName": "Web Development",
+        "durationInHours": 45,
+        "level": 1
+      },
+      {
+        "id": "566e6aab-875e-4545-a080-a374939fe8e3",
+        "title": "Machine Learning with Python",
+        "categoryId": "83d093fc-66ec-4b34-9db2-0f29cbae37a5",
+        "categoryName": "Data Science",
+        "durationInHours": 55,
+        "level": 2
+      }
+    ],
+    "top5NewestCoursesChart": [
+      {
+        "courseTitle": "Angular Enterprise Development",
+        "totalEnrolled": 173,
+        "courseCompleted": 81,
+        "courseInProgress": 67
+      },
+      {
+        "courseTitle": "iOS App Development with Swift",
+        "totalEnrolled": 142,
+        "courseCompleted": 93,
+        "courseInProgress": 31
+      },
+      {
+        "courseTitle": "Big Data Analytics with Apache Spark",
+        "totalEnrolled": 220,
+        "courseCompleted": 190,
+        "courseInProgress": 12
+      },
+      {
+        "courseTitle": "Complete React Developer Course",
+        "totalEnrolled": 107,
+        "courseCompleted": 54,
+        "courseInProgress": 42
+      },
+      {
+        "courseTitle": "Machine Learning with Python",
+        "totalEnrolled": 170,
+        "courseCompleted": 129,
+        "courseInProgress": 29
+      }
+    ],
+    "monthlyUserCounts": [
+      {
+        "year": 2024,
+        "month": 1,
+        "userCount": 3
+      },
+      {
+        "year": 2024,
+        "month": 2,
+        "userCount": 8
+      },
+      {
+        "year": 2024,
+        "month": 3,
+        "userCount": 15
+      },
+      {
+        "year": 2024,
+        "month": 4,
+        "userCount": 18
+      },
+      {
+        "year": 2024,
+        "month": 5,
+        "userCount": 22
+      },
+      {
+        "year": 2024,
+        "month": 6,
+        "userCount": 35
+      },
+      {
+        "year": 2024,
+        "month": 7,
+        "userCount": 42
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "userCount": 55
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "userCount": 60
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "userCount": 75
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "userCount": 80
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "userCount": 90
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "userCount": 100
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "userCount": 120
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "userCount": 150
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "userCount": 170
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "userCount": 185
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "userCount": 200
+      }
+    ],
+    "courseLevelPie": [
+      {
+        "level": 0,
+        "courseCount": 30
+      },
+      {
+        "level": 1,
+        "courseCount": 35
+      },
+      {
+        "level": 2,
+        "courseCount": 35
+      }
+    ]
+  },
+  "isSuccess": true,
+  "message": "Get dashboard successfully",
+  "statusCode": 200,
+  "timestamp": "2025-07-01T13:00:00.0000000Z",
+  "errors": null
+}

@@ -1,0 +1,184 @@
+{
+  "isSuccess": true,
+  "message": "",
+  "statusCode": 200,
+  "errors": null,
+  "timestamp": "2025-06-06T10:00:00",
+    "data": {
+        "metaData": {
+            "TotalCount": 18,
+            "TotalPages": 2,
+            "CurrentPage": 1,
+            "PageSize": 9,
+            "HasNext": true,
+            "HasPrevious": false
+        },
+        "items": [
+            {
+                "Id": "e5b305d8-d423-44e2-a9da-b83a5a1a5c4c",
+                "Title": "Mastering ASP.NET Core",
+                "Description": "A comprehensive course on ASP.NET Core.",
+                "ShortDescription": "Learn to build web apps using ASP.NET Core.",
+                "Slug": "mastering-aspnet-core",
+                "ImageUrl": "https://example.com/images/aspnetcore.jpg",
+                "InstructorId": "a1111111-b222-c333-d444-e55555555555",
+                "InstructorName": "Nguyen Van A",
+                "CategoryId": "78666869-50e3-475c-afc7-f9e11d41294f",
+                "CategoryName": "Web Development",
+                "TotalLesson": 20,
+                "DurationInHours": 12,
+                "Level": 0,
+                "Tags": [
+                    {
+                        "Id": "c220bf62-4782-42ad-91d7-829b4f6cb77e",
+                        "Name": "ASP.NET",
+                        "Slug": "asp-net"
+                    },
+                    {
+                        "Id": "dc00de51-7ab0-4a30-ba49-7af14e2325bc",
+                        "Name": "Backend",
+                        "Slug": "backend"
+                    }
+                ],
+                "CreatedDate": "2025-06-02T00:00:00.000Z",
+                "CreatedBy": "f1111111-a222-4bbb-cccc-555555555555",
+                "LastModified": null,
+                "LastModifiedBy": null,
+                "IsEnrolled": true,
+                "LearningProgress": 50
+            },
+            {
+                "Id": "d40272ef-74bf-4893-8a4b-785a49040add",
+                "Title": "Introduction to React",
+                "Description": "Learn the basics of React and build interactive UIs.",
+                "ShortDescription": "Beginner-friendly React course.",
+                "Slug": "intro-to-react",
+                "ImageUrl": "https://example.com/images/react.jpg",
+                "InstructorId": "dcb9f71c-983d-4def-8cd5-4b1704853980",
+                "InstructorName": "Tran Thi B",
+                "CategoryId": "f2345678-1234-4bbb-cccc-666666666666",
+                "CategoryName": "Frontend",
+                "TotalLesson": 18,
+                "DurationInHours": 10,
+                "Level": 0,
+                "Tags": [
+                    {
+                        "Id": "a3456789-aaaa-bbbb-cccc-dddddddddddd",
+                        "Name": "React",
+                        "Slug": "react"
+                    },
+                    {
+                        "Id": "b4567890-aaaa-bbbb-cccc-eeeeeeeeeeee",
+                        "Name": "Frontend",
+                        "Slug": "frontend"
+                    }
+                ],
+                "CreatedDate": "2025-06-02T00:00:00.000Z",
+                "CreatedBy": "d3333333-e444-5555-aaaa-777777777777",
+                "LastModified": null,
+                "LastModifiedBy": null,
+                "IsEnrolled": false,
+                "LearningProgress": 0
+            },
+            {
+                "Id": "c1234567-89ab-4def-bcde-abcdefabcdef",
+                "Title": "SQL for Data Analysis",
+                "Description": "Query and analyze data using SQL.",
+                "ShortDescription": "Essential SQL techniques for data analysis.",
+                "Slug": "sql-data-analysis",
+                "ImageUrl": "https://example.com/images/sql.jpg",
+                "InstructorId": "abc12345-6789-4abc-def0-111122223333",
+                "InstructorName": "Pham Van C",
+                "CategoryId": "bbb22222-cccc-4ddd-eeee-444455556666",
+                "CategoryName": "Data",
+                "TotalLesson": 15,
+                "DurationInHours": 8,
+                "Level": 0,
+                "Tags": [
+                    {
+                        "Id": "ddd11111-eeee-4fff-aaaa-777788889999",
+                        "Name": "SQL",
+                        "Slug": "sql"
+                    },
+                    {
+                        "Id": "eee22222-ffff-4aaa-bbbb-888899990000",
+                        "Name": "Data Analysis",
+                        "Slug": "data-analysis"
+                    }
+                ],
+                "CreatedDate": "2025-06-02T00:00:00.000Z",
+                "CreatedBy": "f4444444-5555-6666-7777-888888888888",
+                "LastModified": null,
+                "LastModifiedBy": null,
+                "IsEnrolled": false,
+                "LearningProgress": 0
+            },
+            {
+                "Id": "cdef1234-5678-4abc-def0-123456789abc",
+                "Title": "Docker & Kubernetes Fundamentals",
+                "Description": "Containerize your apps and deploy with Kubernetes.",
+                "ShortDescription": "Modern DevOps tools made simple.",
+                "Slug": "docker-kubernetes",
+                "ImageUrl": "https://example.com/images/docker.jpg",
+                "InstructorId": "12345678-aaaa-bbbb-cccc-ddddeeeeffff",
+                "InstructorName": "Le Thi D",
+                "CategoryId": "11112222-3333-4444-aaaa-bbbbbbbbbbbb",
+                "CategoryName": "DevOps",
+                "TotalLesson": 25,
+                "DurationInHours": 15,
+                "Level": 0,
+                "Tags": [
+                    {
+                        "Id": "99999999-aaaa-bbbb-cccc-1234567890ab",
+                        "Name": "Docker",
+                        "Slug": "docker"
+                    },
+                    {
+                        "Id": "88888888-bbbb-cccc-dddd-abcdefabcdef",
+                        "Name": "Kubernetes",
+                        "Slug": "kubernetes"
+                    }
+                ],
+                "CreatedDate": "2025-06-02T00:00:00.000Z",
+                "CreatedBy": "eeeeeeee-ffff-4aaa-8888-9999aaaaaaaa",
+                "LastModified": null,
+                "LastModifiedBy": null,
+                "IsEnrolled": true,
+                "LearningProgress": 80
+            },
+            {
+                "Id": "98765432-10ab-4cde-bcde-fedcba987654",
+                "Title": "Python for Automation",
+                "Description": "Automate boring tasks using Python.",
+                "ShortDescription": "Boost your productivity using Python scripts.",
+                "Slug": "python-automation",
+                "ImageUrl": "https://example.com/images/python.jpg",
+                "InstructorId": "12344321-5678-4321-8765-abcdefabcdef",
+                "InstructorName": "Vo Van E",
+                "CategoryId": "abcabcab-1234-5678-abcd-efefefefefef",
+                "CategoryName": "Programming",
+                "TotalLesson": 16,
+                "DurationInHours": 9,
+                "Level": 0,
+                "Tags": [
+                    {
+                        "Id": "fedcba98-7654-3210-fedc-ba9876543210",
+                        "Name": "Python",
+                        "Slug": "python"
+                    },
+                    {
+                        "Id": "12345678-9abc-def0-1234-56789abcdef0",
+                        "Name": "Automation",
+                        "Slug": "automation"
+                    }
+                ],
+                "CreatedDate": "2025-06-02T00:00:00.000Z",
+                "CreatedBy": "56781234-5678-9abc-def0-111111111111",
+                "LastModified": null,
+                "LastModifiedBy": null,
+                "IsEnrolled": false,
+                "LearningProgress": 0
+            }
+        ]
+    }
+  }

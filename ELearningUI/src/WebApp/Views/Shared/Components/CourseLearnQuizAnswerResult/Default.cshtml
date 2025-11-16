@@ -1,0 +1,134 @@
+﻿@model UserQuizResultVm
+
+@{
+    var totalPoints = Model.QuizQuestionResults.Sum(q => q.Points);
+    var percentage = totalPoints == 0 ? 0 : (int)((double)Model.Score / (double)totalPoints * 100);
+}
+
+<div class="quiz-container-wrapper">
+    <div class="quiz-container">
+        <div class="quiz-header d-flex justify-content-between align-items-center mb-4">
+            <input type="hidden" name="id" value="@Model.UserQuizId" />
+            <button class="btn btn-back" onclick="HandleCourseLearnQuizTakingFinalResult('@Model.UserQuizId')">
+                <i class="bi bi-arrow-left"></i> Back
+            </button>
+
+            <div class="quiz-score-summary text-end">
+                <div><strong>Score:</strong> @Model.Score/@totalPoints (@percentage%)</div>
+                <div><strong>Correct:</strong> @Model.CorrectAnswers / @Model.TotalQuestions</div>
+                <div><strong>Status:</strong> @(Model.IsPassed ? "Passed" : "Failed")</div>
+            </div>
+        </div>
+
+        @for (int qIndex = 0; qIndex < Model.QuizQuestionResults.Count; qIndex++)
+        {
+            var question = Model.QuizQuestionResults[qIndex];
+
+            <div class="quiz-question-block">
+                <div class="d-flex justify-content-between">
+                    <div class="quiz-question-title">
+                        @($"{qIndex + 1}. {question.Question}")
+                    </div>
+                    <div>
+                        <small>Pts: @question.Points</small>
+                    </div>
+
+                </div>
+
+                @foreach (var answer in question.QuizAnswers)
+                {
+                    var isSelected = answer.IsSelected;
+                    var isCorrect = answer.IsCorrect;
+
+                    string cssClass = "";
+                    string icon = "";
+
+                    if (isCorrect)
+                    {
+                        cssClass += "background-color: #6FC17A; color: white";
+                        icon += "bi bi-check-circle-fill";
+                    }
+
+                    if (isSelected && !isCorrect)
+                    {
+                        cssClass = "background-color: #FF3131; color: white";
+                        icon = "bi bi-x-circle-fill";
+                    }
+
+                    <div class="form-check mb-2">
+                        <div class="quiz-option p-2 rounded d-flex justify-content-between align-items-center text-center" style="@cssClass">
+                            @answer.AnswerText
+                            <i class="@icon"></i>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .quiz-container-wrapper {
+        max-height: 100vh;
+        overflow-y: auto;
+        padding: 2rem;
+    }
+
+    .quiz-container {
+        max-width: 900px;
+        margin: 3rem auto;
+        background: #fff;
+        border-radius: 1rem;
+        padding: 2rem 2.5rem;
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.05);
+    }
+
+    .quiz-header {
+        border-bottom: 1px solid #eee;
+        padding-bottom: 1rem;
+    }
+
+    .quiz-score-summary {
+        font-size: 0.95rem;
+    }
+
+    .quiz-question-block {
+        margin-bottom: 2.5rem;
+    }
+
+    .quiz-question-title {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .quiz-option {
+        background: #f8f9fa;
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        transition: background 0.15s;
+        cursor: pointer;
+    }
+
+    .btn-back {
+        background: none;
+        border: none;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        color: var(--black-color);
+        opacity: 0.5;
+        font-weight: 500;
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
+    }
+
+        .btn-back i {
+            margin-right: 0.5rem;
+        }
+
+        .btn-back:hover {
+            opacity: 0.3;
+            text-decoration: underline;
+        }
+</style>

@@ -1,0 +1,10 @@
+{
+    "isSuccess": true,
+    "message": "Fetched section successfully.",
+    "data": {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "name": "Intro to Testing"
+    },
+    "statusCode": 204,
+    "timestamp": "2025-06-19T03:57:00.284Z"
+}

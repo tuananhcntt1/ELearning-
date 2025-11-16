@@ -1,0 +1,71 @@
+{
+  "data": {
+    "items": [
+      {
+        "createdByName": "Test Administrator",
+        "lastModifiedByName": "Test Administrator",
+        "isDeleted": false,
+        "deletedAt": null,
+        "id": "83d093fc-66ec-4b34-9db2-0f29cbae37a5",
+        "name": "Data Science",
+        "slug": "data-science-383726",
+        "createdDate": "2024-01-15T10:30:00",
+        "createdBy": "8ab61f63-2938-4055-bad1-3fd925d9f866",
+        "lastModified": "2024-01-15T10:30:00",
+        "lastModifiedBy": "8ab61f63-2938-4055-bad1-3fd925d9f866"
+      },
+      {
+        "createdByName": "Test Administrator",
+        "lastModifiedByName": "Test Administrator",
+        "isDeleted": false,
+        "deletedAt": null,
+        "id": "7f2613c2-b33f-40a4-8018-53c8d60e7450",
+        "name": "Mobile Development",
+        "slug": "mobile-development-484848",
+        "createdDate": "2024-01-15T10:30:00",
+        "createdBy": "8ab61f63-2938-4055-bad1-3fd925d9f866",
+        "lastModified": "2024-01-15T10:30:00",
+        "lastModifiedBy": "8ab61f63-2938-4055-bad1-3fd925d9f866"
+      },
+      {
+        "createdByName": "Test Administrator",
+        "lastModifiedByName": "Test Administrator",
+        "isDeleted": false,
+        "deletedAt": null,
+        "id": "37ecf9ff-4879-45a1-afe8-8118f2db4a92",
+        "name": "Web Development",
+        "slug": "web-development-283783",
+        "createdDate": "2024-01-15T10:30:00",
+        "createdBy": "8ab61f63-2938-4055-bad1-3fd925d9f866",
+        "lastModified": "2024-01-15T10:30:00",
+        "lastModifiedBy": "8ab61f63-2938-4055-bad1-3fd925d9f866"
+      },
+      {
+        "createdByName": "Test Administrator",
+        "lastModifiedByName": "Test Administrator",
+        "isDeleted": false,
+        "deletedAt": null,
+        "id": "45342056-ff9b-4b91-92da-af474da68598",
+        "name": "Digital Marketing",
+        "slug": "digital-marketing-282828",
+        "createdDate": "2024-01-15T10:30:00",
+        "createdBy": "8ab61f63-2938-4055-bad1-3fd925d9f866",
+        "lastModified": "2024-01-15T10:30:00",
+        "lastModifiedBy": "8ab61f63-2938-4055-bad1-3fd925d9f866"
+      }
+    ],
+    "metaData": {
+      "totalCount": 4,
+      "pageSize": 10,
+      "currentPage": 1,
+      "totalPages": 1,
+      "hasNext": false,
+      "hasPrevious": false
+    }
+  },
+  "isSuccess": true,
+  "message": "Categories retrieved successfully",
+  "statusCode": 200,
+  "timestamp": "2025-06-27T09:30:03.5016167Z",
+  "errors": null
+}

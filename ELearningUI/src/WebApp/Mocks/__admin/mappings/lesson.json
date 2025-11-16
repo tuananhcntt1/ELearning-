@@ -1,0 +1,135 @@
+﻿[
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Lesson/id/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/lesson/byId.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Lesson/.*/complete",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{}"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/lesson/completeLesson.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "ExactMatcher",
+                        "Pattern": "/Lesson",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{}"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 201,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/lesson/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "put" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Lesson/update/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Body": {
+                "Matcher": {
+                    "Name": "JsonPartialMatcher",
+                    "Pattern": "{}"
+                }
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/lesson/edit.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "delete" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Lesson/delete/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/lesson/delete.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

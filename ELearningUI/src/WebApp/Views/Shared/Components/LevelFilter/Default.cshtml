@@ -1,0 +1,15 @@
+﻿@{
+    var name = ViewData["Name"] as string ?? "Level";
+	var selectedLevel = Context.Request.Query["Level"].ToString();
+}
+			
+<div class="showing-top-bar-ordering">
+    <select id="@name" name="@name" class="form-select" onchange="handleFilterChange(this)">
+        <option value="">Select Level</option>
+        @foreach (var item in Model)
+        {
+            var selected = item.Selected ? " selected" : "";
+            @:<option value="@item.Value"@Html.Raw(selected)>@item.Text</option>
+        }
+    </select>
+</div>

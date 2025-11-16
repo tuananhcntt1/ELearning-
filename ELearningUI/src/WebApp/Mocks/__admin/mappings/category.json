@@ -1,0 +1,177 @@
+﻿[
+  {
+    "Request": {
+      "Methods": [ "GET" ],
+      "Path": {
+        "Matchers": [
+          {
+            "Name": "ExactMatcher",
+            "Pattern": "/Categories"
+          }
+        ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Content-Type": "application/json"
+      },
+      "BodyAsFile": "Mocks/__admin/data/category/list.json",
+      "UseTransformer": true,
+      "UseTransformerForBodyAsFile": true
+    }
+  },
+  {
+    "Request": {
+      "Methods": [ "GET" ],
+      "Path": {
+        "Matchers": [
+          {
+            "Name": "RegexMatcher",
+            "Pattern": "/admin/Categories",
+            "IgnoreCase": true
+          }
+        ]
+      },
+      "Params": [
+        {
+          "Name": "CurrentPage",
+          "Matchers": [
+            {
+              "Name": "ExactMatcher",
+              "Pattern": "1"
+            }
+          ]
+        },
+        {
+          "Name": "PageSize",
+          "Matchers": [
+            {
+              "Name": "ExactMatcher",
+              "Pattern": "1000"
+            }
+          ]
+        },
+        {
+          "Name": "OrderBy",
+          "Matchers": [
+            {
+              "Name": "ExactMatcher",
+              "Pattern": "CreatedDate"
+            }
+          ]
+        },
+        {
+          "Name": "IsDescending",
+          "Matchers": [
+            {
+              "Name": "ExactMatcher",
+              "Pattern": "False"
+            }
+          ]
+        }
+      ]
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Content-Type": "application/json"
+      },
+      "BodyAsFile": "Mocks/__admin/data/category/list-admin.json",
+      "UseTransformer": true,
+      "UseTransformerForBodyAsFile": true
+    }
+  },
+  {
+    "Request": {
+      "Methods": [ "get" ],
+      "Path": {
+        "Matchers": [
+          {
+            "Name": "RegexMatcher",
+            "Pattern": "/admin/Categories/.+",
+            "IgnoreCase": true
+          }
+        ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Content-Type": "application/json"
+      },
+      "BodyAsFile": "Mocks/__admin/data/category/details-admin.json",
+      "UseTransformer": true,
+      "UseTransformerForBodyAsFile": true
+    }
+  },
+  {
+    "Request": {
+      "Methods": [ "post" ],
+      "Path": {
+        "Matchers": [
+          {
+            "Name": "RegexMatcher",
+            "Pattern": "/admin/Categories",
+            "IgnoreCase": true
+          }
+        ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Content-Type": "application/json"
+      },
+      "BodyAsFile": "Mocks/__admin/data/category/create.json",
+      "UseTransformer": true,
+      "UseTransformerForBodyAsFile": true
+    }
+  },
+  {
+    "Request": {
+      "Methods": [ "put" ],
+      "Path": {
+        "Matchers": [
+          {
+            "Name": "RegexMatcher",
+            "Pattern": "/admin/Categories",
+            "IgnoreCase": true
+          }
+        ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Content-Type": "application/json"
+      },
+      "BodyAsFile": "Mocks/__admin/data/category/edit.json",
+      "UseTransformer": true,
+      "UseTransformerForBodyAsFile": true
+    }
+  },
+  {
+    "Request": {
+      "Methods": [ "delete" ],
+      "Path": {
+        "Matchers": [
+          {
+            "Name": "RegexMatcher",
+            "Pattern": "/admin/Categories/.+",
+            "IgnoreCase": true
+          }
+        ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Content-Type": "application/json"
+      },
+      "BodyAsFile": "Mocks/__admin/data/category/delete.json",
+      "UseTransformer": true,
+      "UseTransformerForBodyAsFile": true
+    }
+  }
+]

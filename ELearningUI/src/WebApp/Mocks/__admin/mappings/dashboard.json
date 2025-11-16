@@ -1,0 +1,24 @@
+﻿[
+  {
+    "Request": {
+      "Methods": [ "GET" ],
+      "Path": {
+        "Matchers": [
+          {
+            "Name": "ExactMatcher",
+            "Pattern": "/admin/dashboards"
+          }
+        ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Content-Type": "application/json"
+      },
+      "BodyAsFile": "Mocks/__admin/data/dashboard/list.json",
+      "UseTransformer": true,
+      "UseTransformerForBodyAsFile": true
+    }
+  }
+]

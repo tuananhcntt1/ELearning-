@@ -1,0 +1,48 @@
+{
+    "data": [
+        {
+            "id": "31b51a24-e1f3-453b-875c-08ddae3440da",
+            "fullName": "Donald J Admin",
+            "userName": "donald.admin",
+            "email": "donald.admin@example.com",
+            "dateOfBirth": "2015-05-18T10:30:45",
+            "address": "Admin house",
+            "createdDate": "2025-06-18T13:49:21.1056298",
+            "createdBy": "00000000-0000-0000-0000-000000000000",
+            "lastModified": "2025-06-18T13:49:21.1089117",
+            "lastModifiedBy": "00000000-0000-0000-0000-000000000000",
+            "roles": [ "Admin", "User" ]
+        },
+        {
+            "id": "eab28503-65ea-4e53-875d-08ddae3440da",
+            "fullName": "John Weasley",
+            "userName": "john.weasley",
+            "email": "john.weasley@example.com",
+            "dateOfBirth": "2010-05-18T10:30:45",
+            "address": "Instructor house",
+            "createdDate": "2025-06-18T13:49:22.0051873",
+            "createdBy": "00000000-0000-0000-0000-000000000000",
+            "lastModified": "2025-06-18T13:49:22.005209",
+            "lastModifiedBy": "00000000-0000-0000-0000-000000000000",
+            "roles": [ "Instructor" ]
+        },
+        {
+            "id": "df1df4aa-a6c4-4e11-875e-08ddae3440da",
+            "fullName": "Harry Jane",
+            "userName": "harry.jane",
+            "email": "harry.jane@example.com",
+            "dateOfBirth": "2010-05-18T10:30:45",
+            "address": "Instructor house",
+            "createdDate": "2025-06-18T13:49:22.6293049",
+            "createdBy": "00000000-0000-0000-0000-000000000000",
+            "lastModified": "2025-06-18T13:49:22.6293084",
+            "lastModifiedBy": "00000000-0000-0000-0000-000000000000",
+            "roles": [ "Instructor" ]
+        }
+    ],
+    "isSuccess": true,
+    "message": "Users retrieved successfully",
+    "statusCode": 200,
+    "timestamp": "2025-06-18T09:55:04.4289627Z",
+    "errors": null
+}

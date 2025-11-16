@@ -1,0 +1,9 @@
+{
+    "isSuccess": false,
+    "message": "Not found",
+    "statusCode": 400,
+    "timestamp": "2025-06-24T01:26:33.860Z",
+    "errors": {
+        "general": [ "ID 00000000-0000-0000-0000-000000000001 was not found" ]
+    }
+}

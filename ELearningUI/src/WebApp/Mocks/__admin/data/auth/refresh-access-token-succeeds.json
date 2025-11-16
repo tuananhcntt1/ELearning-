@@ -1,0 +1,12 @@
+{
+  "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImEyOGI5NTRlLWIwYWEtNGI0MS1hY2E4LTA4ZGRhOGI5YzQyNiIsInN1YiI6ImFkbWluIiwianRpIjoiZjU1MjNjZGEtOTIxNy00MjQwLWEzYmUtMjAxYTk3ODk5Nzg4IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsIm5iZiI6MTc0OTc4Nzc4MiwiZXhwIjoxNzQ5Nzg4NjgyLCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo1Mjg1IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTI4NSJ9.9dT1g8wLv6RIKgtNpGq2aKqmmggCmXTWJITFYXvU3KY_CuongPC_New",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImEyOGI5NTRlLWIwYWEtNGI0MS1hY2E4LTA4ZGRhOGI5YzQyNiIsImp0aSI6ImY5MWQ0MjRjLTA0NjUtNGI2Yy05OTlkLTUyOWI0MjZiN2YzZSIsIm5iZiI6MTc0OTc4Nzc4MiwiZXhwIjoxNzUwMzkyNTgyLCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo1Mjg1IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTI4NSJ9.P1M4O_gHwc7uZDxcd5dD4foQDBIQGUsgtpqMFyiEYAE_CuongPC_New",
+    "expiresInSeconds": 900
+  },
+  "isSuccess": true,
+  "message": "Tokens refreshed for user admin",
+  "statusCode": 201,
+  "timestamp": "2025-06-11T07:33:26.2377148Z",
+  "errors": null
+}

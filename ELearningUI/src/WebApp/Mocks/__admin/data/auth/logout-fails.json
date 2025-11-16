@@ -1,0 +1,7 @@
+{
+  "isSuccess": false,
+  "message": "Refresh token mismatch.",
+  "statusCode": 400,
+  "timestamp": "2025-06-11T08:03:25.1703208Z",
+  "errors": null
+}

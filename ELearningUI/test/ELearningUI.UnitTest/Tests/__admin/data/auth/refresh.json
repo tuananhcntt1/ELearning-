@@ -1,0 +1,9 @@
+{
+    "isSuccess": true,
+    "message": "Token refreshed",
+    "data": {
+        "accessToken": "access-token",
+        "refreshToken": "mock-refresh-token",
+        "expiresInSeconds": 3600
+    }
+}

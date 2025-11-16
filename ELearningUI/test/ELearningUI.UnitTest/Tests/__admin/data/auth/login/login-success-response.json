@@ -1,0 +1,12 @@
+{
+    "data": {
+        "accessToken": "fake-jwt-access-token",
+        "refreshToken": "fake-refresh-token",
+        "expiresInSeconds": 3600
+    },
+    "isSuccess": true,
+    "message": "User admin logged in successfully",
+    "statusCode": 200,
+    "timestamp": "2025-06-11T07:55:12.2275405Z",
+    "errors": null
+}

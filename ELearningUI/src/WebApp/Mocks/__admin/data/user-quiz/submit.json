@@ -1,0 +1,310 @@
+{
+    "data": {
+        "userQuizId": "731c2bef-76df-412c-90a6-64ccd557047e",
+        "userId": "c1234567-89ab-4def-a1b2-1234567890ab",
+        "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+        "score": 83,
+        "correctAnswers": 8,
+        "totalQuestions": 8,
+        "isPassed": true,
+        "startedAt": "2025-06-16T09:00:00",
+        "completedAt": "2025-06-16T09:15:30",
+        "timeSpentInSeconds": 930,
+        "learningProgress": 80,
+        "quizQuestionResults": [
+            {
+                "questionId": "1c53565b-9294-480f-9032-5c92b111628c",
+                "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+                "question": "What is the purpose of the __init__ method?",
+                "points": 2,
+                "quizAnswers": [
+                    {
+                        "answerId": "1f2359ea-aefb-45fb-833b-0ab62eda5c9e",
+                        "questionId": "1c53565b-9294-480f-9032-5c92b111628c",
+                        "answerText": "It initializes a class instance",
+                        "isCorrect": true,
+                        "isSelected": true
+                    },
+                    {
+                        "answerId": "4c3e17f5-5825-416d-8ed4-8236cf226d32",
+                        "questionId": "1c53565b-9294-480f-9032-5c92b111628c",
+                        "answerText": "It deletes an object",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "ff14d09b-4b49-49c5-8f22-78ca41b84532",
+                        "questionId": "1c53565b-9294-480f-9032-5c92b111628c",
+                        "answerText": "It checks types at runtime",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "25e2f152-6784-4744-8090-861cd0bf4508",
+                        "questionId": "1c53565b-9294-480f-9032-5c92b111628c",
+                        "answerText": "It defines a loop",
+                        "isCorrect": false,
+                        "isSelected": false
+                    }
+                ]
+            },
+            {
+                "questionId": "92fc817c-e7eb-4839-954f-a9a3455424d3",
+                "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+                "question": "What is the difference between a list and a tuple?",
+                "points": 3,
+                "quizAnswers": [
+                    {
+                        "answerId": "2294aa35-8155-429e-9afc-eb96ec4bc56c",
+                        "questionId": "92fc817c-e7eb-4839-954f-a9a3455424d3",
+                        "answerText": "Lists are mutable; tuples are immutable",
+                        "isCorrect": true,
+                        "isSelected": true
+                    },
+                    {
+                        "answerId": "0fad9195-dc0e-4024-b9c0-253b65146992",
+                        "questionId": "92fc817c-e7eb-4839-954f-a9a3455424d3",
+                        "answerText": "Tuples use square brackets; lists use parentheses",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "f8660ddb-0949-477f-8423-fbf6fd018948",
+                        "questionId": "92fc817c-e7eb-4839-954f-a9a3455424d3",
+                        "answerText": "Lists cannot store multiple data types",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "41e06028-4256-4640-9ec4-4aa7b7e111b9",
+                        "questionId": "92fc817c-e7eb-4839-954f-a9a3455424d3",
+                        "answerText": "Tuples are slower than lists",
+                        "isCorrect": false,
+                        "isSelected": false
+                    }
+                ]
+            },
+            {
+                "questionId": "5572ffd8-f994-47e9-9fe0-14813ca57af6",
+                "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+                "question": "How do you handle exceptions in Python?",
+                "points": 3,
+                "quizAnswers": [
+                    {
+                        "answerId": "947ac9d2-348e-44e4-8bd4-313883c1cb2c",
+                        "questionId": "5572ffd8-f994-47e9-9fe0-14813ca57af6",
+                        "answerText": "Using try and except blocks",
+                        "isCorrect": true,
+                        "isSelected": true
+                    },
+                    {
+                        "answerId": "293f9035-4f56-4ec8-8f07-77d93541198d",
+                        "questionId": "5572ffd8-f994-47e9-9fe0-14813ca57af6",
+                        "answerText": "Using if statements",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "66410fba-fb80-4d49-9c7a-e68d2e89c981",
+                        "questionId": "5572ffd8-f994-47e9-9fe0-14813ca57af6",
+                        "answerText": "Using switch cases",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "a1b20e41-6ed0-42aa-a071-8e855acd5aeb",
+                        "questionId": "5572ffd8-f994-47e9-9fe0-14813ca57af6",
+                        "answerText": "Using loop catchers",
+                        "isCorrect": false,
+                        "isSelected": false
+                    }
+                ]
+            },
+            {
+                "questionId": "abab12c0-286b-49d5-90c9-c7da522d8bac",
+                "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+                "question": "What is list comprehension?",
+                "points": 3,
+                "quizAnswers": [
+                    {
+                        "answerId": "6dbd8469-1f48-4b7d-834b-bb03e41cc382",
+                        "questionId": "abab12c0-286b-49d5-90c9-c7da522d8bac",
+                        "answerText": "A concise way to create lists using a single line of code",
+                        "isCorrect": true,
+                        "isSelected": true
+                    },
+                    {
+                        "answerId": "00b5cc92-d2c7-46ea-b8e0-c9b885190e43",
+                        "questionId": "abab12c0-286b-49d5-90c9-c7da522d8bac",
+                        "answerText": "A loop that runs backwards",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "8071cc68-3289-4fb0-a7dc-2fb43a475c18",
+                        "questionId": "abab12c0-286b-49d5-90c9-c7da522d8bac",
+                        "answerText": "A dictionary filter",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "a6240ae9-7d5f-4b9e-8cfb-9fac8d65724d",
+                        "questionId": "abab12c0-286b-49d5-90c9-c7da522d8bac",
+                        "answerText": "An error handler",
+                        "isCorrect": false,
+                        "isSelected": false
+                    }
+                ]
+            },
+            {
+                "questionId": "2f6a259d-1b1b-4595-adad-e34b65752cb6",
+                "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+                "question": "What is the output of len([1, 2, 3])?",
+                "points": 2,
+                "quizAnswers": [
+                    {
+                        "answerId": "fd883e3c-75ba-43e8-8959-54c7ac4d937d",
+                        "questionId": "2f6a259d-1b1b-4595-adad-e34b65752cb6",
+                        "answerText": "3",
+                        "isCorrect": true,
+                        "isSelected": true
+                    },
+                    {
+                        "answerId": "81c825ba-1fbd-4686-ae0e-d5f4bc280938",
+                        "questionId": "2f6a259d-1b1b-4595-adad-e34b65752cb6",
+                        "answerText": "2",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "90ad804e-8df4-4141-9255-6b29a51bd037",
+                        "questionId": "2f6a259d-1b1b-4595-adad-e34b65752cb6",
+                        "answerText": "1",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "ac381dae-35df-4cc2-8ec9-1e7c5d26a37d",
+                        "questionId": "2f6a259d-1b1b-4595-adad-e34b65752cb6",
+                        "answerText": "4",
+                        "isCorrect": false,
+                        "isSelected": false
+                    }
+                ]
+            },
+            {
+                "questionId": "76adb754-3fb4-4d43-8e3d-6d4ce69d55d4",
+                "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+                "question": "What does the 'break' statement do?",
+                "points": 3,
+                "quizAnswers": [
+                    {
+                        "answerId": "709e947a-0607-439b-9761-85d6f2154304",
+                        "questionId": "76adb754-3fb4-4d43-8e3d-6d4ce69d55d4",
+                        "answerText": "Exits the current loop",
+                        "isCorrect": true,
+                        "isSelected": true
+                    },
+                    {
+                        "answerId": "502ce151-b746-425b-82f8-e93ec6558272",
+                        "questionId": "76adb754-3fb4-4d43-8e3d-6d4ce69d55d4",
+                        "answerText": "Skips one iteration",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "ac3a751c-e8fd-42fe-96bd-7f3ce05f459e",
+                        "questionId": "76adb754-3fb4-4d43-8e3d-6d4ce69d55d4",
+                        "answerText": "Ends the program",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "8983aa83-b1ae-474a-92f4-38b8b155fad5",
+                        "questionId": "76adb754-3fb4-4d43-8e3d-6d4ce69d55d4",
+                        "answerText": "Starts a new loop",
+                        "isCorrect": false,
+                        "isSelected": false
+                    }
+                ]
+            },
+            {
+                "questionId": "8f70ba1c-bc1f-4a10-9787-8f9465154626",
+                "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+                "question": "Which keyword is used for function definition?",
+                "points": 2,
+                "quizAnswers": [
+                    {
+                        "answerId": "0d0e7f28-b902-4942-b635-1c506b7de2b7",
+                        "questionId": "8f70ba1c-bc1f-4a10-9787-8f9465154626",
+                        "answerText": "def",
+                        "isCorrect": true,
+                        "isSelected": true
+                    },
+                    {
+                        "answerId": "4c86e067-3d31-480b-8121-deffa7c252bb",
+                        "questionId": "8f70ba1c-bc1f-4a10-9787-8f9465154626",
+                        "answerText": "func",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "74d176ad-2bc1-479b-b6f2-3fafa9f34f8d",
+                        "questionId": "8f70ba1c-bc1f-4a10-9787-8f9465154626",
+                        "answerText": "function",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "8e0f0e3e-67b7-40fc-923b-8fbbe99e4431",
+                        "questionId": "8f70ba1c-bc1f-4a10-9787-8f9465154626",
+                        "answerText": "define",
+                        "isCorrect": false,
+                        "isSelected": false
+                    }
+                ]
+            },
+            {
+                "questionId": "c4860819-c73c-4d62-a4f6-271cd05178f7",
+                "quizId": "bf4347b7-e502-4162-95d4-97d203cbdd26",
+                "question": "Which of these is a valid variable name?",
+                "points": 3,
+                "quizAnswers": [
+                    {
+                        "answerId": "1cfc339f-2e90-43f9-85b0-881549a0d7b6",
+                        "questionId": "c4860819-c73c-4d62-a4f6-271cd05178f7",
+                        "answerText": "my_var",
+                        "isCorrect": true,
+                        "isSelected": true
+                    },
+                    {
+                        "answerId": "a8f583df-cdad-47d3-b68c-a35b9ffe3ad2",
+                        "questionId": "c4860819-c73c-4d62-a4f6-271cd05178f7",
+                        "answerText": "2var",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "c393e165-e75c-4f1d-aceb-b30207584199",
+                        "questionId": "c4860819-c73c-4d62-a4f6-271cd05178f7",
+                        "answerText": "my-var",
+                        "isCorrect": false,
+                        "isSelected": false
+                    },
+                    {
+                        "answerId": "723ab2a5-be82-4cce-a768-8504a8ee95af",
+                        "questionId": "c4860819-c73c-4d62-a4f6-271cd05178f7",
+                        "answerText": "var!",
+                        "isCorrect": false,
+                        "isSelected": false
+                    }
+                ]
+            }
+        ]
+    },
+    "isSuccess": true,
+    "message": "Request Success",
+    "statusCode": 200,
+    "timestamp": "2025-06-13T03:39:29.9510357Z",
+    "errors": null
+}

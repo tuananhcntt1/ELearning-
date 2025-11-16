@@ -1,0 +1,56 @@
+﻿@model CourseProgressVm
+
+<div class="single-course d-flex flex-column bg-white">
+    <a asp-controller="Courses" asp-action="Details" asp-route-slug="@Model.Slug" title="@Model.Title" style="height: 256px">
+        <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? Url.Content("~/img/education-img-2.jpg") : Model.ImageUrl)"
+             alt="@Model.Title"
+             style="width: 100%; height: 100%; object-fit: cover;" />
+    </a>
+
+    <div class="course-content">
+        <ul class="d-flex justify-content-between">
+            <li>
+                <a asp-controller="Courses" asp-action="Index" asp-route-CategoryId="@Model.CategoryId"
+                   class="tag" title="View all in @Model.CategoryName">
+                    @Model.CategoryName
+                </a>
+            </li>
+            <li class="text-ellipsis">
+                <i class="bi bi-person-circle me-1"></i>
+                @Model.InstructorName
+            </li>
+        </ul>
+
+        <a asp-controller="Courses" asp-action="Details" asp-route-slug="@Model.Slug" title="@Model.Title" class="mb-2">
+            <h3 class="course-title">
+                <span style="display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; max-width: 200px;">
+                    @Model.Title
+                </span>
+            </h3>
+        </a>
+
+        <ul class="lessons d-flex justify-content-between mb-2">
+            <li>
+                <i class="bi bi-journal-text me-1"></i>
+                @Model.TotalLesson Lesson@(Model.TotalLesson == 1 ? "" : "s")
+            </li>
+            <li>
+                <i class="bi bi-clock me-1"></i>
+                @Model.DurationInHours hour@(Model.DurationInHours == 1 ? "" : "s")
+            </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+            <div class="progress flex-fill" style="height: 10px">
+                <div class="progress-bar bg-success" style="width: @Model.LearningProgress%"></div>
+            </div>
+            <p class="p-0 m-0 border-0">@Model.LearningProgress%</p>
+        </div>
+
+        <form asp-controller="Courses" asp-action="Learn" asp-route-slug="@Model.Slug" method="get" class="d-flex flex-column mt-3">
+            <button type="submit" class="default-btn default-btn-outline align-self-end w-100">
+                Continue
+            </button>
+        </form>
+    </div>
+</div>

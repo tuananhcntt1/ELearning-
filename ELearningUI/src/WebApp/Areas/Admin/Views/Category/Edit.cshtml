@@ -1,0 +1,65 @@
+﻿@model WebApp.ViewModels.Category.UpdateCategoryVm
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="title">
+                        <h4>Edit Category</h4>
+                    </div>
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Index" asp-controller="Dashboard">Home</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin" asp-action="Index" asp-controller="Category">Categories</a>
+                            </li>
+
+                            <li class="breadcrumb-item active" aria-current="page" style="display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; max-width: 400px;">
+                                @Model.OriginalTitle
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+              
+            </div>
+        </div>
+
+        <div class="pd-20 card-box">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="OriginalTitle" />
+                <div class="form-group row ">
+                    <label asp-for="Name" class="col-sm-12 col-md-2 col-form-label">Category Name</label>
+                    <div class="col-sm-12 col-md-10">
+                        <input asp-for="Name" class="form-control" placeholder="Enter category name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center mt-4">
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                    <div class="col-auto">
+                        <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">
+                            Back to List
+                        </a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

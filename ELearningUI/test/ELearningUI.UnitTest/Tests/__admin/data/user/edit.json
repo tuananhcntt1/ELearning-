@@ -1,0 +1,20 @@
+{
+    "data": {
+        "id": "f73d1d50-1e9d-4e1d-9001-08ddae3440da",
+        "fullName": "Alice Carter",
+        "userName": "alice.carter",
+        "email": "alice.carter@example.com",
+        "dateOfBirth": "1995-05-15",
+        "address": "456 Updated Street",
+        "createdDate": "2025-06-18T14:00:00",
+        "createdBy": "00000000-0000-0000-0000-000000000000",
+        "lastModified": "2025-06-18T15:20:00",
+        "lastModifiedBy": "00000000-0000-0000-0000-000000000000",
+        "roles": [ "Admin", "Instructor" ]
+    },
+    "isSuccess": true,
+    "message": "User updated successfully",
+    "statusCode": 200,
+    "timestamp": "2025-06-18T15:20:00Z",
+    "errors": null
+}

@@ -1,0 +1,31 @@
+﻿@model WebApp.ViewModels.Auth.VerifyRegistrationInputVm
+
+@{
+    ViewData["Title"] = "Verify your account";
+}
+
+<div class="container login-page">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-lg-7">
+            <img src="~/img/login-page-img.png" alt="Authentication image" class="w-100 h-100" />
+        </div>
+
+        <div class="box vstack gap-2 align-self-center col-md-5 col-lg-5">
+            <h2 class="text-primary-custom text-center">Verify your account</h2>
+
+            <p>You will be able to log in and use your account after you verify.</p>
+
+            <form asp-action="VerifyRegistration" class="vstack gap-3">
+                <input hidden asp-for="UserId" value="@Model.UserId" />
+                <input hidden asp-for="Token" value="@Model.Token" />
+                <button class="default-btn btn-filled" type="submit">Click here to verify</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

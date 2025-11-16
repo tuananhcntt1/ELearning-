@@ -1,0 +1,270 @@
+﻿[
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/course/list-1.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "Params": [
+                {
+                    "Name": "CurrentPage",
+                    "Matchers": [
+                        {
+                            "Name": "ExactMatcher",
+                            "Pattern": "2"
+                        }
+                    ]
+                },
+                {
+                    "Name": "PageSize",
+                    "Matchers": [
+                        {
+                            "Name": "ExactMatcher",
+                            "Pattern": "9"
+                        }
+                    ]
+                }
+            ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/course/list-2.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "get" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/slug/.+",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/course/details.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Headers": [
+                {
+                    "Name": "Authorization",
+                    "Matchers": [
+                        {
+                            "Name": "ExactMatcher",
+                            "Pattern": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImEyOGI5NTRlLWIwYWEtNGI0MS1hY2E4LTA4ZGRhOGI5YzQyNiIsInN1YiI6ImFkbWluIiwianRpIjoiOWNjYjk2MjktNDc0Zi00ZTNiLThkYmYtYjgwZTNiYTljMmM1IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsIm5iZiI6MTc0OTYyODUxMiwiZXhwIjoxNzQ5NjI5NDEyLCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo1Mjg1IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTI4NSJ9.gmCXbins6S9oCKKk56ME4An3HVHwW6vIo1Hyvx5Kwps",
+                            "IgnoreCase": true
+                        },
+                        {
+                            "Name": "ExactMatcher",
+                            "Pattern": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImEyOGI5NTRlLWIwYWEtNGI0MS1hY2E4LTA4ZGRhOGI5YzQyNiIsInN1YiI6ImFkbWluIiwianRpIjoiZjU1MjNjZGEtOTIxNy00MjQwLWEzYmUtMjAxYTk3ODk5Nzg4IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsIm5iZiI6MTc0OTc4Nzc4MiwiZXhwIjoxNzQ5Nzg4NjgyLCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo1Mjg1IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTI4NSJ9.9dT1g8wLv6RIKgtNpGq2aKqmmggCmXTWJITFYXvU3KY_CuongPC_New",
+                            "IgnoreCase": true
+                        }
+                    ]
+                }
+            ],
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/(.+)/Enroll",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/course/enroll-succeeds.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/(.+)/Enroll",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 401,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/error-401.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "post" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/*",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "BodyPatterns": [
+                {
+                    "Matcher": "EqualToJson",
+                    "Json": {
+                        "title": "Introduction to Web Development",
+                        "description": "This course provides a hands-on introduction to HTML, CSS, and JavaScript, helping beginners create their own web pages and understand web fundamentals.",
+                        "shortDescription": "A beginner-friendly course to build your first website.",
+                        "categoryId": "c1d1f725-9135-48a3-8345-8499bfa9e441",
+                        "durationInHours": 1,
+                        "level": 1,
+                        "sections": [
+                            {
+                                "name": "Getting Started",
+                                "lessons": [
+                                    {
+                                        "title": "What is Web Development?",
+                                        "description": "An overview of web technologies, roles, and how the web works.",
+                                        "videoUrl": "https://example.com/videos/intro-web-dev",
+                                        "content": "<p>Web development is the work involved in developing a website...</p>",
+                                        "durationInMinutes": 1
+                                    }
+                                ]
+                            }
+                        ],
+                        "tagIds": [
+                            "e8a31735-b3a4-40c6-9175-7e2299fc80fd"
+                        ]
+                    }
+                }
+            ]
+        },
+        "Response": {
+            "StatusCode": 201,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/course/create.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "put" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/*",
+                        "IgnoreCase": true
+                    }
+                ]
+            },
+            "BodyPatterns": [
+                {
+                    "Matcher": "EqualToJson",
+                    "Json": {
+                        "id": "24ef6085-1414-4eaf-4296-08ddb1a9c795",
+                        "title": "Introduction to Web Development",
+                        "description": "This course provides a hands-on introduction to HTML, CSS, and JavaScript, helping beginners create their own web pages and understand web fundamentals.",
+                        "shortDescription": "A beginner-friendly course to build your first website.",
+                        "categoryId": "ea3cd0e8-0301-4cc4-93de-1c597fc8a9cc",
+                        "durationInHours": 1,
+                        "level": 1,
+                        "tagIds": [
+                            "e8a31735-b3a4-40c6-9175-7e2299fc80fd"
+                        ]
+                    }
+                }
+            ]
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/course/edit.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    },
+    {
+        "Request": {
+            "Methods": [ "delete" ],
+            "Path": {
+                "Matchers": [
+                    {
+                        "Name": "RegexMatcher",
+                        "Pattern": "/Course/*",
+                        "IgnoreCase": true
+                    }
+                ]
+            }
+        },
+        "Response": {
+            "StatusCode": 200,
+            "Headers": {
+                "Content-Type": "application/json"
+            },
+            "BodyAsFile": "Mocks/__admin/data/course/delete.json",
+            "UseTransformer": true,
+            "UseTransformerForBodyAsFile": true
+        }
+    }
+]

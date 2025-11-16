@@ -1,0 +1,28 @@
+{
+    "isSuccess": true,
+    "message": "Lesson created successfully.",
+    "data": {
+        "id": "99999999-9999-9999-9999-999999999999",
+        "sectionId": "22222222-2222-2222-2222-222222222222",
+        "title": "New Lesson",
+        "description": "This is a new lesson.",
+        "slug": "new-lesson",
+        "videoUrl": "https://example.com/videos/new-lesson.mp4",
+        "content": "<p>Lesson content here.</p>",
+        "previousId": null,
+        "nextId": null,
+        "durationInMinutes": 10,
+        "createdDate": "2024-06-25T08:00:00Z",
+        "createdBy": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        "lastModified": null,
+        "lastModifiedBy": null,
+        "isDeleted": false,
+        "deletedAt": null,
+        "userLessonProgress": {
+            "isCompleted": false,
+            "completedAt": null,
+            "watchTimeInSeconds": 0
+        },
+        "lessonMaterials": []
+    }
+}

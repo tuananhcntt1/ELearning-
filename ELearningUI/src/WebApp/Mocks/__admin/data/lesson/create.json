@@ -1,0 +1,31 @@
+{
+    "data": {
+        "id": "2f29d74d-a676-4f4f-a920-268ea85a256e",
+        "sectionId": "cc4e7233-2a07-4e59-b7a8-1ec969198d8d",
+        "title": "This is a new quiz",
+        "description": "This is a description",
+        "slug": "this-is-a-new-quiz-354da578",
+        "videoUrl": "://www.youtube.com/embed/dQw4w9WgXcQ?si=Xd0jJuDh6zGMnJB2",
+        "content": "This is a content",
+        "previousId": null,
+        "nextId": null,
+        "durationInMinutes": 13,
+        "createdDate": "2025-06-20T14:26:47.6396352+07:00",
+        "createdBy": "31b51a24-e1f3-453b-875c-08ddae3440da",
+        "lastModified": "2025-06-20T14:26:47.6397009+07:00",
+        "lastModifiedBy": "31b51a24-e1f3-453b-875c-08ddae3440da",
+        "isDeleted": false,
+        "deletedAt": null,
+        "userLessonProgress": {
+            "isCompleted": false,
+            "completedAt": null,
+            "watchTimeInSeconds": 0
+        },
+        "lessonMaterials": []
+    },
+    "isSuccess": true,
+    "message": "Lesson created successfully.",
+    "statusCode": 201,
+    "timestamp": "2025-06-20T07:26:47.7421755Z",
+    "errors": null
+}

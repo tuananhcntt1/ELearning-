@@ -1,0 +1,45 @@
+{
+    "data": {
+        "id": "24ef6085-1414-4eaf-4296-08ddb1a9c795",
+        "title": "Introduction to Web Development",
+        "description": "This course provides a hands-on introduction to HTML, CSS, and JavaScript, helping beginners create their own web pages and understand web fundamentals.",
+        "shortDescription": "A beginner-friendly course to build your first website.",
+        "slug": "introduction-to-web-development-49d0ba58",
+        "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=450&fit=crop",
+        "instructorId": "78f0c9d9-1e02-469d-359c-08ddac7a09a8",
+        "instructorName": null,
+        "categoryId": "ea3cd0e8-0301-4cc4-93de-1c597fc8a9cc",
+        "categoryName": null,
+        "totalLesson": 3,
+        "durationInHours": 1,
+        "level": 1,
+        "totalEnrolled": 0,
+        "isEnrolled": false,
+        "tags": [
+            {
+                "id": "ecd7a7a7-b99e-475d-8d36-08218bf4477b",
+                "name": "Machine Learning",
+                "slug": "machine-learning-292827"
+            },
+            {
+                "id": "5e0777d5-587f-493b-8439-1dfcf0782c8e",
+                "name": "CSS",
+                "slug": "css-183681"
+            },
+            {
+                "id": "6552f8eb-042b-429d-b0db-f866f4ff07dc",
+                "name": "React",
+                "slug": "react-562432"
+            }
+        ],
+        "createdDate": "2025-06-22T23:28:11.4055256+07:00",
+        "createdBy": "78f0c9d9-1e02-469d-359c-08ddac7a09a8",
+        "lastModified": "2025-06-22T23:28:11.4057767+07:00",
+        "lastModifiedBy": "78f0c9d9-1e02-469d-359c-08ddac7a09a8"
+    },
+    "isSuccess": true,
+    "message": "Course created successfully.",
+    "statusCode": 201,
+    "timestamp": "2025-06-22T16:28:11.6308888Z",
+    "errors": null
+}

@@ -1,0 +1,137 @@
+[
+    {
+        "outputFileName": "wwwroot/css/stylevendor.min.css",
+        "inputFiles": [
+            "wwwroot/css/googlefont.min.css",
+            "wwwroot/css/bootstrap.min.css",
+            "wwwroot/css/bootstrap-icons.min.css",
+            "wwwroot/css/flaticon.min.css",
+            "wwwroot/css/owl.theme.default.min.css",
+            "wwwroot/css/owl.carousel.min.css",
+            "wwwroot/css/magnific-popup.min.css",
+            "wwwroot/css/animate.min.css",
+            "wwwroot/css/boxicons.min.css",
+            "wwwroot/css/meanmenu.min.css",
+            "wwwroot/css/nice-select.min.css",
+            "wwwroot/css/odometer.min.css",
+            "wwwroot/css/toastr.min.css"
+        ],
+        "minify": { "enabled": false },
+        "sourceMap": false
+    },
+    {
+        "outputFileName": "wwwroot/css/stylebase.min.css",
+        "inputFiles": [
+            "wwwroot/css/site.css",
+            "wwwroot/css/style.css",
+            "wwwroot/css/responsive.css"
+        ],
+        "minify": { "enabled": true },
+        "sourceMap": false
+    },
+    {
+        "outputFileName": "wwwroot/js/sitevendor.min.js",
+        "inputFiles": [
+            "wwwroot/js/jquery.min.js",
+            "wwwroot/js/toastr.min.js",
+            "wwwroot/js/bootstrap.bundle.min.js",
+            "wwwroot/js/meanmenu.min.js",
+            "wwwroot/js/owl.carousel.min.js",
+            "wwwroot/js/wow.min.js",
+            "wwwroot/js/nice-select.min.js",
+            "wwwroot/js/magnific-popup.min.js",
+            "wwwroot/js/jarallax.min.js",
+            "wwwroot/js/appear.min.js",
+            "wwwroot/js/odometer.min.js",
+            "wwwroot/js/form-validator.min.js",
+            "wwwroot/js/ajaxchimp.min.js"
+        ],
+        "minify": { "enabled": false },
+        "sourceMap": false
+    },
+    {
+        "outputFileName": "wwwroot/js/sitebase.min.js",
+        "inputFiles": [
+            "wwwroot/js/toast.js",
+            "wwwroot/js/custom.js",
+            "wwwroot/js/contact-form-script.js"
+        ],
+        "minify": { "enabled": true },
+        "sourceMap": false
+    },
+    {
+        "outputFileName": "wwwroot/admin/css/stylevendor.admin.min.css",
+        "inputFiles": [
+            "wwwroot/css/bootstrap-icons.min.css",
+            "wwwroot/admin/css/googlefont.min.css",
+            "wwwroot/css/bootstrap.min.css",
+            "wwwroot/css/boxicons.min.css",
+            "wwwroot/admin/vendors/styles/icon-font.min.css",
+            "wwwroot/admin/src/plugins/datatables/css/dataTables.bootstrap4.min.css",
+            "wwwroot/admin/src/plugins/datatables/css/responsive.bootstrap4.min.css",
+            "wwwroot/admin/vendors/styles/core.css",
+            "wwwroot/css/toastr.min.css"
+        ],
+        "minify": { "enabled": false },
+        "sourceMap": false
+    },
+    {
+        "outputFileName": "wwwroot/admin/css/stylebase.admin.min.css",
+        "inputFiles": [
+            "wwwroot/admin/src/plugins/jvectormap/jquery-jvectormap-2.0.3.css",
+            "wwwroot/admin/vendors/styles/style.css",
+            "wwwroot/admin/css/style.css"
+        ],
+        "minify": { "enabled": true },
+        "sourceMap": false
+    },
+    {
+        "outputFileName": "wwwroot/admin/js/sitevendor.admin.min.js",
+        "inputFiles": [
+            "wwwroot/js/jquery.min.js",
+            "wwwroot/js/bootstrap.bundle.min.js",
+            "wwwroot/js/toastr.min.js",
+            "wwwroot/admin/js/sweetalert2.min.js",
+            "wwwroot/admin/vendors/scripts/core.min.js",
+            "wwwroot/admin/vendors/scripts/script.min.js",
+            "wwwroot/admin/vendors/scripts/process.min.js",
+            "wwwroot/admin/vendors/scripts/layout-settings.min.js",
+            "wwwroot/admin/vendors/scripts/dashboard2.min.js",
+            "wwwroot/admin/src/plugins/jQuery-Knob-master/jquery.knob.min.js",
+            "wwwroot/admin/src/plugins/highcharts-6.0.7/code/highcharts.js",
+            "wwwroot/admin/src/plugins/highcharts-6.0.7/code/highcharts-more.js",
+            "wwwroot/admin/src/plugins/jvectormap/jquery-jvectormap-2.0.3.min.js",
+            "wwwroot/admin/src/plugins/jvectormap/jquery-jvectormap-world-mill-en.js"
+        ],
+        "minify": { "enabled": false },
+        "sourceMap": false
+    },
+    {
+        "outputFileName": "wwwroot/admin/js/sitevendordatables.admin.min.js",
+        "inputFiles": [
+            "wwwroot/admin/src/plugins/datatables/js/jquery.dataTables.min.js",
+            "wwwroot/admin/src/plugins/datatables/js/dataTables.bootstrap4.min.js",
+            "wwwroot/admin/src/plugins/datatables/js/dataTables.responsive.min.js",
+            "wwwroot/admin/src/plugins/datatables/js/responsive.bootstrap4.min.js",
+            "wwwroot/admin/vendors/scripts/datatable-setting.min.js"
+            //"wwwroot/admin/src/plugins/datatables/js/dataTables.buttons.min.js",
+            //"wwwroot/admin/src/plugins/datatables/js/buttons.print.min.js",
+            //"wwwroot/admin/src/plugins/datatables/js/buttons.html5.min.js",
+            //"wwwroot/admin/src/plugins/datatables/js/buttons.flash.min.js",
+            //"wwwroot/admin/src/plugins/datatables/js/pdfmake.min.js",
+            //"wwwroot/admin/src/plugins/datatables/js/vfs_fonts.js"
+
+        ],
+        "minify": { "enabled": false },
+        "sourceMap": false
+    },
+    {
+        "outputFileName": "wwwroot/admin/js/sitebase.admin.min.js",
+        "inputFiles": [
+            "wwwroot/admin/js/site.js",
+            "wwwroot/js/toast.js"
+        ],
+        "minify": { "enabled": true },
+        "sourceMap": false
+    }
+]

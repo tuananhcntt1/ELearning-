@@ -1,0 +1,54 @@
+{
+    "isSuccess": true,
+    "message": "",
+    "statusCode": 200,
+    "errors": null,
+    "timestamp": "2025-06-06T12:00:00",
+    "data": [
+        {
+            "id": "c1015a68-b4e6-4b87-98a3-7ccf6e9fa345",
+            "name": "C#",
+            "slug": "c-sharp",
+            "createdDate": "2024-10-01T09:00:00",
+            "createdBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba",
+            "lastModified": null,
+            "lastModifiedBy": null
+        },
+        {
+            "id": "ae8cdb23-c9ef-4e91-8d28-30b4fd84cdef",
+            "name": "React",
+            "slug": "react",
+            "createdDate": "2024-09-15T10:30:00",
+            "createdBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba",
+            "lastModified": "2024-12-10T11:45:00",
+            "lastModifiedBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba"
+        },
+        {
+            "id": "4a683dc3-4c22-4385-bebc-661b87992a6b",
+            "name": "ASP.NET Core",
+            "slug": "aspnet-core",
+            "createdDate": "2024-08-20T12:00:00",
+            "createdBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba",
+            "lastModified": null,
+            "lastModifiedBy": null
+        },
+        {
+            "id": "7be98f38-2051-4896-9355-857ff9fbe45d",
+            "name": "Machine Learning",
+            "slug": "machine-learning",
+            "createdDate": "2024-07-12T14:20:00",
+            "createdBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba",
+            "lastModified": "2025-01-05T16:00:00",
+            "lastModifiedBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba"
+        },
+        {
+            "id": "44a35164-fc80-404c-b86f-bd038bc366d2",
+            "name": "UI Design",
+            "slug": "ui-design",
+            "createdDate": "2024-11-01T15:45:00",
+            "createdBy": "8cc6285b-1a6a-489b-f6dd-08dda897b3ba",
+            "lastModified": null,
+            "lastModifiedBy": null
+        }
+    ]
+}

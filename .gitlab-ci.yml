@@ -1,0 +1,262 @@
+# GitLab CI/CD pipeline for .NET Web API and Web MVC projects
+
+image: mcr.microsoft.com/dotnet/sdk:9.0 # Base image for .NET SDK
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "dev" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master")
+    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_BRANCH == "staging"
+
+stages:
+  - restore-lint
+  - build
+  - unit-test
+  - integration-test
+  - coverage-test
+  - generate-report
+  - deploy
+
+# ================ API JOBS ================
+
+api-restore-lint:
+  stage: restore-lint
+  tags:
+    - dotnet-build
+  script:
+    # Restore NuGet packages for API
+    - echo "Restoring NuGet packages for ELearningAPI..."
+    - dotnet restore ./ELearningAPI/ELearningAPI.sln
+
+    # Lint the API solution
+    - echo "Running code formatting for ELearningAPI..."
+    - dotnet format ./ELearningAPI/ELearningAPI.sln --verbosity diagnostic
+
+    - echo "API restore and format completed!"
+
+api-build:
+  stage: build
+  tags:
+    - dotnet-build
+  dependencies:
+    - api-restore-lint
+  script:
+    - echo "Building ELearningAPI solution..."
+    - dotnet build ./ELearningAPI/ELearningAPI.sln --configuration Release
+    - echo "ELearningAPI built successfully!"
+
+api-unit-test:
+  stage: unit-test
+  tags:
+    - dotnet-test
+  dependencies:
+    - api-build
+  script:
+    - echo "Running ELearningAPI Unit Tests..."
+    - dotnet test ./ELearningAPI/test/ELearningAPI.UnitTest/ELearningAPI.UnitTest.csproj
+    - echo "API unit testing completed."
+
+api-integration-test:
+  stage: integration-test
+  tags:
+    - dotnet-test
+  dependencies:
+    - api-build
+  script:
+    - echo "Running ELearningAPI Integration Tests..."
+    - dotnet test ./ELearningAPI/test/ELearningAPI.IntegrationTest/ELearningAPI.IntegrationTest.csproj
+    - echo "API integration tests completed."
+
+api-coverage-test:
+  stage: coverage-test
+  tags:
+    - dotnet-test
+  dependencies:
+    - api-unit-test
+  script:
+    - mkdir -p ./artifacts/coverage/ELearningAPI
+
+    - echo "Running ELearningAPI unit tests with coverage..."
+    - dotnet test ./ELearningAPI/test/ELearningAPI.UnitTest/ELearningAPI.UnitTest.csproj --collect:"XPlat Code Coverage" --results-directory ./artifacts/coverage/ELearningAPI
+
+    - echo "API Coverage tests completed."
+
+  artifacts:
+    paths:
+      - artifacts/coverage/ELearningAPI/
+    expire_in: 1 week
+
+api-generate-report:
+  stage: generate-report
+  tags:
+    - dotnet-build
+  dependencies:
+    - api-coverage-test
+  script:
+    - echo "Installing report generator tool..."
+    - dotnet tool install --global dotnet-reportgenerator-globaltool
+
+    - echo "Generating HTML coverage report for ELearningAPI..."
+    - $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
+    - |
+      $files = Get-ChildItem -Path "./artifacts/coverage/ELearningAPI" -Recurse -Include "*.cobertura.xml" -ErrorAction SilentlyContinue
+      $outputDir = "./artifacts/coverage/html/api"
+      New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
+      
+      if ($files) {
+        $reports = ($files | ForEach-Object { $_.FullName }) -join ";"
+        Write-Host "Generating API report from $($files.Count) file(s)..."
+        reportgenerator -reports:"$reports" -targetdir:"$outputDir" -reporttypes:Html
+      } else {
+        Write-Host "No API coverage files found, creating placeholder..."
+        Set-Content -Path "$outputDir/index.html" -Value "<html><body><h1>No API coverage data available</h1></body></html>" -Encoding UTF8
+      }
+
+    - echo "API Coverage report available at ./artifacts/coverage/html/api/index.html"
+
+  artifacts:
+    paths:
+      - artifacts/coverage/html/api/
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: ./artifacts/coverage/ELearningAPI/**/coverage.cobertura.xml
+    expire_in: 1 week
+
+api-deploy:
+  stage: deploy
+  tags:
+    - api-deploy
+  dependencies:
+    - api-build
+    - api-generate-report
+  rules:
+    - if: $CI_COMMIT_BRANCH == "staging"
+  script:
+    - echo "Deploying ELearning API ..."
+    - docker compose -f docker-compose.yml down || true
+    - docker compose -f docker-compose.yml up -d --build elearning-api
+    - echo "API deployment completed!"
+
+# ================ UI JOBS ================
+
+ui-restore-lint:
+  stage: restore-lint
+  tags:
+    - dotnet-build
+  script:
+    # Restore NuGet packages for UI
+    - echo "Restoring NuGet packages for ELearningUI..."
+    - dotnet restore ./ELearningUI/ELearningUI.sln
+
+    # Lint the UI solution
+    - echo "Running code formatting for ELearningUI..."
+    - dotnet format ./ELearningUI/ELearningUI.sln --verbosity diagnostic
+
+    - echo "UI restore and format completed!"
+
+ui-build:
+  stage: build
+  tags:
+    - dotnet-build
+  dependencies:
+    - ui-restore-lint
+  script:
+    - echo "Building ELearningUI solution..."
+    - dotnet build ./ELearningUI/ELearningUI.sln --configuration Release
+    - echo "ELearningUI built successfully!"
+
+ui-unit-test:
+  stage: unit-test
+  tags:
+    - dotnet-test
+  dependencies:
+    - ui-build
+  script:
+    - echo "Running ELearningUI Unit Tests..."
+    - dotnet test ./ELearningUI/test/ELearningUI.UnitTest/ELearningUI.UnitTest.csproj
+    - echo "UI unit testing completed."
+
+# UI Integration test - commented for future implementation
+# ui-integration-test:
+#   stage: integration-test
+#   tags:
+#     - dotnet-test
+#   dependencies:
+#     - ui-build
+#   script:
+#     - echo "Running ELearningUI Integration Tests..."
+#     - dotnet test ./ELearningUI/test/ELearningUI.IntegrationTest/ELearningUI.IntegrationTest.csproj
+#     - echo "UI integration tests completed."
+
+ui-coverage-test:
+  stage: coverage-test
+  tags:
+    - dotnet-test
+  dependencies:
+    - ui-unit-test
+  script:
+    - mkdir -p ./artifacts/coverage/ELearningUI
+
+    - echo "Running ELearningUI unit tests with coverage..."
+    - dotnet test ./ELearningUI/test/ELearningUI.UnitTest/ELearningUI.UnitTest.csproj --collect:"XPlat Code Coverage" --results-directory ./artifacts/coverage/ELearningUI
+
+    - echo "UI Coverage tests completed."
+
+  artifacts:
+    paths:
+      - artifacts/coverage/ELearningUI/
+    expire_in: 1 week
+
+ui-generate-report:
+  stage: generate-report
+  tags:
+    - dotnet-build
+  dependencies:
+    - ui-coverage-test
+  script:
+    - echo "Installing report generator tool..."
+    - dotnet tool install --global dotnet-reportgenerator-globaltool
+
+    - echo "Generating HTML coverage report for ELearningUI..."
+    - $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
+    - |
+      $files = Get-ChildItem -Path "./artifacts/coverage/ELearningUI" -Recurse -Include "*.cobertura.xml" -ErrorAction SilentlyContinue
+      $outputDir = "./artifacts/coverage/html/ui"
+      New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
+      
+      if ($files) {
+        $reports = ($files | ForEach-Object { $_.FullName }) -join ";"
+        Write-Host "Generating UI report from $($files.Count) file(s)..."
+        reportgenerator -reports:"$reports" -targetdir:"$outputDir" -reporttypes:Html
+      } else {
+        Write-Host "No UI coverage files found, creating placeholder..."
+        Set-Content -Path "$outputDir/index.html" -Value "<html><body><h1>No UI coverage data available</h1></body></html>" -Encoding UTF8
+      }
+
+    - echo "UI Coverage report available at ./artifacts/coverage/html/ui/index.html"
+
+  artifacts:
+    paths:
+      - artifacts/coverage/html/ui/
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: ./artifacts/coverage/ELearningUI/**/coverage.cobertura.xml
+    expire_in: 1 week
+
+ui-deploy:
+  stage: deploy
+  tags:
+    - ui-deploy
+  dependencies:
+    - ui-build
+    - ui-generate-report
+  rules:
+    - if: $CI_COMMIT_BRANCH == "staging"
+  script:
+    - echo "Deploying ELearning UI ..."
+    - docker compose -f docker-compose.yml down || true
+    - docker compose -f docker-compose.yml up -d --build elearning-ui
+    - echo "UI deployment completed!"

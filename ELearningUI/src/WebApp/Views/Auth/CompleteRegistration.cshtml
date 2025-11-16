@@ -1,0 +1,25 @@
+﻿@model WebApp.ViewModels.Auth.ForgotPasswordInputVm
+
+@{
+    ViewData["Title"] = "Complete registration";
+}
+
+<div class="container login-page">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-lg-7">
+            <img src="~/img/login-page-img.png" alt="Authentication image" class="w-100 h-100" />
+        </div>
+
+        <div class="box vstack gap-2 align-self-center col-md-5 col-lg-5">
+            <h2 class="text-primary-custom text-center">Complete registration</h2>
+            <p>To complete your registration, please verify your account by following the instruction we've sent to your email. You can only log in and use the site after verification.</p>
+            <a asp-controller="Home" asp-action="Index" class="default-btn btn-filled">Return to Home</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
